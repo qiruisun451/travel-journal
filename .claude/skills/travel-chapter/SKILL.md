@@ -19,6 +19,7 @@ description: 为这个中英双语旅行手记网站新增或完善一个旅行�
 | `photos/<id>/DD-K.jpg` | 第 DD 天第 K 张，长边 1800px，无 EXIF |
 | `assets/chapters/<id>.jpg` | 章节插画，显示在首页章节列表那一行 |
 | `js/site.js` | 渲染首页与章节页 |
+| `references/ideas.md` | 已认可、待以后实施的想法（如首页真实世界地图） |
 | `js/map.js` + `css/map.css` + `data/map/*.json` | 路线图（Leaflet + 本地矢量底图） |
 | `tools/import_photos.py` | 选片 → 压缩 → 写清单 |
 | `tools/serve.py` | 本地预览服务器（不缓存），`.claude/launch.json` 里名为 `travel-site`，端口 8765 |
