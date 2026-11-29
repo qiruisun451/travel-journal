@@ -26,7 +26,7 @@
   function zh(text) { return h("span", { class: "zh", lang: "zh-Hans", text: text }); }
 
   // 照片框：文件存在就显示照片，不存在就显示写着文件名的占位框
-  // 已导入的照片在 data/<chapter>-photos.js 里登记了宽高，相框按照片原比例显示，不裁切
+  // 已导入的照片在 data/<chapter>-photos.js 里登记了宽高，相框默认按照片原比例显示（每日照片会再统一成 3:2 / 3:4，见 frameRatio）
   function photo(src, alt, ratio) {
     var frame = h("div", { class: "ph" });
     var size = (window.PHOTOS || {})[src.replace(/^photos\//, "")];
@@ -42,6 +42,43 @@
     img.src = src;
     frame.appendChild(img);
     return frame;
+  }
+
+  /* ---------- 每日照片：统一相框比例，再分行 ---------- */
+  // 相机 3:2、手机 4:3、全景 16:9、竖拍 9:16 混在一起时行高会乱跳，所以每日照片的相框只用两种比例：
+  // 横图 3:2、竖图 3:4。照片按 cover 填满相框，四周会被裁掉一点；主体被裁到时，
+  // 在章节数据里写 focus: { "05-2": "50% 30%" }（第 5 天第 2 张，取景往上移）。
+  var LAND = 3 / 2, PORT = 3 / 4;
+  function frameRatio(size) { return !size || size[0] >= size[1] ? LAND : PORT; }
+
+  function ratioSum(row) { return row.reduce(function (a, it) { return a + it.r; }, 0); }
+
+  // 分行规则：尽量两张一行；每行的比例总和越接近，各行就越等高。不会让一张竖图独占整行被放得很大。
+  function shotRows(items) {
+    var n = items.length;
+    if (n <= 2) return [items];
+    if (n === 3) {
+      // 有横图：横图单独一整行放在最前，另外两张一行；三张都是竖图（或只有一张横图配两张竖图）就并排
+      var land = items.filter(function (it) { return it.r > 1; });
+      if (ratioSum(items) <= 3) return [items];
+      var lead = land[0];
+      return [[lead], items.filter(function (it) { return it !== lead; })];
+    }
+    if (n === 4) {
+      // 第 1 张留在第一行，从另外三张里给它挑搭档，让两行的比例总和最接近
+      var best = null;
+      for (var j = 1; j < 4; j++) {
+        var a = [items[0], items[j]];
+        var b = items.filter(function (it, i) { return i !== 0 && i !== j; });
+        var diff = Math.abs(ratioSum(a) - ratioSum(b));
+        if (!best || diff < best.diff - 1e-6) best = { diff: diff, rows: [a, b] };
+      }
+      return best.rows;
+    }
+    // 5 张以上：前面两张一行，最后 3 或 4 张按上面的规则排
+    var tail = n % 2 ? 3 : 4, rows = [];
+    for (var i = 0; i < n - tail; i += 2) rows.push(items.slice(i, i + 2));
+    return rows.concat(shotRows(items.slice(n - tail)));
   }
 
   function shotCount(chapterId, day) {
@@ -228,15 +265,26 @@
       var count = shotCount(c.id, n), shots = null;
       if (count) {
         shots = h("div", { class: "shots" });
-        // 每两张一行；按照片宽高比分配宽度，同一行两张等高，上下两边都对齐，也不裁切
-        var row = null;
+        var items = [];
         for (var k = 1; k <= count; k++) {
-          if (k % 2 === 1) { row = h("div", { class: "shot-row" }); shots.appendChild(row); }
-          var src = shotPath(c.id, n, k), frame = photo(src, d.en + ", photo " + k);
-          var size = (window.PHOTOS || {})[src.replace(/^photos\//, "")];
-          frame.style.flex = (size ? size[0] / size[1] : 0.8) + " 1 0";
-          row.appendChild(frame);
+          var src = shotPath(c.id, n, k);
+          items.push({ k: k, src: src, r: frameRatio((window.PHOTOS || {})[src.replace(/^photos\//, "")]) });
         }
+        // 同一行按相框比例分配宽度，所以一行里的照片等高、上下对齐
+        shotRows(items).forEach(function (rowItems) {
+          var row = h("div", { class: "shot-row" });
+          rowItems.forEach(function (it) {
+            var frame = photo(it.src, d.en + ", photo " + it.k);
+            frame.style.aspectRatio = String(it.r);
+            frame.style.flex = it.r + " 1 0";
+            if (it.r < 1) frame.classList.add("port");
+            var focus = (c.focus || {})[pad(n) + "-" + it.k];
+            var img = frame.querySelector("img");
+            if (focus && img) img.style.objectPosition = focus;
+            row.appendChild(frame);
+          });
+          shots.appendChild(row);
+        });
       }
       days.appendChild(h("li", { class: "day reveal" + (count ? "" : " text-only"), id: "day-" + n },
         h("div", null,
