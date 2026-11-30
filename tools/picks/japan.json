@@ -1,9 +1,15 @@
 {
  "chapter": "japan",
  "format": "jpg",
- "note": "日本篇：相机卡 + 手机候选（已移到废纸篓）。来源不在时保留已导入的照片。Day 4 住处的照片不放。",
+ "note": "日本篇：相机卡 + 手机候选（已移到废纸篓）。来源不在时保留已导入的照片。Day 4 住处的照片不放。 2026-12：第 5–8、12、13 天换成相机卡上「Claude精选」标签的照片（每天最多 12 张），其余天保持原样；住处房间照不放。",
  "sources": {
-  "cam": "/Volumes/Untitled/DCIM/100NZ7_2",
+  "cam": [
+   "/Volumes/Untitled/照片整理/2026-10 日本/1 奈良 1009",
+   "/Volumes/Untitled/照片整理/2026-10 日本/2 京都 1010-1012",
+   "/Volumes/Untitled/照片整理/2026-10 日本/3 湘南·江之岛 1016",
+   "/Volumes/Untitled/照片整理/2026-10 日本/4 富士山·山中湖 1017-1019",
+   "/Volumes/Untitled/DCIM/100NZ7_2"
+  ],
   "ph": "~/Desktop/japan-phone-candidates"
  },
  "days": {
@@ -30,27 +36,51 @@
    "ph:2026-10-08/IMG_7810.HEIC"
   ],
   "5": [
-   "cam:DSC_7748",
-   "cam:DSC_7720",
-   "cam:DSC_7698",
-   "cam:DSC_7771"
+   "cam:DSC_7699",
+   "cam:DSC_7701",
+   "cam:DSC_7712",
+   "cam:DSC_7718",
+   "cam:DSC_7723",
+   "cam:DSC_7735",
+   "cam:DSC_7742",
+   "cam:DSC_7750",
+   "cam:DSC_7759"
   ],
   "6": [
-   "cam:DSC_7810",
-   "cam:DSC_7800",
-   "cam:DSC_7857",
-   "cam:DSC_7868"
+   "cam:DSC_7780",
+   "cam:DSC_7784",
+   "cam:DSC_7798",
+   "cam:DSC_7809",
+   "cam:DSC_7818",
+   "cam:DSC_7823",
+   "cam:DSC_7829",
+   "cam:DSC_7858",
+   "cam:DSC_7866",
+   "cam:DSC_7869",
+   "cam:DSC_7880"
   ],
   "7": [
-   "cam:DSC_7926",
-   "cam:DSC_7887",
-   "cam:DSC_7902",
-   "cam:DSC_7943"
+   "cam:DSC_7883",
+   "cam:DSC_7884",
+   "cam:DSC_7891",
+   "cam:DSC_7908",
+   "cam:DSC_7919",
+   "cam:DSC_7924",
+   "cam:DSC_7927",
+   "cam:DSC_7944"
   ],
   "8": [
+   "cam:DSC_7951",
+   "cam:DSC_7973",
+   "cam:DSC_7996",
+   "cam:DSC_8009",
+   "cam:DSC_8046",
+   "cam:DSC_8060",
+   "cam:DSC_8063",
+   "cam:DSC_8080",
    "cam:DSC_8090",
-   "cam:DSC_8031",
-   "cam:DSC_8017",
+   "cam:DSC_8100",
+   "cam:DSC_8104",
    "cam:DSC_8106"
   ],
   "9": [
@@ -72,16 +102,22 @@
    "ph:2026-10-15/IMG_8715.JPG"
   ],
   "12": [
+   "cam:DSC_8135",
    "cam:DSC_8144",
-   "cam:DSC_8141",
-   "cam:DSC_8172",
-   "cam:DSC_8177"
+   "cam:DSC_8150",
+   "cam:DSC_8155",
+   "cam:DSC_8174",
+   "cam:DSC_8178",
+   "cam:DSC_8180"
   ],
   "13": [
-   "cam:DSC_8203",
    "cam:DSC_8182",
-   "cam:DSC_8192",
-   "cam:DSC_8293"
+   "cam:DSC_8191",
+   "cam:DSC_8196",
+   "cam:DSC_8203",
+   "cam:DSC_8207",
+   "cam:DSC_8221",
+   "cam:DSC_8229"
   ],
   "14": [
    "cam:DSC_8327",
@@ -153,70 +189,6 @@
    "Osaka Station City at night. Osaka Station",
    "夜里的大阪站城。大阪站"
   ],
-  "cam:DSC_7748": [
-   "Deer on the hill at sunset. Nara",
-   "山坡上的鹿与落日。奈良"
-  ],
-  "cam:DSC_7720": [
-   "The Great Buddha Hall. Todai-ji",
-   "大佛殿。东大寺"
-  ],
-  "cam:DSC_7698": [
-   "Through the temple gate. Nara Park",
-   "穿过寺门。奈良公园"
-  ],
-  "cam:DSC_7771": [
-   "A deer grazing as the sun goes down. Mt. Wakakusa",
-   "落日时低头吃草的鹿。若草山"
-  ],
-  "cam:DSC_7810": [
-   "A vermilion pagoda at Kiyomizu-dera. Kyoto",
-   "清水寺的朱红宝塔。京都"
-  ],
-  "cam:DSC_7800": [
-   "The wooden stage of Kiyomizu-dera. Kyoto",
-   "清水寺的木造舞台。京都"
-  ],
-  "cam:DSC_7857": [
-   "Under the gates. Fushimi Inari",
-   "千本鸟居下。伏见稻荷"
-  ],
-  "cam:DSC_7868": [
-   "Late sun through the torii. Fushimi Inari",
-   "穿过鸟居的夕阳。伏见稻荷"
-  ],
-  "cam:DSC_7926": [
-   "A pagoda above the valley. Arashiyama",
-   "山谷之上的多宝塔。岚山"
-  ],
-  "cam:DSC_7887": [
-   "Thousands of stone Buddhas. Adashino Nenbutsu-ji",
-   "成千的石佛。化野念佛寺"
-  ],
-  "cam:DSC_7902": [
-   "Light on the moss garden. Gio-ji",
-   "苔庭上的光。祇王寺"
-  ],
-  "cam:DSC_7943": [
-   "The Katsura River at the weir. Arashiyama",
-   "堰下的桂川。岚山"
-  ],
-  "cam:DSC_8090": [
-   "A pond just turning to autumn. Higashiyama",
-   "初染秋色的池塘。东山"
-  ],
-  "cam:DSC_8031": [
-   "The great Sanmon gate. Nanzen-ji",
-   "三门。南禅寺"
-  ],
-  "cam:DSC_8017": [
-   "A garden below the temple roof. Eikan-do",
-   "寺院屋檐下的庭园。永观堂"
-  ],
-  "cam:DSC_8106": [
-   "An ancient bronze mirror. Sen-oku Hakukokan",
-   "古代铜镜。泉屋博古馆"
-  ],
   "ph:2026-10-13/IMG_8644.HEIC": [
    "Shelves of drinks at the supermarket. Osaka",
    "超市里一排排饮料。大阪"
@@ -265,38 +237,6 @@
    "Crowds under the towers. Shinjuku",
    "高楼下的人潮。新宿"
   ],
-  "cam:DSC_8144": [
-   "Enoshima in the afternoon glare. Shonan",
-   "午后逆光里的江之岛。湘南"
-  ],
-  "cam:DSC_8141": [
-   "A wave breaking on the beach. Shichirigahama",
-   "拍上沙滩的浪。七里滨"
-  ],
-  "cam:DSC_8172": [
-   "Fuji faint above the coast. Shonan",
-   "海岸上方淡淡的富士山。湘南"
-  ],
-  "cam:DSC_8177": [
-   "People on the beach at sundown. Enoshima",
-   "日落时海滩上的人。江之岛"
-  ],
-  "cam:DSC_8203": [
-   "Fireworks over the water. Lake Yamanaka",
-   "湖上的烟火。山中湖"
-  ],
-  "cam:DSC_8182": [
-   "A lakeside path under heavy cloud. Lake Yamanaka",
-   "阴云下的湖边小路。山中湖"
-  ],
-  "cam:DSC_8192": [
-   "A tatami room for the night. Lake Yamanaka",
-   "过夜的榻榻米房间。山中湖"
-  ],
-  "cam:DSC_8293": [
-   "Fireworks bursting in threes. Lake Yamanaka",
-   "三朵同时绽开的烟火。山中湖"
-  ],
   "cam:DSC_8327": [
    "Fuji above the clouds. Lake Yamanaka",
    "云上的富士。山中湖"
@@ -328,6 +268,232 @@
   "cam:DSC_8375": [
    "The ship below the mountains. Lake Ashi",
    "群山下的游船。芦之湖"
+  ],
+  "cam:DSC_7699": [
+   "Through the temple gate. Nara Park",
+   "穿过寺门。奈良公园"
+  ],
+  "cam:DSC_7701": [
+   "A deer under the stone torii. Nara Park",
+   "石鸟居下的鹿。奈良公园"
+  ],
+  "cam:DSC_7712": [
+   "A guardian king behind the lattice. Todai-ji",
+   "格栅后的金刚力士像。东大寺"
+  ],
+  "cam:DSC_7718": [
+   "A deer in the shade of the gate. Todai-ji",
+   "门下阴凉里的鹿。东大寺"
+  ],
+  "cam:DSC_7723": [
+   "The Great Buddha Hall. Todai-ji",
+   "大佛殿。东大寺"
+  ],
+  "cam:DSC_7735": [
+   "Todai-ji's roof among the trees, from the hill. Mt. Wakakusa",
+   "从山上看树丛里的东大寺屋顶。若草山"
+  ],
+  "cam:DSC_7742": [
+   "Deer close enough to touch. Mt. Wakakusa",
+   "近在身边的鹿。若草山"
+  ],
+  "cam:DSC_7750": [
+   "Deer grazing in the late sun. Mt. Wakakusa",
+   "夕阳里吃草的鹿。若草山"
+  ],
+  "cam:DSC_7759": [
+   "Sunset over the Nara basin. Mt. Wakakusa",
+   "奈良盆地上的日落。若草山"
+  ],
+  "cam:DSC_7780": [
+   "The long hall through a vermilion gate. Sanjusangendo",
+   "朱红门框里的长殿。三十三间堂"
+  ],
+  "cam:DSC_7784": [
+   "The eaves of the west gate. Kiyomizu-dera",
+   "西门的檐角。清水寺"
+  ],
+  "cam:DSC_7798": [
+   "The wooden stage above the trees. Kiyomizu-dera",
+   "树梢上的木造舞台。清水寺"
+  ],
+  "cam:DSC_7809": [
+   "A vermilion pagoda at Kiyomizu-dera. Kyoto",
+   "清水寺的朱红宝塔。京都"
+  ],
+  "cam:DSC_7818": [
+   "Yasaka pagoda over the rooftops. Higashiyama",
+   "屋顶上方的八坂塔。东山"
+  ],
+  "cam:DSC_7823": [
+   "Maples just starting to turn. Higashiyama",
+   "刚开始变色的枫叶。东山"
+  ],
+  "cam:DSC_7829": [
+   "A quiet temple garden. Higashiyama",
+   "安静的寺院庭园。东山"
+  ],
+  "cam:DSC_7858": [
+   "Under the gates. Fushimi Inari",
+   "千本鸟居下。伏见稻荷"
+  ],
+  "cam:DSC_7866": [
+   "Walking up through the torii. Fushimi Inari",
+   "穿过鸟居往上走。伏见稻荷"
+  ],
+  "cam:DSC_7869": [
+   "Late sun through the torii. Fushimi Inari",
+   "穿过鸟居的夕阳。伏见稻荷"
+  ],
+  "cam:DSC_7880": [
+   "The sun going down over Kyoto. Fushimi Inari",
+   "落向京都的太阳。伏见稻荷"
+  ],
+  "cam:DSC_7883": [
+   "Stone figures in the shade. Adashino Nenbutsu-ji",
+   "树荫里的石像。化野念佛寺"
+  ],
+  "cam:DSC_7884": [
+   "Thousands of stone Buddhas. Adashino Nenbutsu-ji",
+   "成千的石佛。化野念佛寺"
+  ],
+  "cam:DSC_7891": [
+   "Light on the moss garden. Gio-ji",
+   "苔庭上的光。祇王寺"
+  ],
+  "cam:DSC_7908": [
+   "A slope of soft moss. Gio-ji",
+   "一坡柔软的青苔。祇王寺"
+  ],
+  "cam:DSC_7919": [
+   "Stone steps under the maples. Jojakko-ji",
+   "枫树下的石阶。常寂光寺"
+  ],
+  "cam:DSC_7924": [
+   "The pagoda in the green. Jojakko-ji",
+   "绿荫里的多宝塔。常寂光寺"
+  ],
+  "cam:DSC_7927": [
+   "A pagoda above the valley. Arashiyama",
+   "山谷之上的多宝塔。岚山"
+  ],
+  "cam:DSC_7944": [
+   "The Katsura River at the weir. Arashiyama",
+   "堰下的桂川。岚山"
+  ],
+  "cam:DSC_7951": [
+   "A pond garden in the pines. Nanzen-ji",
+   "松林里的池泉庭园。南禅寺"
+  ],
+  "cam:DSC_7973": [
+   "A pine over the rock garden. Nanzen-ji",
+   "石庭上的一棵松。南禅寺"
+  ],
+  "cam:DSC_7996": [
+   "The great Sanmon gate. Nanzen-ji",
+   "三门。南禅寺"
+  ],
+  "cam:DSC_8009": [
+   "Looking down from the Sanmon. Nanzen-ji",
+   "从三门上往下看。南禅寺"
+  ],
+  "cam:DSC_8046": [
+   "Under the pillars of the Sanmon. Nanzen-ji",
+   "三门的柱子下。南禅寺"
+  ],
+  "cam:DSC_8060": [
+   "A covered walkway through the garden. Eikan-do",
+   "穿过庭园的回廊。永观堂"
+  ],
+  "cam:DSC_8063": [
+   "An old maple's twisting branches. Eikan-do",
+   "老枫树虬曲的枝干。永观堂"
+  ],
+  "cam:DSC_8080": [
+   "A garden seen from the veranda. Eikan-do",
+   "从檐廊看出去的庭园。永观堂"
+  ],
+  "cam:DSC_8090": [
+   "The pond just turning to autumn. Eikan-do",
+   "初染秋色的池塘。永观堂"
+  ],
+  "cam:DSC_8100": [
+   "Bronze vessels from ancient China. Sen-oku Hakukokan",
+   "来自古代中国的青铜器。泉屋博古馆"
+  ],
+  "cam:DSC_8104": [
+   "A bronze beast-shaped wine vessel. Sen-oku Hakukokan",
+   "兽形青铜酒器。泉屋博古馆"
+  ],
+  "cam:DSC_8106": [
+   "An ancient bronze mirror. Sen-oku Hakukokan",
+   "古代铜镜。泉屋博古馆"
+  ],
+  "cam:DSC_8135": [
+   "A wave breaking on the beach. Shichirigahama",
+   "拍上沙滩的浪。七里滨"
+  ],
+  "cam:DSC_8144": [
+   "Enoshima in the afternoon glare. Shonan",
+   "午后逆光里的江之岛。湘南"
+  ],
+  "cam:DSC_8150": [
+   "Surf rolling in under the hills. Shichirigahama",
+   "山前涌来的浪。七里滨"
+  ],
+  "cam:DSC_8155": [
+   "Fuji faint above the coast. Shonan",
+   "海岸上方淡淡的富士山。湘南"
+  ],
+  "cam:DSC_8174": [
+   "The beach curving toward Fuji. Shonan",
+   "弯向富士山的海滩。湘南"
+  ],
+  "cam:DSC_8178": [
+   "People on the beach at sundown. Enoshima",
+   "日落时海滩上的人。江之岛"
+  ],
+  "cam:DSC_8180": [
+   "A rainbow-coloured cloud over the sea. Shonan",
+   "海上一朵彩色的云。湘南"
+  ],
+  "cam:DSC_8182": [
+   "A lakeside path under heavy cloud. Lake Yamanaka",
+   "阴云下的湖边小路。山中湖"
+  ],
+  "cam:DSC_8191": [
+   "A swan on the dusk lake. Lake Yamanaka",
+   "暮色湖面上的天鹅。山中湖"
+  ],
+  "cam:DSC_8196": [
+   "Lights coming on across the lake. Lake Yamanaka",
+   "对岸亮起的灯。山中湖"
+  ],
+  "cam:DSC_8203": [
+   "Fireworks over the water. Lake Yamanaka",
+   "湖上的烟火。山中湖"
+  ],
+  "cam:DSC_8207": [
+   "A white burst and its reflection. Lake Yamanaka",
+   "白色烟火和它的倒影。山中湖"
+  ],
+  "cam:DSC_8221": [
+   "Red fireworks on the water. Lake Yamanaka",
+   "映在水面的红色烟火。山中湖"
+  ],
+  "cam:DSC_8229": [
+   "A green burst right overhead. Lake Yamanaka",
+   "头顶炸开的绿色烟火。山中湖"
+  ]
+ },
+ "crop": {
+  "landscape": [
+   3,
+   2
+  ],
+  "portrait": [
+   3,
+   4
   ]
  }
 }

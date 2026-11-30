@@ -9,15 +9,21 @@ window.CHAPTER = {
   routeEn: "Osaka — Nara — Kyoto — Uji — Kobe — Tokyo — Shonan — Mt. Fuji — Hakone",
   routeZh: "大阪 — 奈良 — 京都 — 宇治 — 神户 — 东京 — 湘南 — 富士山 — 箱根",
 
+  // 章节首屏：一张代表照片 + 一句话导语（草稿，可换成你自己的话）+ 三个数字
+  coverShot: { day: 14, shot: 1 },
+  introEn: "Fifteen days from Osaka to Tokyo: Kansai's temples and back streets, a night bus east, the Shonan coast, and Fuji above the clouds.",
+  introZh: "从大阪到东京的十五天：关西的寺院和小街，一趟东去的夜巴，湘南的海岸，云上的富士。",
+  stats: [["15", "days", "天"], ["1,435", "km by rail and road", "公里"], ["8", "prefectures", "个都府县"]],
+
   // 章节顶部与首页的照片拼贴：day 指向第几天，shot 是当天第几张
   highlights: [
-    { day: 5,  shot: 1, en: "Deer on the hill at sunset. Nara", zh: "山坡上的鹿与落日。奈良" },
-    { day: 6,  shot: 1, en: "A vermilion pagoda at Kiyomizu-dera. Kyoto", zh: "清水寺的朱红宝塔。京都" },
-    { day: 7,  shot: 1, en: "A pagoda above the valley. Arashiyama, Kyoto", zh: "山谷之上的多宝塔。京都 岚山" },
-    { day: 12, shot: 1, en: "Enoshima in the afternoon glare. Shonan", zh: "午后逆光里的江之岛。湘南" },
-    { day: 8,  shot: 1, en: "A pond just turning to autumn. Higashiyama, Kyoto", zh: "初染秋色的池塘。京都 东山" },
+    { day: 5,  shot: 8, en: "Deer on the hill at sunset. Nara", zh: "山坡上的鹿与落日。奈良" },
+    { day: 6,  shot: 4, en: "A vermilion pagoda at Kiyomizu-dera. Kyoto", zh: "清水寺的朱红宝塔。京都" },
+    { day: 7,  shot: 7, en: "A pagoda above the valley. Arashiyama, Kyoto", zh: "山谷之上的多宝塔。京都 岚山" },
+    { day: 12, shot: 2, en: "Enoshima in the afternoon glare. Shonan", zh: "午后逆光里的江之岛。湘南" },
+    { day: 8,  shot: 9, en: "A pond just turning to autumn. Eikan-do, Kyoto", zh: "初染秋色的池塘。京都 东山" },
     { day: 14, shot: 1, en: "Fuji above the clouds. Lake Yamanaka", zh: "云上的富士。山中湖" },
-    { day: 13, shot: 1, en: "Fireworks over the water. Lake Yamanaka", zh: "湖上的烟火。山中湖" },
+    { day: 13, shot: 4, en: "Fireworks over the water. Lake Yamanaka", zh: "湖上的烟火。山中湖" },
     { day: 15, shot: 1, en: "A gondola in the steam. Owakudani, Hakone", zh: "白烟里的缆车。箱根 大涌谷" },
   ],
 

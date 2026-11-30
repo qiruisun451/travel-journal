@@ -71,21 +71,6 @@
     return "photos/" + chapterId + "/" + pad(day) + "-" + shot + ".jpg";
   }
 
-  function collage(target, chapter, linkBase) {
-    // 拼贴版式只有 8 个位置（.k1–.k8）；更多的精选只进首页轮播
-    chapter.highlights.slice(0, 8).forEach(function (item, i) {
-      var fig = h("figure", { class: "k" + (i + 1) + " reveal" });
-      var body = [
-        photo(shotPath(chapter.id, item.day, item.shot), item.en, item.ratio),
-        h("figcaption", null, roman(item.day) + ". " + item.en, zh(item.zh)),
-      ];
-      var link = h("a", { href: linkBase + "#day-" + item.day });
-      body.forEach(function (b) { link.appendChild(b); });
-      fig.appendChild(link);
-      target.appendChild(fig);
-    });
-  }
-
   /* ---------- home ---------- */
   function renderHome() {
     var list = document.getElementById("chapter-list");
@@ -218,19 +203,24 @@
     var c = window.CHAPTER, root = document.getElementById("chapter");
     if (!root || !c) return;
 
-    var cover = h("div", { class: "chapter-cover" });
-    cover.appendChild(h("header", { class: "chapter-head" },
-      h("p", { class: "label" }, "Chapter " + roman(c.number) + " · ", zh("第" + "一二三四五六七八九十"[c.number - 1] + "章")),
-      h("h1", { class: "chapter-title", text: c.en }),
-      h("div", { class: "chapter-sub" },
-        h("p", null, zh(c.zh)),
-        h("p", null, c.dates),
-        h("p", { class: "route" }, c.routeEn, h("br"), zh(c.routeZh)))
-    ));
-
-    var col = h("div", { class: "collage" });
-    collage(col, c, "");
-    cover.appendChild(h("section", { class: "collage-section", "aria-label": "Highlights" }, col));
+    // 首屏：一张代表照片铺满一屏，标题、日期、一句导语和三个数字压在照片左下；右下角"路线 ↓"往下引。
+    // 照片用 data/<id>.js 的 coverShot（某天第几张），导语 introEn/introZh，数字 stats。
+    var chapterLabel = h("p", { class: "label" }, "Chapter " + roman(c.number) + " · ", zh("第" + "一二三四五六七八九十"[c.number - 1] + "章"));
+    var shot = c.coverShot || (c.highlights && c.highlights[0]) || { day: 1, shot: 1 };
+    var coverSrc = shotPath(c.id, shot.day, shot.shot);
+    var coverImg = h("img", { src: heroSrc(coverSrc), alt: "", decoding: "async" });
+    coverImg.onerror = function () { if (coverImg.src.indexOf(".avif") > 0) coverImg.src = coverSrc; };
+    var cover = h("header", { class: "chapter-cover cover-hero" },
+      h("div", { class: "cover-photo" }, coverImg),
+      h("div", { class: "cover-text" },
+        chapterLabel,
+        h("h1", { class: "chapter-title", text: c.en }),
+        h("p", { class: "cover-sub" }, zh(c.zh), h("span", { class: "cover-dates", text: c.dates })),
+        c.introEn ? h("p", { class: "cover-intro" }, c.introEn, h("br"), zh(c.introZh)) : null,
+        h.apply(null, ["ul", { class: "cover-stats" }].concat((c.stats || []).map(function (st) {
+          return h("li", null, h("b", { text: st[0] }), h("span", null, st[1], " ", zh(st[2])));
+        })))),
+      h("a", { class: "cover-next label", href: "#route" }, "The route ", zh("路线"), " ↓"));
     root.appendChild(cover);
 
     var mapHost = h("div", { class: "chapter-maps", id: "chapter-maps" });

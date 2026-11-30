@@ -66,6 +66,7 @@ description: 为这个中英双语旅行手记网站新增或完善一个旅行�
 - 底图：日本用国土地理院数据（`data/map/kansai.json`、`kanto.json`）；其他地区用 Natural Earth，`python3 tools/build_basemap_ne.py <下载文件夹> data/map/<名>.json 西 南 东 北`。
 - 没有 Timeline 时，路线从手机照片的定位生成：`python3 tools/route_from_photos.py <元数据.tsv> <首日> <末日> [终点坐标]`（坐标取整到约 2 km）。
 - 首页：`index.html` 每章加载 `data/<id>-photos.js`、`data/<id>.js`，再一行 `ALL_CHAPTERS.push`；`data/chapters.js` 加一项。首屏轮播汇总各章 `highlights`（宽屏只轮换横图、手机只轮换竖图，所以每章横竖都要有）；章节页顶部拼贴只用前 8 张。
+- 章节首屏（2026-12 定）：一张代表照片铺满一屏，标题、日期、一句导语、三个数字压在左下，右下"路线 ↓"。在 `data/<id>.js` 填 `coverShot: {day, shot}`、`introEn/introZh`（一句话概括这趟旅行，先写草稿请用户改）、`stats: [["13", "days", "天"], ...]`（天数、路线总里程可从 `<id>-map.js` 各段 `km` 相加、再加一个这趟特有的数字）。首屏不再放照片拼贴和路线地名串（与逐日、路线图重复）。
 - 章节页：复制 `japan.html` 为 `<id>.html`，换 title、description 和三个 `data/` 脚本（`-photos.js`、`.js`、`-map.js`）。
 - `js/site.js` 用 `"一二三四五六七八九十"[c.number - 1]` 生成"第几章"，超过十章时要改。
 

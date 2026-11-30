@@ -10,6 +10,12 @@ window.CHAPTER = {
   routeEn: "Lhasa — Yamdrok — Shigatse — Everest — Gyirong — Kailash — Zanda — Shiquanhe — Tangra Yumco — Siling Co — Lhasa",
   routeZh: "拉萨 — 羊卓雍措 — 日喀则 — 珠峰 — 吉隆 — 冈仁波齐 — 札达 — 狮泉河 — 当惹雍错 — 色林错 — 拉萨",
 
+  // 章节首屏：一张代表照片 + 一句话导语（草稿，可换成你自己的话）+ 三个数字
+  coverShot: { day: 8, shot: 6 },
+  introEn: "Thirteen days around western Tibet by road: lakes in every shade of blue, passes above 5,000 m, and long empty plateau in between.",
+  introZh: "开车绕西藏西部一圈的十三天：颜色各不相同的湖，五千米以上的山口，中间是大片空旷的高原。",
+  stats: [["13", "days", "天"], ["4,219", "km by road", "公里车程"], ["5,550", "m, highest stop", "米 · 最高处"]],
+
   // 首页轮播与章节顶部拼贴：day 指向第几天，shot 是当天第几张（选片后填写）
   highlights: [
     { day: 7,  shot: 5,  en: "King Peak at noon, 5,550 m", zh: "正午的国王峰，海拔 5550 米" },
