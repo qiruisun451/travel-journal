@@ -1,235 +1,119 @@
-// 由 tools/import_photos.py 生成，请勿手改。格式：文件 -> [宽, 高]
-window.PHOTOS = Object.assign(window.PHOTOS || {}, {
- "japan/01-1.jpg": [
-  1350,
-  1800
- ],
- "japan/01-2.jpg": [
-  1350,
-  1800
- ],
- "japan/01-3.jpg": [
-  1350,
-  1800
- ],
- "japan/01-4.jpg": [
-  1350,
-  1800
- ],
- "japan/02-1.jpg": [
-  1800,
-  1350
- ],
- "japan/02-2.jpg": [
-  1350,
-  1800
- ],
- "japan/02-3.jpg": [
-  1350,
-  1800
- ],
- "japan/02-4.jpg": [
-  1350,
-  1800
- ],
- "japan/03-1.jpg": [
-  1800,
-  1350
- ],
- "japan/03-2.jpg": [
-  1800,
-  1350
- ],
- "japan/03-3.jpg": [
-  1350,
-  1800
- ],
- "japan/03-4.jpg": [
-  1350,
-  1800
- ],
- "japan/04-1.jpg": [
-  1350,
-  1800
- ],
- "japan/04-2.jpg": [
-  1800,
-  1350
- ],
- "japan/05-1.jpg": [
-  1800,
-  1200
- ],
- "japan/05-2.jpg": [
-  1800,
-  1200
- ],
- "japan/05-3.jpg": [
-  1800,
-  1200
- ],
- "japan/05-4.jpg": [
-  1800,
-  1200
- ],
- "japan/06-1.jpg": [
-  1200,
-  1800
- ],
- "japan/06-2.jpg": [
-  1800,
-  1200
- ],
- "japan/06-3.jpg": [
-  1800,
-  1200
- ],
- "japan/06-4.jpg": [
-  1800,
-  1200
- ],
- "japan/07-1.jpg": [
-  1200,
-  1800
- ],
- "japan/07-2.jpg": [
-  1800,
-  1200
- ],
- "japan/07-3.jpg": [
-  1800,
-  1200
- ],
- "japan/07-4.jpg": [
-  1800,
-  1200
- ],
- "japan/08-1.jpg": [
-  1800,
-  1200
- ],
- "japan/08-2.jpg": [
-  1800,
-  1200
- ],
- "japan/08-3.jpg": [
-  1800,
-  1200
- ],
- "japan/08-4.jpg": [
-  1800,
-  1200
- ],
- "japan/09-1.jpg": [
-  1350,
-  1800
- ],
- "japan/09-2.jpg": [
-  1350,
-  1800
- ],
- "japan/09-3.jpg": [
-  1350,
-  1800
- ],
- "japan/09-4.jpg": [
-  1350,
-  1800
- ],
- "japan/10-1.jpg": [
-  1350,
-  1800
- ],
- "japan/10-2.jpg": [
-  1350,
-  1800
- ],
- "japan/10-3.jpg": [
-  1350,
-  1800
- ],
- "japan/10-4.jpg": [
-  1350,
-  1800
- ],
- "japan/11-1.jpg": [
-  1350,
-  1800
- ],
- "japan/11-2.jpg": [
-  1350,
-  1800
- ],
- "japan/11-3.jpg": [
-  1350,
-  1800
- ],
- "japan/11-4.jpg": [
-  1350,
-  1800
- ],
- "japan/12-1.jpg": [
-  1800,
-  1200
- ],
- "japan/12-2.jpg": [
-  1800,
-  1200
- ],
- "japan/12-3.jpg": [
-  1800,
-  1200
- ],
- "japan/12-4.jpg": [
-  1200,
-  1800
- ],
- "japan/13-1.jpg": [
-  1800,
-  1200
- ],
- "japan/13-2.jpg": [
-  1800,
-  1200
- ],
- "japan/13-3.jpg": [
-  1800,
-  1200
- ],
- "japan/13-4.jpg": [
-  1800,
-  1200
- ],
- "japan/14-1.jpg": [
-  1800,
-  1200
- ],
- "japan/14-2.jpg": [
-  1800,
-  1200
- ],
- "japan/14-3.jpg": [
-  1800,
-  1200
- ],
- "japan/14-4.jpg": [
-  1800,
-  1200
- ],
- "japan/15-1.jpg": [
-  1200,
-  1800
- ],
- "japan/15-2.jpg": [
-  1800,
-  1200
- ],
- "japan/15-3.jpg": [
-  1800,
-  1200
- ],
- "japan/15-4.jpg": [
-  1800,
-  1200
- ]
+// 由 tools/import_photos.py 生成，请勿手改。格式：文件 -> [宽, 高(, 格式)]
+window.PHOTOS = Object.assign(window.PHOTOS || {}, {"japan/01-1.jpg":[1350,1800],
+"japan/01-2.jpg":[1350,1800],
+"japan/01-3.jpg":[1350,1800],
+"japan/01-4.jpg":[1350,1800],
+"japan/02-1.jpg":[1800,1350],
+"japan/02-2.jpg":[1350,1800],
+"japan/02-3.jpg":[1350,1800],
+"japan/02-4.jpg":[1350,1800],
+"japan/03-1.jpg":[1800,1350],
+"japan/03-2.jpg":[1800,1350],
+"japan/03-3.jpg":[1350,1800],
+"japan/03-4.jpg":[1350,1800],
+"japan/04-1.jpg":[1350,1800],
+"japan/04-2.jpg":[1800,1350],
+"japan/05-1.jpg":[1800,1200],
+"japan/05-2.jpg":[1800,1200],
+"japan/05-3.jpg":[1800,1200],
+"japan/05-4.jpg":[1800,1200],
+"japan/06-1.jpg":[1200,1800],
+"japan/06-2.jpg":[1800,1200],
+"japan/06-3.jpg":[1800,1200],
+"japan/06-4.jpg":[1800,1200],
+"japan/07-1.jpg":[1200,1800],
+"japan/07-2.jpg":[1800,1200],
+"japan/07-3.jpg":[1800,1200],
+"japan/07-4.jpg":[1800,1200],
+"japan/08-1.jpg":[1800,1200],
+"japan/08-2.jpg":[1800,1200],
+"japan/08-3.jpg":[1800,1200],
+"japan/08-4.jpg":[1800,1200],
+"japan/09-1.jpg":[1350,1800],
+"japan/09-2.jpg":[1350,1800],
+"japan/09-3.jpg":[1350,1800],
+"japan/09-4.jpg":[1350,1800],
+"japan/10-1.jpg":[1350,1800],
+"japan/10-2.jpg":[1350,1800],
+"japan/10-3.jpg":[1350,1800],
+"japan/10-4.jpg":[1350,1800],
+"japan/11-1.jpg":[1350,1800],
+"japan/11-2.jpg":[1350,1800],
+"japan/11-3.jpg":[1350,1800],
+"japan/11-4.jpg":[1350,1800],
+"japan/12-1.jpg":[1800,1200],
+"japan/12-2.jpg":[1800,1200],
+"japan/12-3.jpg":[1800,1200],
+"japan/12-4.jpg":[1200,1800],
+"japan/13-1.jpg":[1800,1200],
+"japan/13-2.jpg":[1800,1200],
+"japan/13-3.jpg":[1800,1200],
+"japan/13-4.jpg":[1800,1200],
+"japan/14-1.jpg":[1800,1200],
+"japan/14-2.jpg":[1800,1200],
+"japan/14-3.jpg":[1800,1200],
+"japan/14-4.jpg":[1800,1200],
+"japan/15-1.jpg":[1200,1800],
+"japan/15-2.jpg":[1800,1200],
+"japan/15-3.jpg":[1800,1200],
+"japan/15-4.jpg":[1800,1200]});
+window.CAPTIONS = Object.assign(window.CAPTIONS || {}, {
+ "japan/01-1.jpg": ["Tsutenkaku above the arcade. Shinsekai", "商店街尽头的通天阁。新世界"],
+ "japan/01-2.jpg": ["A wet street after the rain. Shinsekai", "雨后湿漉漉的街。新世界"],
+ "japan/01-3.jpg": ["Don Quijote lit up for the night. Shinsekai", "夜里亮起来的唐吉诃德。新世界"],
+ "japan/01-4.jpg": ["Tsutenkaku after dark. Shinsekai", "入夜的通天阁。新世界"],
+ "japan/02-1.jpg": ["Neon over the canal. Dotonbori", "运河上的霓虹。道顿堀"],
+ "japan/02-2.jpg": ["Evening crowds on the shopping street. Namba", "傍晚商店街上的人潮。难波"],
+ "japan/02-3.jpg": ["A quiet crossing by day. Namba", "白天安静的路口。难波"],
+ "japan/02-4.jpg": ["A small shrine gate at night. Namba", "夜里的一座小鸟居。难波"],
+ "japan/03-1.jpg": ["The canal by day. Dotonbori", "白天的运河。道顿堀"],
+ "japan/03-2.jpg": ["Chefs at work behind the counter. Shinsaibashi", "柜台后忙碌的厨师。心斋桥"],
+ "japan/03-3.jpg": ["Tempura, fresh from the fryer. Shinsaibashi", "刚出锅的天妇罗。心斋桥"],
+ "japan/03-4.jpg": ["Towers lit up at night. Umeda", "夜里亮灯的高楼。梅田"],
+ "japan/04-1.jpg": ["The station towers after dark. Osaka Station", "入夜的车站大楼。大阪站"],
+ "japan/04-2.jpg": ["Osaka Station City at night. Osaka Station", "夜里的大阪站城。大阪站"],
+ "japan/05-1.jpg": ["Deer on the hill at sunset. Nara", "山坡上的鹿与落日。奈良"],
+ "japan/05-2.jpg": ["The Great Buddha Hall. Todai-ji", "大佛殿。东大寺"],
+ "japan/05-3.jpg": ["Through the temple gate. Nara Park", "穿过寺门。奈良公园"],
+ "japan/05-4.jpg": ["A deer grazing as the sun goes down. Mt. Wakakusa", "落日时低头吃草的鹿。若草山"],
+ "japan/06-1.jpg": ["A vermilion pagoda at Kiyomizu-dera. Kyoto", "清水寺的朱红宝塔。京都"],
+ "japan/06-2.jpg": ["The wooden stage of Kiyomizu-dera. Kyoto", "清水寺的木造舞台。京都"],
+ "japan/06-3.jpg": ["Under the gates. Fushimi Inari", "千本鸟居下。伏见稻荷"],
+ "japan/06-4.jpg": ["Late sun through the torii. Fushimi Inari", "穿过鸟居的夕阳。伏见稻荷"],
+ "japan/07-1.jpg": ["A pagoda above the valley. Arashiyama", "山谷之上的多宝塔。岚山"],
+ "japan/07-2.jpg": ["Thousands of stone Buddhas. Adashino Nenbutsu-ji", "成千的石佛。化野念佛寺"],
+ "japan/07-3.jpg": ["Light on the moss garden. Gio-ji", "苔庭上的光。祇王寺"],
+ "japan/07-4.jpg": ["The Katsura River at the weir. Arashiyama", "堰下的桂川。岚山"],
+ "japan/08-1.jpg": ["A pond just turning to autumn. Higashiyama", "初染秋色的池塘。东山"],
+ "japan/08-2.jpg": ["The great Sanmon gate. Nanzen-ji", "三门。南禅寺"],
+ "japan/08-3.jpg": ["A garden below the temple roof. Eikan-do", "寺院屋檐下的庭园。永观堂"],
+ "japan/08-4.jpg": ["An ancient bronze mirror. Sen-oku Hakukokan", "古代铜镜。泉屋博古馆"],
+ "japan/09-1.jpg": ["Shelves of drinks at the supermarket. Osaka", "超市里一排排饮料。大阪"],
+ "japan/09-2.jpg": ["A set-meal lunch. Osaka", "一份定食午餐。大阪"],
+ "japan/09-3.jpg": ["Cabbages and greens on ice. Osaka", "冰上的卷心菜和青菜。大阪"],
+ "japan/09-4.jpg": ["On the night bus to Tokyo. Overnight to Tokyo", "开往东京的夜巴上。夜间前往东京"],
+ "japan/10-1.jpg": ["The five-storey pagoda at Senso-ji. Asakusa", "浅草寺的五重塔。浅草"],
+ "japan/10-2.jpg": ["Crowds under the Hozomon gate. Asakusa", "宝藏门下的人群。浅草"],
+ "japan/10-3.jpg": ["A shop front in Akihabara. Akihabara", "秋叶原的店招。秋叶原"],
+ "japan/10-4.jpg": ["Dusk between the buildings. Ginza", "楼宇之间的黄昏。银座"],
+ "japan/11-1.jpg": ["Shibuya crossing after dark. Shibuya", "入夜的涩谷路口。涩谷"],
+ "japan/11-2.jpg": ["Shinjuku after dark. Tokyo", "入夜的新宿。东京"],
+ "japan/11-3.jpg": ["The scramble in full swing. Shibuya", "人潮涌动的十字路口。涩谷"],
+ "japan/11-4.jpg": ["Crowds under the towers. Shinjuku", "高楼下的人潮。新宿"],
+ "japan/12-1.jpg": ["Enoshima in the afternoon glare. Shonan", "午后逆光里的江之岛。湘南"],
+ "japan/12-2.jpg": ["A wave breaking on the beach. Shichirigahama", "拍上沙滩的浪。七里滨"],
+ "japan/12-3.jpg": ["Fuji faint above the coast. Shonan", "海岸上方淡淡的富士山。湘南"],
+ "japan/12-4.jpg": ["People on the beach at sundown. Enoshima", "日落时海滩上的人。江之岛"],
+ "japan/13-1.jpg": ["Fireworks over the water. Lake Yamanaka", "湖上的烟火。山中湖"],
+ "japan/13-2.jpg": ["A lakeside path under heavy cloud. Lake Yamanaka", "阴云下的湖边小路。山中湖"],
+ "japan/13-3.jpg": ["A tatami room for the night. Lake Yamanaka", "过夜的榻榻米房间。山中湖"],
+ "japan/13-4.jpg": ["Fireworks bursting in threes. Lake Yamanaka", "三朵同时绽开的烟火。山中湖"],
+ "japan/14-1.jpg": ["Fuji above the clouds. Lake Yamanaka", "云上的富士。山中湖"],
+ "japan/14-2.jpg": ["Fuji over the pampas grass. Lake Yamanaka", "芒草后的富士。山中湖"],
+ "japan/14-3.jpg": ["Anglers on the lake. Lake Kawaguchi", "湖上钓鱼的人。河口湖"],
+ "japan/14-4.jpg": ["Flowers on the shore at Oishi Park. Lake Kawaguchi", "大石公园湖边的花。河口湖"],
+ "japan/15-1.jpg": ["A gondola in the steam. Owakudani, Hakone", "白烟里的缆车。箱根 大涌谷"],
+ "japan/15-2.jpg": ["Ropeway cars over the sulphur vents. Owakudani", "硫磺喷气口上方的缆车。大涌谷"],
+ "japan/15-3.jpg": ["A pirate ship on the lake. Lake Ashi", "湖上的海盗船。芦之湖"],
+ "japan/15-4.jpg": ["The ship below the mountains. Lake Ashi", "群山下的游船。芦之湖"]
 });

@@ -9,4 +9,13 @@ window.CHAPTERS = [
     metaZh: "十五日",
     cover: "assets/chapters/japan.jpg",  // 章节插画，显示在首页章节列表里
   },
+  {
+    id: "tibet",
+    href: "tibet.html",
+    en: "Tibet",
+    zh: "西藏",
+    metaEn: "13 days · 2026.08.15 – 2026.08.27",
+    metaZh: "阿里大环线 · 十三日",
+    cover: "assets/chapters/tibet.jpg",  // 章节封面：照片质感的生成图（Figma AI，非实拍）
+  },
 ];

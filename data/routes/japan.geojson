@@ -1,0 +1,3776 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "chapter": "japan",
+  "credit": "地图数据 © 国土地理院 · © Natural Earth · 铁路与道路 © OpenStreetMap · 路线据 Timeline 沿线路重绘"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "stop",
+    "name_zh": "关西机场 KIX",
+    "name_en": "",
+    "label": "D1",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     135.237,
+     34.432
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "stop",
+    "name_zh": "大阪",
+    "name_en": "Osaka",
+    "label": "D1–9",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     135.5,
+     34.69
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "stop",
+    "name_zh": "奈良",
+    "name_en": "Nara",
+    "label": "D4–5",
+    "days": [
+     4,
+     5
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     135.818,
+     34.681
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "stop",
+    "name_zh": "京都",
+    "name_en": "Kyoto",
+    "label": "D6–8",
+    "days": [
+     6,
+     7,
+     8
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     135.768,
+     35.012
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "stop",
+    "name_zh": "岚山",
+    "name_en": "Arashiyama",
+    "label": "D7",
+    "days": [
+     7
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     135.678,
+     35.017
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "stop",
+    "name_zh": "宇治",
+    "name_en": "Uji",
+    "label": "D7",
+    "days": [
+     7
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     135.807,
+     34.884
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "stop",
+    "name_zh": "神户",
+    "name_en": "Kobe",
+    "label": "D8",
+    "days": [
+     8
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     135.196,
+     34.69
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "stop",
+    "name_zh": "东京",
+    "name_en": "Tokyo",
+    "label": "D10–11",
+    "days": [
+     10,
+     11,
+     12,
+     15
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.767,
+     35.681
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "stop",
+    "name_zh": "江之岛",
+    "name_en": "Enoshima",
+    "label": "D12",
+    "days": [
+     12,
+     13
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.487,
+     35.309
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "stop",
+    "name_zh": "箱根·强罗",
+    "name_en": "Hakone · Gora",
+    "label": "D13–15",
+    "days": [
+     13,
+     14,
+     15
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.045,
+     35.247
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "stop",
+    "name_zh": "御殿场",
+    "name_en": "Gotemba",
+    "label": "D13",
+    "days": [
+     13
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.934,
+     35.308
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "stop",
+    "name_zh": "山中湖",
+    "name_en": "Lake Yamanaka",
+    "label": "D13",
+    "days": [
+     13,
+     14
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.876,
+     35.421
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "stop",
+    "name_zh": "河口湖",
+    "name_en": "Lake Kawaguchi",
+    "label": "D14",
+    "days": [
+     14
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.751,
+     35.517
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "stop",
+    "name_zh": "忍野八海",
+    "name_en": "Oshino",
+    "label": "D14",
+    "days": [
+     14
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.895,
+     35.46
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "stop",
+    "name_zh": "芦之湖",
+    "name_en": "Lake Ashi",
+    "label": "D15",
+    "days": [
+     15
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.026,
+     35.204
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "stop",
+    "name_zh": "小田原",
+    "name_en": "Odawara",
+    "label": "D13 · D15",
+    "days": [
+     13,
+     15
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.155,
+     35.256
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "stop",
+    "name_zh": "羽田",
+    "name_en": "Haneda",
+    "label": "D15",
+    "days": [
+     15
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     139.78,
+     35.549
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     1
+    ],
+    "mode": "default",
+    "caption": "D1 · 关西机场 → 大阪 · 南海电铁 · 约 42 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.244,
+      34.436
+     ],
+     [
+      135.25,
+      34.442
+     ],
+     [
+      135.26,
+      34.441
+     ],
+     [
+      135.305,
+      34.407
+     ],
+     [
+      135.325,
+      34.414
+     ],
+     [
+      135.364,
+      34.453
+     ],
+     [
+      135.381,
+      34.462
+     ],
+     [
+      135.402,
+      34.5
+     ],
+     [
+      135.438,
+      34.526
+     ],
+     [
+      135.464,
+      34.577
+     ],
+     [
+      135.483,
+      34.595
+     ],
+     [
+      135.5,
+      34.65
+     ],
+     [
+      135.503,
+      34.65
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     2
+    ],
+    "mode": "default",
+    "caption": "D2 · 大阪慢日 · 难波 / 道顿堀 · 约 6 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.502,
+      34.65
+     ],
+     [
+      135.493,
+      34.655
+     ],
+     [
+      135.496,
+      34.667
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     2
+    ],
+    "mode": "default",
+    "caption": "D2 · 大阪慢日 · 难波 / 道顿堀 · 约 6 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.5,
+      34.667
+     ],
+     [
+      135.53,
+      34.666
+     ],
+     [
+      135.533,
+      34.674
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     3
+    ],
+    "mode": "default",
+    "caption": "D3 · 大阪 · 道顿堀 / 梅田"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.497,
+      34.668
+     ],
+     [
+      135.495,
+      34.701
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     4
+    ],
+    "mode": "default",
+    "caption": "D4 · 大阪 → 奈良 · 约 44 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.498,
+      34.705
+     ],
+     [
+      135.501,
+      34.675
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     4
+    ],
+    "mode": "default",
+    "caption": "D4 · 大阪 → 奈良 · 约 44 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.501,
+      34.675
+     ],
+     [
+      135.488,
+      34.698
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     4
+    ],
+    "mode": "default",
+    "caption": "D4 · 大阪 → 奈良 · 约 44 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.488,
+      34.698
+     ],
+     [
+      135.506,
+      34.707
+     ],
+     [
+      135.524,
+      34.705
+     ],
+     [
+      135.534,
+      34.698
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     4
+    ],
+    "mode": "default",
+    "caption": "D4 · 大阪 → 奈良 · 约 44 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.534,
+      34.696
+     ],
+     [
+      135.531,
+      34.668
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     4
+    ],
+    "mode": "default",
+    "caption": "D4 · 大阪 → 奈良 · 约 44 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.531,
+      34.668
+     ],
+     [
+      135.611,
+      34.663
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     4
+    ],
+    "mode": "default",
+    "caption": "D4 · 大阪 → 奈良 · 约 44 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.611,
+      34.663
+     ],
+     [
+      135.643,
+      34.662
+     ],
+     [
+      135.659,
+      34.688
+     ],
+     [
+      135.7,
+      34.693
+     ],
+     [
+      135.719,
+      34.691
+     ],
+     [
+      135.774,
+      34.698
+     ],
+     [
+      135.795,
+      34.688
+     ],
+     [
+      135.828,
+      34.684
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     5
+    ],
+    "mode": "bus",
+    "caption": "D5 · 奈良 → 大阪 · 约 44 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.833,
+      34.685
+     ],
+     [
+      135.821,
+      34.683
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     5
+    ],
+    "mode": "bus",
+    "caption": "D5 · 奈良 → 大阪 · 约 44 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.821,
+      34.683
+     ],
+     [
+      135.819,
+      34.65
+     ],
+     [
+      135.8,
+      34.619
+     ],
+     [
+      135.753,
+      34.619
+     ],
+     [
+      135.739,
+      34.61
+     ],
+     [
+      135.717,
+      34.607
+     ],
+     [
+      135.707,
+      34.596
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     5
+    ],
+    "mode": "bus",
+    "caption": "D5 · 奈良 → 大阪 · 约 44 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.707,
+      34.596
+     ],
+     [
+      135.699,
+      34.598
+     ],
+     [
+      135.696,
+      34.592
+     ],
+     [
+      135.662,
+      34.571
+     ],
+     [
+      135.64,
+      34.565
+     ],
+     [
+      135.62,
+      34.584
+     ],
+     [
+      135.617,
+      34.598
+     ],
+     [
+      135.605,
+      34.61
+     ],
+     [
+      135.556,
+      34.625
+     ],
+     [
+      135.521,
+      34.651
+     ],
+     [
+      135.505,
+      34.654
+     ],
+     [
+      135.504,
+      34.65
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     6
+    ],
+    "mode": "default",
+    "caption": "D6 · 大阪 ⇄ 京都 · 约 107 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.493,
+      34.655
+     ],
+     [
+      135.484,
+      34.664
+     ],
+     [
+      135.464,
+      34.667
+     ],
+     [
+      135.46,
+      34.674
+     ],
+     [
+      135.494,
+      34.701
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     6
+    ],
+    "mode": "default",
+    "caption": "D6 · 大阪 ⇄ 京都 · 约 107 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.497,
+      34.703
+     ],
+     [
+      135.502,
+      34.707
+     ],
+     [
+      135.502,
+      34.733
+     ],
+     [
+      135.509,
+      34.751
+     ],
+     [
+      135.546,
+      34.782
+     ],
+     [
+      135.568,
+      34.822
+     ],
+     [
+      135.622,
+      34.854
+     ],
+     [
+      135.654,
+      34.867
+     ],
+     [
+      135.67,
+      34.889
+     ],
+     [
+      135.683,
+      34.895
+     ],
+     [
+      135.696,
+      34.914
+     ],
+     [
+      135.709,
+      34.941
+     ],
+     [
+      135.713,
+      34.97
+     ],
+     [
+      135.736,
+      34.983
+     ],
+     [
+      135.76,
+      34.985
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     6
+    ],
+    "mode": "default",
+    "caption": "D6 · 大阪 ⇄ 京都 · 约 107 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.766,
+      34.985
+     ],
+     [
+      135.77,
+      34.982
+     ],
+     [
+      135.771,
+      34.967
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     6
+    ],
+    "mode": "default",
+    "caption": "D6 · 大阪 ⇄ 京都 · 约 107 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.77,
+      34.969
+     ],
+     [
+      135.77,
+      34.981
+     ],
+     [
+      135.764,
+      34.985
+     ],
+     [
+      135.737,
+      34.983
+     ],
+     [
+      135.714,
+      34.971
+     ],
+     [
+      135.708,
+      34.939
+     ],
+     [
+      135.683,
+      34.895
+     ],
+     [
+      135.67,
+      34.889
+     ],
+     [
+      135.653,
+      34.866
+     ],
+     [
+      135.621,
+      34.853
+     ],
+     [
+      135.568,
+      34.822
+     ],
+     [
+      135.546,
+      34.781
+     ],
+     [
+      135.509,
+      34.749
+     ],
+     [
+      135.499,
+      34.704
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     6
+    ],
+    "mode": "default",
+    "caption": "D6 · 大阪 ⇄ 京都 · 约 107 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.494,
+      34.7
+     ],
+     [
+      135.461,
+      34.675
+     ],
+     [
+      135.464,
+      34.667
+     ],
+     [
+      135.484,
+      34.664
+     ],
+     [
+      135.492,
+      34.656
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     7
+    ],
+    "mode": "default",
+    "caption": "D7 · 大阪 → 岚山 → 京都 → 宇治 → 大阪 · 约 151 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.491,
+      34.657
+     ],
+     [
+      135.476,
+      34.667
+     ],
+     [
+      135.464,
+      34.667
+     ],
+     [
+      135.46,
+      34.674
+     ],
+     [
+      135.467,
+      34.683
+     ],
+     [
+      135.496,
+      34.702
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     7
+    ],
+    "mode": "default",
+    "caption": "D7 · 大阪 → 岚山 → 京都 → 宇治 → 大阪 · 约 151 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.495,
+      34.701
+     ],
+     [
+      135.502,
+      34.707
+     ],
+     [
+      135.502,
+      34.733
+     ],
+     [
+      135.509,
+      34.75
+     ],
+     [
+      135.545,
+      34.781
+     ],
+     [
+      135.568,
+      34.822
+     ],
+     [
+      135.622,
+      34.854
+     ],
+     [
+      135.655,
+      34.868
+     ],
+     [
+      135.67,
+      34.889
+     ],
+     [
+      135.683,
+      34.895
+     ],
+     [
+      135.696,
+      34.914
+     ],
+     [
+      135.709,
+      34.941
+     ],
+     [
+      135.713,
+      34.97
+     ],
+     [
+      135.744,
+      34.985
+     ],
+     [
+      135.74,
+      35.017
+     ],
+     [
+      135.681,
+      35.019
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     7
+    ],
+    "mode": "bus",
+    "caption": "D7 · 大阪 → 岚山 → 京都 → 宇治 → 大阪 · 约 151 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.676,
+      35.018
+     ],
+     [
+      135.662,
+      35.031
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     7
+    ],
+    "mode": "default",
+    "caption": "D7 · 大阪 → 岚山 → 京都 → 宇治 → 大阪 · 约 151 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.655,
+      35.026
+     ],
+     [
+      135.66,
+      35.018
+     ],
+     [
+      135.69,
+      35.018
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     7
+    ],
+    "mode": "default",
+    "caption": "D7 · 大阪 → 岚山 → 京都 → 宇治 → 大阪 · 约 151 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.69,
+      35.018
+     ],
+     [
+      135.741,
+      35.016
+     ],
+     [
+      135.744,
+      34.987
+     ],
+     [
+      135.757,
+      34.985
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     7
+    ],
+    "mode": "default",
+    "caption": "D7 · 大阪 → 岚山 → 京都 → 宇治 → 大阪 · 约 151 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.764,
+      34.985
+     ],
+     [
+      135.77,
+      34.982
+     ],
+     [
+      135.771,
+      34.967
+     ],
+     [
+      135.777,
+      34.956
+     ],
+     [
+      135.768,
+      34.935
+     ],
+     [
+      135.799,
+      34.932
+     ],
+     [
+      135.799,
+      34.92
+     ],
+     [
+      135.807,
+      34.902
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     7
+    ],
+    "mode": "default",
+    "caption": "D7 · 大阪 → 岚山 → 京都 → 宇治 → 大阪 · 约 151 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.802,
+      34.891
+     ],
+     [
+      135.809,
+      34.897
+     ],
+     [
+      135.799,
+      34.921
+     ],
+     [
+      135.799,
+      34.932
+     ],
+     [
+      135.768,
+      34.936
+     ],
+     [
+      135.777,
+      34.956
+     ],
+     [
+      135.771,
+      34.967
+     ],
+     [
+      135.769,
+      34.983
+     ],
+     [
+      135.744,
+      34.985
+     ],
+     [
+      135.716,
+      34.973
+     ],
+     [
+      135.71,
+      34.965
+     ],
+     [
+      135.708,
+      34.939
+     ],
+     [
+      135.683,
+      34.895
+     ],
+     [
+      135.671,
+      34.89
+     ],
+     [
+      135.653,
+      34.866
+     ],
+     [
+      135.622,
+      34.854
+     ],
+     [
+      135.568,
+      34.823
+     ],
+     [
+      135.545,
+      34.782
+     ],
+     [
+      135.509,
+      34.75
+     ],
+     [
+      135.502,
+      34.734
+     ],
+     [
+      135.503,
+      34.716
+     ],
+     [
+      135.495,
+      34.711
+     ],
+     [
+      135.494,
+      34.705
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     7
+    ],
+    "mode": "default",
+    "caption": "D7 · 大阪 → 岚山 → 京都 → 宇治 → 大阪 · 约 151 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.487,
+      34.697
+     ],
+     [
+      135.461,
+      34.676
+     ],
+     [
+      135.464,
+      34.667
+     ],
+     [
+      135.473,
+      34.668
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     8
+    ],
+    "mode": "default",
+    "caption": "D8 · 大阪 → 京都 → 神户 → 大阪 · 约 177 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.501,
+      34.65
+     ],
+     [
+      135.485,
+      34.663
+     ],
+     [
+      135.465,
+      34.666
+     ],
+     [
+      135.461,
+      34.673
+     ],
+     [
+      135.468,
+      34.684
+     ],
+     [
+      135.495,
+      34.701
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     8
+    ],
+    "mode": "bus",
+    "caption": "D8 · 大阪 → 京都 → 神户 → 大阪 · 约 177 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.496,
+      34.701
+     ],
+     [
+      135.499,
+      34.698
+     ],
+     [
+      135.511,
+      34.711
+     ],
+     [
+      135.509,
+      34.724
+     ],
+     [
+      135.522,
+      34.734
+     ],
+     [
+      135.528,
+      34.749
+     ],
+     [
+      135.517,
+      34.76
+     ],
+     [
+      135.552,
+      34.794
+     ],
+     [
+      135.562,
+      34.828
+     ],
+     [
+      135.596,
+      34.843
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     8
+    ],
+    "mode": "bus",
+    "caption": "D8 · 大阪 → 京都 → 神户 → 大阪 · 约 177 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.596,
+      34.843
+     ],
+     [
+      135.606,
+      34.856
+     ],
+     [
+      135.627,
+      34.857
+     ],
+     [
+      135.655,
+      34.868
+     ],
+     [
+      135.665,
+      34.882
+     ],
+     [
+      135.683,
+      34.893
+     ],
+     [
+      135.693,
+      34.905
+     ],
+     [
+      135.69,
+      34.912
+     ],
+     [
+      135.698,
+      34.92
+     ],
+     [
+      135.701,
+      34.949
+     ],
+     [
+      135.709,
+      34.959
+     ],
+     [
+      135.726,
+      34.966
+     ],
+     [
+      135.733,
+      34.989
+     ],
+     [
+      135.76,
+      34.987
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     8
+    ],
+    "mode": "default",
+    "caption": "D8 · 大阪 → 京都 → 神户 → 大阪 · 约 177 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.76,
+      34.986
+     ],
+     [
+      135.769,
+      34.986
+     ],
+     [
+      135.772,
+      35.009
+     ],
+     [
+      135.79,
+      35.008
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     8
+    ],
+    "mode": "bus",
+    "caption": "D8 · 大阪 → 京都 → 神户 → 大阪 · 约 177 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.789,
+      35.013
+     ],
+     [
+      135.769,
+      35.003
+     ],
+     [
+      135.767,
+      34.996
+     ],
+     [
+      135.76,
+      34.996
+     ],
+     [
+      135.76,
+      34.99
+     ],
+     [
+      135.749,
+      34.989
+     ],
+     [
+      135.745,
+      34.955
+     ],
+     [
+      135.719,
+      34.941
+     ],
+     [
+      135.704,
+      34.909
+     ],
+     [
+      135.669,
+      34.894
+     ],
+     [
+      135.646,
+      34.865
+     ],
+     [
+      135.617,
+      34.867
+     ],
+     [
+      135.584,
+      34.852
+     ],
+     [
+      135.562,
+      34.834
+     ],
+     [
+      135.543,
+      34.808
+     ],
+     [
+      135.415,
+      34.798
+     ],
+     [
+      135.381,
+      34.771
+     ],
+     [
+      135.379,
+      34.764
+     ],
+     [
+      135.369,
+      34.764
+     ],
+     [
+      135.34,
+      34.745
+     ],
+     [
+      135.339,
+      34.739
+     ],
+     [
+      135.227,
+      34.708
+     ],
+     [
+      135.211,
+      34.7
+     ],
+     [
+      135.199,
+      34.687
+     ],
+     [
+      135.186,
+      34.686
+     ],
+     [
+      135.179,
+      34.679
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     8
+    ],
+    "mode": "default",
+    "caption": "D8 · 大阪 → 京都 → 神户 → 大阪 · 约 177 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.188,
+      34.69
+     ],
+     [
+      135.206,
+      34.703
+     ],
+     [
+      135.243,
+      34.718
+     ],
+     [
+      135.328,
+      34.739
+     ],
+     [
+      135.393,
+      34.739
+     ],
+     [
+      135.45,
+      34.729
+     ],
+     [
+      135.481,
+      34.701
+     ],
+     [
+      135.488,
+      34.698
+     ],
+     [
+      135.496,
+      34.702
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     8
+    ],
+    "mode": "default",
+    "caption": "D8 · 大阪 → 京都 → 神户 → 大阪 · 约 177 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.494,
+      34.701
+     ],
+     [
+      135.466,
+      34.683
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     8
+    ],
+    "mode": "default",
+    "caption": "D8 · 大阪 → 京都 → 神户 → 大阪 · 约 177 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.467,
+      34.683
+     ],
+     [
+      135.48,
+      34.669
+     ],
+     [
+      135.497,
+      34.668
+     ],
+     [
+      135.498,
+      34.652
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     9
+    ],
+    "mode": "bus",
+    "caption": "D9 · 大阪 → 东京 · 夜巴 · 约 459 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      135.509,
+      34.648
+     ],
+     [
+      135.511,
+      34.681
+     ],
+     [
+      135.521,
+      34.681
+     ],
+     [
+      135.52,
+      34.691
+     ],
+     [
+      135.537,
+      34.699
+     ],
+     [
+      135.561,
+      34.702
+     ],
+     [
+      135.563,
+      34.707
+     ],
+     [
+      135.597,
+      34.719
+     ],
+     [
+      135.618,
+      34.742
+     ],
+     [
+      135.703,
+      34.798
+     ],
+     [
+      135.722,
+      34.821
+     ],
+     [
+      135.725,
+      34.844
+     ],
+     [
+      135.747,
+      34.874
+     ],
+     [
+      135.781,
+      34.873
+     ],
+     [
+      135.808,
+      34.894
+     ],
+     [
+      135.807,
+      34.903
+     ],
+     [
+      135.883,
+      34.921
+     ],
+     [
+      135.888,
+      34.927
+     ],
+     [
+      135.89,
+      34.947
+     ],
+     [
+      135.955,
+      34.981
+     ],
+     [
+      135.961,
+      34.979
+     ],
+     [
+      135.962,
+      34.967
+     ],
+     [
+      135.973,
+      34.958
+     ],
+     [
+      135.992,
+      34.962
+     ],
+     [
+      136.009,
+      34.959
+     ],
+     [
+      136.046,
+      34.933
+     ],
+     [
+      136.085,
+      34.924
+     ],
+     [
+      136.134,
+      34.922
+     ],
+     [
+      136.167,
+      34.911
+     ],
+     [
+      136.203,
+      34.914
+     ],
+     [
+      136.24,
+      34.928
+     ],
+     [
+      136.297,
+      34.916
+     ],
+     [
+      136.399,
+      34.916
+     ],
+     [
+      136.423,
+      34.926
+     ],
+     [
+      136.459,
+      34.956
+     ],
+     [
+      136.468,
+      34.972
+     ],
+     [
+      136.474,
+      35.003
+     ],
+     [
+      136.487,
+      35.018
+     ],
+     [
+      136.521,
+      35.032
+     ],
+     [
+      136.592,
+      35.049
+     ],
+     [
+      136.611,
+      35.048
+     ],
+     [
+      136.649,
+      35.027
+     ],
+     [
+      136.67,
+      35.029
+     ],
+     [
+      136.69,
+      35.02
+     ],
+     [
+      136.759,
+      35.047
+     ],
+     [
+      136.795,
+      35.052
+     ],
+     [
+      136.874,
+      35.054
+     ],
+     [
+      136.926,
+      35.045
+     ],
+     [
+      136.944,
+      35.049
+     ],
+     [
+      137.01,
+      35.04
+     ],
+     [
+      137.056,
+      35.003
+     ],
+     [
+      137.145,
+      34.961
+     ],
+     [
+      137.187,
+      34.947
+     ],
+     [
+      137.209,
+      34.919
+     ],
+     [
+      137.253,
+      34.895
+     ],
+     [
+      137.273,
+      34.906
+     ],
+     [
+      137.279,
+      34.912
+     ],
+     [
+      137.277,
+      34.919
+     ],
+     [
+      137.364,
+      34.885
+     ],
+     [
+      137.399,
+      34.883
+     ],
+     [
+      137.432,
+      34.891
+     ],
+     [
+      137.466,
+      34.913
+     ],
+     [
+      137.524,
+      34.927
+     ],
+     [
+      137.607,
+      34.91
+     ],
+     [
+      137.629,
+      34.895
+     ],
+     [
+      137.655,
+      34.886
+     ],
+     [
+      137.679,
+      34.865
+     ],
+     [
+      137.7,
+      34.856
+     ],
+     [
+      137.763,
+      34.838
+     ],
+     [
+      137.796,
+      34.839
+     ],
+     [
+      137.856,
+      34.825
+     ],
+     [
+      137.89,
+      34.829
+     ],
+     [
+      137.929,
+      34.823
+     ],
+     [
+      138.001,
+      34.844
+     ],
+     [
+      138.036,
+      34.84
+     ],
+     [
+      138.112,
+      34.846
+     ],
+     [
+      138.241,
+      34.898
+     ],
+     [
+      138.274,
+      34.928
+     ],
+     [
+      138.297,
+      34.987
+     ],
+     [
+      138.309,
+      35.004
+     ],
+     [
+      138.352,
+      35.023
+     ],
+     [
+      138.372,
+      35.039
+     ],
+     [
+      138.407,
+      35.045
+     ],
+     [
+      138.453,
+      35.068
+     ],
+     [
+      138.476,
+      35.093
+     ],
+     [
+      138.489,
+      35.116
+     ],
+     [
+      138.528,
+      35.15
+     ],
+     [
+      138.592,
+      35.167
+     ],
+     [
+      138.622,
+      35.189
+     ],
+     [
+      138.664,
+      35.203
+     ],
+     [
+      138.71,
+      35.193
+     ],
+     [
+      138.767,
+      35.161
+     ],
+     [
+      138.808,
+      35.153
+     ],
+     [
+      138.865,
+      35.156
+     ],
+     [
+      138.884,
+      35.173
+     ],
+     [
+      138.889,
+      35.191
+     ],
+     [
+      138.887,
+      35.218
+     ],
+     [
+      138.908,
+      35.245
+     ],
+     [
+      138.911,
+      35.265
+     ],
+     [
+      138.925,
+      35.284
+     ],
+     [
+      138.959,
+      35.303
+     ],
+     [
+      138.972,
+      35.321
+     ],
+     [
+      138.973,
+      35.336
+     ],
+     [
+      138.986,
+      35.354
+     ],
+     [
+      139.007,
+      35.35
+     ],
+     [
+      139.025,
+      35.361
+     ],
+     [
+      139.036,
+      35.359
+     ],
+     [
+      139.053,
+      35.367
+     ],
+     [
+      139.076,
+      35.363
+     ],
+     [
+      139.097,
+      35.368
+     ],
+     [
+      139.114,
+      35.356
+     ],
+     [
+      139.178,
+      35.338
+     ],
+     [
+      139.201,
+      35.342
+     ],
+     [
+      139.209,
+      35.351
+     ],
+     [
+      139.232,
+      35.351
+     ],
+     [
+      139.236,
+      35.354
+     ],
+     [
+      139.234,
+      35.379
+     ],
+     [
+      139.281,
+      35.391
+     ],
+     [
+      139.334,
+      35.413
+     ],
+     [
+      139.357,
+      35.432
+     ],
+     [
+      139.359,
+      35.444
+     ],
+     [
+      139.378,
+      35.445
+     ],
+     [
+      139.388,
+      35.463
+     ],
+     [
+      139.39,
+      35.479
+     ],
+     [
+      139.428,
+      35.528
+     ],
+     [
+      139.441,
+      35.537
+     ],
+     [
+      139.454,
+      35.538
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     10
+    ],
+    "mode": "bus",
+    "caption": "D10 · 东京 · 秋叶原 / 上野 / 浅草 / 银座 · 约 18 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.756,
+      35.691
+     ],
+     [
+      139.763,
+      35.69
+     ],
+     [
+      139.775,
+      35.699
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     10
+    ],
+    "mode": "default",
+    "caption": "D10 · 东京 · 秋叶原 / 上野 / 浅草 / 银座 · 约 18 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.774,
+      35.699
+     ],
+     [
+      139.776,
+      35.707
+     ],
+     [
+      139.79,
+      35.707
+     ],
+     [
+      139.798,
+      35.711
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     10
+    ],
+    "mode": "default",
+    "caption": "D10 · 东京 · 秋叶原 / 上野 / 浅草 / 银座 · 约 18 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.798,
+      35.711
+     ],
+     [
+      139.775,
+      35.712
+     ],
+     [
+      139.772,
+      35.703
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     10
+    ],
+    "mode": "default",
+    "caption": "D10 · 东京 · 秋叶原 / 上野 / 浅草 / 银座 · 约 18 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.773,
+      35.698
+     ],
+     [
+      139.774,
+      35.683
+     ],
+     [
+      139.766,
+      35.672
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     10
+    ],
+    "mode": "default",
+    "caption": "D10 · 东京 · 秋叶原 / 上野 / 浅草 / 银座 · 约 18 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.765,
+      35.674
+     ],
+     [
+      139.776,
+      35.71
+     ],
+     [
+      139.785,
+      35.721
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     11
+    ],
+    "mode": "default",
+    "caption": "D11 · 东京 · 藏前 / 阿美横町 / 涩谷 / 新宿 / 有乐町 · 约 30 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.773,
+      35.708
+     ],
+     [
+      139.771,
+      35.696
+     ],
+     [
+      139.745,
+      35.693
+     ],
+     [
+      139.741,
+      35.679
+     ],
+     [
+      139.702,
+      35.659
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     11
+    ],
+    "mode": "default",
+    "caption": "D11 · 东京 · 藏前 / 阿美横町 / 涩谷 / 新宿 / 有乐町 · 约 30 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.702,
+      35.658
+     ],
+     [
+      139.704,
+      35.676
+     ],
+     [
+      139.7,
+      35.693
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     11
+    ],
+    "mode": "default",
+    "caption": "D11 · 东京 · 藏前 / 阿美横町 / 涩谷 / 新宿 / 有乐町 · 约 30 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.703,
+      35.69
+     ],
+     [
+      139.702,
+      35.659
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     11
+    ],
+    "mode": "default",
+    "caption": "D11 · 东京 · 藏前 / 阿美横町 / 涩谷 / 新宿 / 有乐町 · 约 30 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.7,
+      35.659
+     ],
+     [
+      139.736,
+      35.677
+     ],
+     [
+      139.743,
+      35.671
+     ],
+     [
+      139.76,
+      35.667
+     ],
+     [
+      139.765,
+      35.671
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     11
+    ],
+    "mode": "default",
+    "caption": "D11 · 东京 · 藏前 / 阿美横町 / 涩谷 / 新宿 / 有乐町 · 约 30 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.766,
+      35.675
+     ],
+     [
+      139.77,
+      35.673
+     ],
+     [
+      139.785,
+      35.688
+     ],
+     [
+      139.791,
+      35.704
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     12
+    ],
+    "mode": "default",
+    "caption": "D12 · 东京 → 江之岛 / 镰仓高校前 / 七里滨 · 约 43 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.57,
+      35.621
+     ],
+     [
+      139.561,
+      35.616
+     ],
+     [
+      139.525,
+      35.615
+     ],
+     [
+      139.512,
+      35.607
+     ],
+     [
+      139.495,
+      35.587
+     ],
+     [
+      139.476,
+      35.581
+     ],
+     [
+      139.46,
+      35.553
+     ],
+     [
+      139.447,
+      35.546
+     ],
+     [
+      139.435,
+      35.529
+     ],
+     [
+      139.466,
+      35.46
+     ],
+     [
+      139.465,
+      35.402
+     ],
+     [
+      139.473,
+      35.378
+     ],
+     [
+      139.475,
+      35.351
+     ],
+     [
+      139.479,
+      35.339
+     ],
+     [
+      139.487,
+      35.337
+     ],
+     [
+      139.482,
+      35.317
+     ],
+     [
+      139.487,
+      35.311
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     13
+    ],
+    "mode": "bus",
+    "caption": "D13 · 江之岛 → 小田原 → 箱根 → 御殿场 → 山中湖 · 约 107 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.487,
+      35.309
+     ],
+     [
+      139.488,
+      35.339
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     13
+    ],
+    "mode": "bus",
+    "caption": "D13 · 江之岛 → 小田原 → 箱根 → 御殿场 → 山中湖 · 约 107 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.488,
+      35.339
+     ],
+     [
+      139.352,
+      35.327
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     13
+    ],
+    "mode": "bus",
+    "caption": "D13 · 江之岛 → 小田原 → 箱根 → 御殿场 → 山中湖 · 约 107 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.352,
+      35.327
+     ],
+     [
+      139.36,
+      35.324
+     ],
+     [
+      139.362,
+      35.317
+     ],
+     [
+      139.376,
+      35.32
+     ],
+     [
+      139.417,
+      35.318
+     ],
+     [
+      139.453,
+      35.327
+     ],
+     [
+      139.467,
+      35.335
+     ],
+     [
+      139.418,
+      35.337
+     ],
+     [
+      139.393,
+      35.329
+     ],
+     [
+      139.382,
+      35.333
+     ],
+     [
+      139.341,
+      35.332
+     ],
+     [
+      139.345,
+      35.315
+     ],
+     [
+      139.272,
+      35.304
+     ],
+     [
+      139.205,
+      35.278
+     ],
+     [
+      139.185,
+      35.265
+     ],
+     [
+      139.178,
+      35.275
+     ],
+     [
+      139.16,
+      35.259
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     13
+    ],
+    "mode": "bus",
+    "caption": "D13 · 江之岛 → 小田原 → 箱根 → 御殿场 → 山中湖 · 约 107 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.16,
+      35.259
+     ],
+     [
+      139.159,
+      35.248
+     ],
+     [
+      139.132,
+      35.247
+     ],
+     [
+      139.101,
+      35.232
+     ],
+     [
+      139.069,
+      35.237
+     ],
+     [
+      139.054,
+      35.246
+     ],
+     [
+      139.052,
+      35.252
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     13
+    ],
+    "mode": "bus",
+    "caption": "D13 · 江之岛 → 小田原 → 箱根 → 御殿场 → 山中湖 · 约 107 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.052,
+      35.252
+     ],
+     [
+      139.029,
+      35.261
+     ],
+     [
+      139.001,
+      35.278
+     ],
+     [
+      138.993,
+      35.275
+     ],
+     [
+      138.96,
+      35.304
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     13
+    ],
+    "mode": "bus",
+    "caption": "D13 · 江之岛 → 小田原 → 箱根 → 御殿场 → 山中湖 · 约 107 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      138.956,
+      35.293
+     ],
+     [
+      138.88,
+      35.321
+     ],
+     [
+      138.865,
+      35.362
+     ],
+     [
+      138.858,
+      35.367
+     ],
+     [
+      138.859,
+      35.381
+     ],
+     [
+      138.854,
+      35.382
+     ],
+     [
+      138.876,
+      35.407
+     ],
+     [
+      138.863,
+      35.409
+     ],
+     [
+      138.849,
+      35.425
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     14
+    ],
+    "mode": "bus",
+    "caption": "D14 · 山中湖 → 河口湖 → 忍野八海 → 强罗 · 约 76 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      138.849,
+      35.426
+     ],
+     [
+      138.847,
+      35.433
+     ],
+     [
+      138.858,
+      35.457
+     ],
+     [
+      138.842,
+      35.461
+     ],
+     [
+      138.834,
+      35.478
+     ],
+     [
+      138.819,
+      35.476
+     ],
+     [
+      138.801,
+      35.486
+     ],
+     [
+      138.785,
+      35.487
+     ],
+     [
+      138.768,
+      35.502
+     ],
+     [
+      138.775,
+      35.511
+     ],
+     [
+      138.767,
+      35.514
+     ],
+     [
+      138.776,
+      35.52
+     ],
+     [
+      138.761,
+      35.526
+     ],
+     [
+      138.75,
+      35.524
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     14
+    ],
+    "mode": "bus",
+    "caption": "D14 · 山中湖 → 河口湖 → 忍野八海 → 强罗 · 约 76 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      138.752,
+      35.523
+     ],
+     [
+      138.764,
+      35.498
+     ],
+     [
+      138.77,
+      35.5
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     14
+    ],
+    "mode": "bus",
+    "caption": "D14 · 山中湖 → 河口湖 → 忍野八海 → 强罗 · 约 76 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      138.77,
+      35.5
+     ],
+     [
+      138.788,
+      35.486
+     ],
+     [
+      138.8,
+      35.486
+     ],
+     [
+      138.81,
+      35.481
+     ],
+     [
+      138.804,
+      35.458
+     ],
+     [
+      138.816,
+      35.45
+     ],
+     [
+      138.842,
+      35.46
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     14
+    ],
+    "mode": "bus",
+    "caption": "D14 · 山中湖 → 河口湖 → 忍野八海 → 强罗 · 约 76 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      138.842,
+      35.461
+     ],
+     [
+      138.858,
+      35.457
+     ],
+     [
+      138.846,
+      35.431
+     ],
+     [
+      138.836,
+      35.434
+     ],
+     [
+      138.841,
+      35.424
+     ],
+     [
+      138.838,
+      35.407
+     ],
+     [
+      138.849,
+      35.364
+     ],
+     [
+      138.868,
+      35.359
+     ],
+     [
+      138.906,
+      35.323
+     ],
+     [
+      138.946,
+      35.294
+     ],
+     [
+      138.951,
+      35.295
+     ],
+     [
+      138.962,
+      35.309
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     14
+    ],
+    "mode": "bus",
+    "caption": "D14 · 山中湖 → 河口湖 → 忍野八海 → 强罗 · 约 76 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      138.962,
+      35.309
+     ],
+     [
+      138.988,
+      35.281
+     ],
+     [
+      138.997,
+      35.277
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     14
+    ],
+    "mode": "bus",
+    "caption": "D14 · 山中湖 → 河口湖 → 忍野八海 → 强罗 · 约 76 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.001,
+      35.278
+     ],
+     [
+      139.052,
+      35.252
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     15
+    ],
+    "mode": "default",
+    "caption": "D15 · 强罗 → 大涌谷 / 芦之湖 → 东京 → 羽田 · 约 127 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.036,
+      35.246
+     ],
+     [
+      139.054,
+      35.239
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     15
+    ],
+    "mode": "bus",
+    "caption": "D15 · 强罗 → 大涌谷 / 芦之湖 → 东京 → 羽田 · 约 127 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.025,
+      35.189
+     ],
+     [
+      139.033,
+      35.206
+     ],
+     [
+      139.038,
+      35.208
+     ],
+     [
+      139.037,
+      35.216
+     ],
+     [
+      139.048,
+      35.222
+     ],
+     [
+      139.048,
+      35.25
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     15
+    ],
+    "mode": "default",
+    "caption": "D15 · 强罗 → 大涌谷 / 芦之湖 → 东京 → 羽田 · 约 127 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.063,
+      35.242
+     ],
+     [
+      139.083,
+      35.232
+     ],
+     [
+      139.102,
+      35.232
+     ],
+     [
+      139.113,
+      35.235
+     ],
+     [
+      139.129,
+      35.246
+     ],
+     [
+      139.147,
+      35.245
+     ],
+     [
+      139.154,
+      35.254
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     15
+    ],
+    "mode": "default",
+    "caption": "D15 · 强罗 → 大涌谷 / 芦之湖 → 东京 → 羽田 · 约 127 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.156,
+      35.257
+     ],
+     [
+      139.155,
+      35.281
+     ],
+     [
+      139.148,
+      35.289
+     ],
+     [
+      139.131,
+      35.338
+     ],
+     [
+      139.153,
+      35.35
+     ],
+     [
+      139.166,
+      35.373
+     ],
+     [
+      139.222,
+      35.372
+     ],
+     [
+      139.231,
+      35.365
+     ],
+     [
+      139.246,
+      35.363
+     ],
+     [
+      139.319,
+      35.399
+     ],
+     [
+      139.35,
+      35.422
+     ],
+     [
+      139.364,
+      35.439
+     ],
+     [
+      139.38,
+      35.444
+     ],
+     [
+      139.395,
+      35.456
+     ],
+     [
+      139.401,
+      35.49
+     ],
+     [
+      139.447,
+      35.546
+     ],
+     [
+      139.459,
+      35.552
+     ],
+     [
+      139.477,
+      35.581
+     ],
+     [
+      139.495,
+      35.587
+     ],
+     [
+      139.503,
+      35.6
+     ],
+     [
+      139.524,
+      35.614
+     ],
+     [
+      139.562,
+      35.616
+     ],
+     [
+      139.581,
+      35.635
+     ],
+     [
+      139.663,
+      35.659
+     ],
+     [
+      139.69,
+      35.67
+     ],
+     [
+      139.697,
+      35.682
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     15
+    ],
+    "mode": "default",
+    "caption": "D15 · 强罗 → 大涌谷 / 芦之湖 → 东京 → 羽田 · 约 127 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.7,
+      35.691
+     ],
+     [
+      139.729,
+      35.686
+     ],
+     [
+      139.739,
+      35.674
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "japan",
+    "region": "japan",
+    "kind": "segment",
+    "days": [
+     15
+    ],
+    "mode": "default",
+    "caption": "D15 · 强罗 → 大涌谷 / 芦之湖 → 东京 → 羽田 · 约 127 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      139.741,
+      35.672
+     ],
+     [
+      139.755,
+      35.668
+     ],
+     [
+      139.749,
+      35.649
+     ],
+     [
+      139.739,
+      35.636
+     ],
+     [
+      139.743,
+      35.606
+     ],
+     [
+      139.735,
+      35.578
+     ],
+     [
+      139.724,
+      35.561
+     ],
+     [
+      139.731,
+      35.553
+     ],
+     [
+      139.768,
+      35.545
+     ]
+    ]
+   }
+  }
+ ]
+}

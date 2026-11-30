@@ -10,6 +10,9 @@
   color: var(--ink);
 }
 .chapter-maps .route-panels { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+/* 只有一个面板（如西藏大环线）时占满整行，地图更高 */
+.chapter-maps .route-panels.single { grid-template-columns: 1fr; }
+.chapter-maps .route-panels.single .route-map { height: clamp(420px, min(46vw, calc(100svh - 300px)), 640px); }
 .chapter-maps .route-panel {
   border: 1px solid var(--ink); background: var(--paper);
   display: flex; flex-direction: column; min-width: 0;
@@ -67,6 +70,7 @@
   vertical-align: middle; margin-right: 5px;
 }
 .chapter-maps .route-legend .bus i { border-top-style: dashed; }
+.chapter-maps .route-legend .car i { border-top-style: solid; }
 
 .chapter-maps .route-connector {
   margin-top: 28px; background: var(--ink); color: var(--paper);
@@ -110,6 +114,26 @@
 }
 .chapter-maps .leaflet-control-attribution a { color: inherit !important; }
 
+/* 周边地区名与位置小图：都很淡，不和路线抢 */
+.chapter-maps .geo-icon { background: none; border: 0; }
+.chapter-maps .geo-label {
+  position: absolute; transform: translate(-50%, -50%); white-space: nowrap; text-align: center;
+  color: var(--ink); opacity: 0.32; line-height: 1.15; pointer-events: none;
+}
+.chapter-maps .geo-label b { display: block; font-family: var(--serif); font-weight: 400; font-size: 12px; letter-spacing: 0.3em; }
+.chapter-maps .geo-label i { display: block; font-style: normal; font-size: 8px; letter-spacing: 0.32em; margin-top: 1px; }
+.chapter-maps .geo-label.big b { font-size: 22px; letter-spacing: 0.5em; }
+.chapter-maps .geo-label.big { opacity: 0.18; }
+.chapter-maps .geo-label.range b { font-style: italic; font-size: 11px; }
+.chapter-maps .route-inset {
+  margin: 0 0 10px 10px !important; width: var(--inset-w, 150px); border: 1px solid var(--ink); background: var(--paper);
+  box-shadow: 0 0 0 3px rgba(242, 238, 227, 0.85); pointer-events: none;
+}
+.chapter-maps .leaflet-right .route-inset { margin: 0 10px 6px 0 !important; }
+.chapter-maps .route-inset img { display: block; width: 100%; height: auto; max-width: none; }
+.chapter-maps .route-map.compact .route-inset { width: calc(var(--inset-w, 150px) * 0.6); }
+.chapter-maps .route-map.compact .geo-label { display: none; }
+
 /* stops, labels, badges */
 .chapter-maps .stop-icon, .chapter-maps .badge-icon, .chapter-maps .ring-icon { background: none; border: 0; }
 .chapter-maps .stop { position: relative; width: 0; height: 0; }
@@ -128,6 +152,8 @@
 .chapter-maps .pos-l .lbl { right: 9px; top: -12px; text-align: right; }
 .chapter-maps .pos-t .lbl { left: 0; bottom: 10px; transform: translateX(-50%); text-align: center; }
 .chapter-maps .pos-b .lbl { left: 0; top: 10px; transform: translateX(-50%); text-align: center; }
+.chapter-maps .route-map.compact .stop.minor .lbl { display: none; }
+.chapter-maps .route-map.compact .stop.minor.on .lbl { display: block; }
 .chapter-maps .stop.on .dot { background: var(--acid); box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--ink); }
 .chapter-maps .stop.on .lbl b { background: var(--acid); padding: 0 3px; margin: 0 -3px; }
 
@@ -169,8 +195,41 @@
   .chapter-maps .route-conn-main { font-size: 30px; }
   .chapter-maps .route-panel-head { padding: 9px 10px 8px; }
   .chapter-maps .route-panel-foot { padding: 8px 10px 10px; }
+  /* 窄屏：图例单独一行，Day 按钮占满整行 */
+  .chapter-maps .route-panel-foot { grid-template-columns: 1fr; }
+  .chapter-maps .route-legend { grid-column: 1; }
 }
 
 @media (max-width: 900px) {
   .chapter-maps .route-credit { flex-direction: column; gap: 4px; }
 }
+
+/* 总览条（方案 A）：一条细长的全程图，统一粗底图，只交代位置 */
+.chapter-maps .route-overview { border: 1px solid var(--ink); background: var(--paper); margin-bottom: var(--gap); }
+.chapter-maps .route-map.overview-map { height: clamp(240px, 28vw, 400px); cursor: default; }
+.chapter-maps .frame-icon { background: none; border: 0; }
+.chapter-maps .frame-label.sw { transform: translate(calc(-100% - 2px), 2px); }
+.chapter-maps .frame-label {
+  position: absolute; transform: translate(4px, -100%); white-space: nowrap;
+  font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink);
+  background: var(--paper); padding: 1px 4px; border: 1px solid var(--ink);
+}
+
+/* 放大镜框（方案 B）：主图上叠的小细节图 + 引线 */
+.chapter-maps .route-callout {
+  position: absolute; z-index: 700; border: 1px solid var(--ink); background: var(--paper);
+  box-shadow: 0 0 0 4px rgba(242, 238, 227, 0.9);
+}
+.chapter-maps .route-map.callout-map { width: 100%; height: 100%; cursor: default; }
+.chapter-maps .callout-label {
+  position: absolute; left: 6px; top: 6px; z-index: 800; pointer-events: none;
+  font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  background: var(--paper); padding: 1px 4px; border: 1px solid var(--ink);
+}
+.chapter-maps .callout-leaders { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 690; pointer-events: none; overflow: visible; }
+.chapter-maps .callout-leaders rect { fill: none; stroke: #111; stroke-width: 1; stroke-dasharray: 3 3; }
+.chapter-maps .callout-leaders line { stroke: #111; stroke-width: 0.8; opacity: 0.55; }
+
+.chapter-maps { position: relative; }
+.chapter-maps .overview-leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; overflow: visible; }
+.chapter-maps .overview-leaders line { stroke: #111; stroke-width: 0.8; stroke-dasharray: 3 3; opacity: 0.6; }

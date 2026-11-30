@@ -1,85 +1,6 @@
-/* 章节交互地图：本地 GSI 矢量底图 + Timeline 路线。由 site.js 调用 window.renderChapterMaps(host)。 */
+/* 章节交互地图：本地矢量底图 + 路线。配置在 data/<章节>-map.js 的 window.CHAPTER_MAP，
+   由 site.js 调用 window.renderChapterMaps(host)。本文件只负责画，不放任何章节专属内容。 */
 (function () {
-  var REGIONS = {
-    kansai: {
-      el: "map-kansai",
-      data: "data/map/kansai.json",
-      bounds: [[34.35, 134.96], [35.10, 136.02]],
-      days: [1, 2, 3, 4, 5, 6, 7, 8, 9],
-      local: { day: [2, 3, 9], at: [34.690, 135.500], label: "大阪 Osaka" },
-      stops: [
-        { n: "关西机场 KIX", e: "", d: "D1", lat: 34.432, lon: 135.237, pos: "t", days: [1] },
-        { n: "大阪", e: "Osaka", d: "D1–9", lat: 34.690, lon: 135.500, pos: "r", days: [1, 2, 3, 4, 5, 7, 8, 9] },
-        { n: "奈良", e: "Nara", d: "D4–5", lat: 34.681, lon: 135.818, pos: "r", days: [4, 5] },
-        { n: "京都", e: "Kyoto", d: "D6–8", lat: 35.012, lon: 135.768, pos: "r", days: [6, 7, 8] },
-        { n: "岚山", e: "Arashiyama", d: "D7", lat: 35.017, lon: 135.678, pos: "l", days: [7] },
-        { n: "宇治", e: "Uji", d: "D7", lat: 34.884, lon: 135.807, pos: "r", days: [7] },
-        { n: "神户", e: "Kobe", d: "D8", lat: 34.690, lon: 135.196, pos: "l", days: [8] }
-      ],
-      segments: [
-        { days: [1], badge: ["D1", 34.505, 135.420], path: [[34.432, 135.237], [34.460, 135.300], [34.520, 135.380], [34.600, 135.450], [34.660, 135.490], [34.690, 135.500]] },
-        { days: [4, 5], badge: ["D4–5", 34.700, 135.690], path: [[34.690, 135.500], [34.700, 135.560], [34.700, 135.620], [34.695, 135.690], [34.681, 135.760], [34.681, 135.818]] },
-        { days: [6, 8], badge: ["D6–8", 34.900, 135.690], path: [[34.690, 135.500], [34.760, 135.560], [34.830, 135.620], [34.900, 135.680], [34.960, 135.730], [35.012, 135.768]] },
-        { days: [7], badge: ["D7", 34.850, 135.555], path: [[34.690, 135.500], [34.750, 135.530], [34.820, 135.560], [34.890, 135.600], [34.960, 135.640], [35.000, 135.670], [35.017, 135.678]] },
-        { days: [7], path: [[35.017, 135.678], [35.000, 135.720], [35.012, 135.768]] },
-        { days: [7], path: [[35.012, 135.768], [34.980, 135.780], [34.940, 135.790], [34.900, 135.800], [34.884, 135.807]] },
-        { days: [7], path: [[34.884, 135.807], [34.860, 135.760], [34.820, 135.700], [34.770, 135.630], [34.730, 135.560], [34.690, 135.500]] },
-        { days: [8], path: [[34.690, 135.196], [34.700, 135.250], [34.710, 135.310], [34.690, 135.360], [34.690, 135.420], [34.690, 135.500]] },
-        { days: [8], bus: true, path: [[35.012, 135.768], [34.960, 135.700], [34.900, 135.620], [34.840, 135.560], [34.780, 135.500], [34.740, 135.430], [34.710, 135.360], [34.690, 135.196]] }
-      ],
-      captions: {
-        1: "D1 · 关西机场 → 大阪 / 34.2 km · 南海电铁",
-        2: "D2 · 大阪慢日 · 难波 / 道顿堀",
-        3: "D3 · 大阪 · 道顿堀 / 梅田",
-        4: "D4 · 大阪 → 奈良 / 21.1 km",
-        5: "D5 · 奈良 → 大阪 / 23.4 km",
-        6: "D6 · 大阪 ⇄ 京都 / 84.8 km",
-        7: "D7 · 大阪 → 岚山 → 京都 → 宇治 → 大阪 / 119 km",
-        8: "D8 · 大阪 → 京都 → 神户 → 大阪 / 139 km",
-        9: "D9 · 大阪 → 东京 · 夜巴 / 374.8 km"
-      }
-    },
-    kanto: {
-      el: "map-kanto",
-      data: "data/map/kanto.json",
-      bounds: [[35.02, 138.68], [35.74, 139.93]],
-      days: [10, 11, 12, 13, 14, 15],
-      local: { day: [10, 11], at: [35.681, 139.767], label: "东京 Tokyo" },
-      stops: [
-        { n: "东京", e: "Tokyo", d: "D10–11", lat: 35.681, lon: 139.767, pos: "l", days: [10, 11, 12, 15] },
-        { n: "江之岛", e: "Enoshima", d: "D12", lat: 35.309, lon: 139.487, pos: "b", days: [12, 13] },
-        { n: "箱根·强罗", e: "Hakone · Gora", d: "D13–15", lat: 35.247, lon: 139.045, pos: "t", days: [13, 14, 15] },
-        { n: "御殿场", e: "Gotemba", d: "D13", lat: 35.308, lon: 138.934, pos: "b", days: [13] },
-        { n: "山中湖", e: "Lake Yamanaka", d: "D13", lat: 35.421, lon: 138.876, pos: "l", days: [13, 14] },
-        { n: "河口湖", e: "Lake Kawaguchi", d: "D14", lat: 35.517, lon: 138.751, pos: "l", days: [14] },
-        { n: "忍野八海", e: "Oshino", d: "D14", lat: 35.460, lon: 138.895, pos: "r", days: [14] },
-        { n: "芦之湖", e: "Lake Ashi", d: "D15", lat: 35.204, lon: 139.026, pos: "b", days: [15] },
-        { n: "小田原", e: "Odawara", d: "D13 · D15", lat: 35.256, lon: 139.155, pos: "r", days: [13, 15] },
-        { n: "羽田", e: "Haneda", d: "D15", lat: 35.549, lon: 139.780, pos: "l", days: [15] }
-      ],
-      segments: [
-        { days: [12], badge: ["D12", 35.450, 139.620], path: [[35.681, 139.767], [35.628, 139.739], [35.550, 139.700], [35.466, 139.622], [35.400, 139.560], [35.353, 139.531], [35.339, 139.487], [35.309, 139.487]] },
-        { days: [13], bus: true, badge: ["D13", 35.320, 138.990], path: [[35.309, 139.487], [35.330, 139.400], [35.330, 139.340], [35.300, 139.230], [35.256, 139.155], [35.232, 139.107]] },
-        { days: [13], bus: true, path: [[35.232, 139.107], [35.240, 139.075], [35.247, 139.045], [35.272, 138.995], [35.308, 138.934]] },
-        { days: [13], path: [[35.308, 138.934], [35.350, 138.930], [35.390, 138.900], [35.421, 138.876]] },
-        { days: [14], bus: true, badge: ["D14", 35.443, 138.848], path: [[35.421, 138.876], [35.440, 138.850], [35.470, 138.800], [35.500, 138.770], [35.517, 138.751]] },
-        { days: [14], bus: true, path: [[35.517, 138.751], [35.490, 138.800], [35.470, 138.850], [35.460, 138.895]] },
-        { days: [14], bus: true, path: [[35.460, 138.895], [35.400, 138.930], [35.330, 138.980], [35.280, 139.020], [35.247, 139.045]] },
-        { days: [15], path: [[35.247, 139.045], [35.240, 139.020], [35.230, 139.010], [35.204, 139.026]] },
-        { days: [15], path: [[35.247, 139.045], [35.232, 139.107], [35.240, 139.130], [35.256, 139.155]] },
-        { days: [15], badge: ["D15", 35.450, 139.500], path: [[35.256, 139.155], [35.350, 139.250], [35.450, 139.450], [35.507, 139.617], [35.628, 139.739], [35.681, 139.767]] },
-        { days: [15], path: [[35.681, 139.767], [35.628, 139.739], [35.590, 139.750], [35.549, 139.780]] }
-      ],
-      captions: {
-        10: "D10 · 东京 · 秋叶原 / 上野 / 浅草 / 银座",
-        11: "D11 · 东京 · 藏前 / 阿美横町 / 涩谷 / 新宿 / 有乐町",
-        12: "D12 · 东京 → 江之岛 / 镰仓高校前 / 七里滨",
-        13: "D13 · 江之岛 → 小田原 → 箱根 → 御殿场 → 山中湖",
-        14: "D14 · 山中湖 → 河口湖 → 忍野八海 → 强罗",
-        15: "D15 · 强罗 → 大涌谷 / 芦之湖 → 东京 → 羽田"
-      }
-    }
-  };
 
   function smooth(pts, steps) {
     if (pts.length < 3) return pts;
@@ -97,58 +18,111 @@
   }
 
   async function buildRegion(key, cfg) {
+    var holder = document.getElementById(cfg.el);
+    if (!holder || holder._leaflet_id) return null;  // 已经建过（或容器不在）就不再建
+    var still = !!cfg.static;  // 总览条、放大镜框：不能拖动缩放，只用来看
     var map = L.map(cfg.el, {
-      zoomControl: true,
-      attributionControl: true,
+      zoomControl: !still,
+      attributionControl: !still,
+      dragging: !still, touchZoom: !still, doubleClickZoom: !still, boxZoom: !still, keyboard: !still,
       scrollWheelZoom: false,
       zoomSnap: 0.25,
       zoomDelta: 0.5,
-      minZoom: 8,
-      maxZoom: 12,
+      minZoom: cfg.minZoom || 8,
+      maxZoom: cfg.maxZoom || 12,
       maxBounds: [[cfg.bounds[0][0] - 0.15, cfg.bounds[0][1] - 0.15], [cfg.bounds[1][0] + 0.15, cfg.bounds[1][1] + 0.15]],
       maxBoundsViscosity: 0.7
     });
-    map.attributionControl.setPrefix(false);
-    map.attributionControl.addAttribution("© 国土地理院");
+    if (!still) {
+      map.attributionControl.setPrefix(false);
+      map.attributionControl.addAttribution(window.CHAPTER_MAP.attribution || "");
+    }
 
+    map.createPane("geo"); map.getPane("geo").style.zIndex = 440; map.getPane("geo").style.pointerEvents = "none";
     map.createPane("route"); map.getPane("route").style.zIndex = 450;
     map.createPane("badge"); map.getPane("badge").style.zIndex = 620;
     map.createPane("stop"); map.getPane("stop").style.zIndex = 630;
 
     var baseRenderer = L.canvas({ padding: 0.5 });
-    var res = await fetch(cfg.data);
-    if (!res.ok) throw new Error("HTTP " + res.status + " " + cfg.data);
-    var json = await res.json();
+    // data 可以是一个文件，也可以是几个文件（例如日本：关西 + 关东的细节底图 + 中间的补白），按图层合并
+    var files = Array.isArray(cfg.data) ? cfg.data : [cfg.data];
+    var parts = await Promise.all(files.map(async function (f) {
+      var res = await fetch(f);
+      if (!res.ok) throw new Error("HTTP " + res.status + " " + f);
+      return res.json();
+    }));
+    var json = {};
+    parts.forEach(function (p) {
+      Object.keys(p).forEach(function (k) { json[k] = (json[k] || []).concat(p[k]); });
+    });
 
-    /* 陆地留纸色，水面是酸黄；道路/铁路只做很浅的印刷底纹 */
-    L.geoJSON(json.water, {
-      renderer: baseRenderer, interactive: false,
-      style: { color: "#111", weight: 0.7, opacity: 0.9, fillColor: "#c9d256", fillOpacity: 1, lineJoin: "round" }
-    }).addTo(map);
-    L.geoJSON(json.river, {
-      renderer: baseRenderer, interactive: false,
-      style: { color: "#111", weight: 0.4, opacity: 0.26, fill: false }
-    }).addTo(map);
-    L.geoJSON(json.road, {
-      renderer: baseRenderer, interactive: false,
-      style: { color: "#111", weight: 0.28, opacity: 0.10, fill: false }
-    }).addTo(map);
-    L.geoJSON(json.rail, {
-      renderer: baseRenderer, interactive: false,
-      style: { color: "#111", weight: 0.34, opacity: 0.16, fill: false }
-    }).addTo(map);
+    /* 陆地留纸色，水面是酸黄，冰川是更白的纸；河流/道路/铁路只做很浅的印刷底纹，国界用虚线 */
+    var BASE = [
+      ["water", { color: "#111", weight: 0.7, opacity: 0.9, fillColor: "#c9d256", fillOpacity: 1, lineJoin: "round" }],
+      ["glacier", { color: "#111", weight: 0.3, opacity: 0.22, fillColor: "#ffffff", fillOpacity: 0.6 }],
+      ["river", { color: "#111", weight: 0.4, opacity: 0.26, fill: false }],
+      ["road", { color: "#111", weight: 0.28, opacity: 0.10, fill: false }],
+      ["rail", { color: "#111", weight: 0.34, opacity: 0.16, fill: false }],
+      ["border", { color: "#111", weight: 0.8, opacity: 0.4, dashArray: "5 4", fill: false }]
+    ];
+    BASE.forEach(function (b) {
+      if (!json[b[0]]) return;
+      var style = Object.assign({}, b[1], (cfg.baseStyle || {})[b[0]] || {});
+      L.geoJSON(json[b[0]], { renderer: baseRenderer, interactive: false, style: style }).addTo(map);
+    });
+
+    /* 周边的地区名：很淡，只用来告诉读者这片地方在哪里 */
+    (cfg.labels || []).forEach(function (g) {
+      L.marker([g.lat, g.lon], {
+        pane: "geo", interactive: false, keyboard: false,
+        icon: L.divIcon({ className: "geo-icon", html: '<span class="geo-label ' + (g.cls || "") + '"><b>' + g.zh + "</b>" + (g.en ? "<i>" + g.en + "</i>" : "") + "</span>", iconSize: [0, 0], iconAnchor: [0, 0] })
+      }).addTo(map);
+    });
+
+    /* 左下角的小位置图：整个国家里这条路线在哪 */
+    if (cfg.inset) {
+      var Inset = L.Control.extend({
+        options: { position: cfg.inset.position || "bottomleft" },
+        onAdd: function () {
+          var d = L.DomUtil.create("div", "route-inset");
+          if (cfg.inset.width) d.style.setProperty("--inset-w", cfg.inset.width + "px");
+          d.innerHTML = '<img src="' + cfg.inset.src + '" alt="' + (cfg.inset.alt || "") + '">';
+          return d;
+        }
+      });
+      new Inset().addTo(map);
+    }
 
     var segs = [];
     for (var si = 0; si < cfg.segments.length; si++) {
       var s = cfg.segments[si];
       var pts = smooth(s.path, 12);
-      var casing = L.polyline(pts, { pane: "route", interactive: false, color: "#c9d256", weight: 7, opacity: 1, lineCap: "round", lineJoin: "round" }).addTo(map);
+      var W = cfg.lineWeight || 2.4;
+      // transit：长途转场（如夜巴），只画细的浅虚线，不加底色，免得抢主路线的风头
+      var casing = s.transit ? null : L.polyline(pts, { pane: "route", interactive: false, color: "#c9d256", weight: W + 4.6, opacity: 1, lineCap: "round", lineJoin: "round" }).addTo(map);
       var line = L.polyline(pts, {
-        pane: "route", interactive: false, color: "#111", weight: 2.4, opacity: 1, lineCap: "round", lineJoin: "round",
-        dashArray: s.bus ? "2 5" : null
+        pane: "route", interactive: false, color: "#111", lineCap: "round", lineJoin: "round",
+        weight: s.transit ? 1.2 : W, opacity: s.transit ? 0.45 : 1,
+        dashArray: s.transit ? "3 5" : s.bus ? "2 5" : null
       }).addTo(map);
       segs.push({ cfg: s, casing: casing, line: line });
     }
+
+    /* 总览条上的方框：标出下面细节图的范围，点击跳到那张图 */
+    (cfg.frames || []).forEach(function (f) {
+      var r = L.rectangle(f.bounds, { pane: "route", color: "#111", weight: 1, dashArray: "4 3", fill: true, fillColor: "#f2eee3", fillOpacity: 0.25, interactive: !!f.target });
+      r.addTo(map);
+      // 标签默认在方框左上角上方；pos: "sw" 放到左下角外侧，两个方框靠得近时互不遮挡
+      var sw = f.pos === "sw";
+      L.marker(sw ? [f.bounds[0][0], f.bounds[0][1]] : [f.bounds[1][0], f.bounds[0][1]], {
+        pane: "badge", interactive: false,
+        icon: L.divIcon({ className: "frame-icon", html: '<span class="frame-label' + (sw ? " sw" : "") + '">' + f.label + "</span>", iconSize: [0, 0], iconAnchor: [0, 0] })
+      }).addTo(map);
+      if (f.target) r.on("click", function () {
+        var el = document.getElementById(f.target);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
 
     var badges = [];
     for (var bi = 0; bi < cfg.segments.length; bi++) {
@@ -167,7 +141,7 @@
     for (var ti = 0; ti < cfg.stops.length; ti++) {
       var st = cfg.stops[ti];
       var lbl = st.noLabel ? "" : '<span class="lbl"><b>' + st.n + "</b><span>" + st.d + "</span></span>";
-      var html = '<div class="stop pos-' + st.pos + '"><span class="dot"></span>' + lbl + "</div>";
+      var html = '<div class="stop pos-' + st.pos + (st.minor ? " minor" : "") + '"><span class="dot"></span>' + lbl + "</div>";
       var m = L.marker([st.lat, st.lon], {
         pane: "stop",
         icon: L.divIcon({ className: "stop-icon", html: html, iconSize: [1, 1], iconAnchor: [0, 0] }),
@@ -178,15 +152,15 @@
       stops.push({ cfg: st, marker: m });
     }
 
-    var ring = null;
-    if (cfg.local) {
-      ring = L.marker(cfg.local.at, {
+    // 城市里活动的那几天用虚线圈表示；local 可以是一个，也可以是几个（日本：大阪、东京）
+    var rings = (cfg.local ? [].concat(cfg.local) : []).map(function (lc) {
+      return { cfg: lc, marker: L.marker(lc.at, {
         pane: "stop", interactive: false,
         icon: L.divIcon({ className: "ring-icon", html: '<div class="local-ring"></div>', iconSize: [30, 30], iconAnchor: [15, 15] })
-      }).addTo(map);
-    }
+      }).addTo(map) };
+    });
 
-    var active = null;
+    var active = null, callouts = null;
     var cap = document.getElementById("cap-" + key);
     var strip = document.getElementById("strip-" + key);
 
@@ -194,8 +168,9 @@
       active = (d === null || d === undefined) ? null : Number(d);
       for (var i = 0; i < segs.length; i++) {
         var on = active === null || segs[i].cfg.days.indexOf(active) !== -1;
-        segs[i].casing.setStyle({ opacity: on ? 1 : 0.10, weight: active !== null && on ? 8 : 7 });
-        segs[i].line.setStyle({ opacity: on ? 1 : 0.12, weight: active !== null && on ? 3.1 : 2.4 });
+        var W2 = cfg.lineWeight || 2.4, tr = segs[i].cfg.transit;
+        if (segs[i].casing) segs[i].casing.setStyle({ opacity: on ? 1 : 0.10, weight: W2 + (active !== null && on ? 5.6 : 4.6) });
+        segs[i].line.setStyle({ opacity: on ? (tr ? 0.7 : 1) : 0.12, weight: tr ? 1.2 : (active !== null && on ? W2 + 0.7 : W2) });
       }
       for (var j = 0; j < badges.length; j++) {
         var bon = active === null || badges[j].days.indexOf(active) !== -1;
@@ -209,12 +184,14 @@
         var inner = sel && sel.querySelector(".stop");
         if (inner) inner.classList.toggle("on", active !== null && son);
       }
-      if (ring) {
-        var ron = active !== null && cfg.local.day.indexOf(active) !== -1;
-        var rel = ring.getElement();
+      rings.forEach(function (rg) {
+        var ron = active !== null && rg.cfg.day.indexOf(active) !== -1;
+        var rel = rg.marker.getElement();
         var r = rel && rel.querySelector(".local-ring");
         if (r) r.classList.toggle("on", ron);
-      }
+      });
+      if (callouts) callouts.forEach(function (c) { c.setDay(active); });
+      if (!strip || !cap) return;
       for (var n = 0; n < strip.children.length; n++) {
         var btn = strip.children[n];
         var isOn = active !== null && btn.dataset.day === String(active);
@@ -231,7 +208,7 @@
       }
     }
 
-    for (var di = 0; di < cfg.days.length; di++) {
+    for (var di = 0; strip && di < (cfg.days || []).length; di++) {
       (function (d) {
         var b = document.createElement("button");
         b.type = "button"; b.textContent = "D" + d; b.dataset.day = d;
@@ -257,47 +234,125 @@
     if ("ResizeObserver" in window && host) {
       new ResizeObserver(function () {
         if (!host.clientWidth || !host.clientHeight) return;
+        host.classList.toggle("compact", host.clientWidth < 640);  // 窄屏只显示主要地名，次要地名在选中当天时再出现
         if (userMoved) map.invalidateSize(); else fit();
       }).observe(host);
     } else {
       window.setTimeout(fit, 0);
     }
-    return { map: map, setDay: setDay };
+    return { map: map, setDay: setDay, attach: function (list) { callouts = list; } };
   }
 
-  function panel(cfg) {
+  /* 放大镜框：在主图上叠几张小细节图（各自的精细底图），用引线指回原位置；点 Day 时一起高亮 */
+  async function buildCallouts(main, region, key) {
+    var host = document.getElementById(region.el);
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "callout-leaders");
+    host.appendChild(svg);
+    var built = await Promise.all(region.callouts.map(async function (c, i) {
+      var box = document.createElement("div");
+      box.className = "route-callout";
+      box.style.cssText = c.css;
+      box.innerHTML = '<div id="map-co-' + key + i + '" class="route-map callout-map"></div><span class="callout-label">' + c.label + "</span>";
+      host.appendChild(box);
+      L.DomEvent.disableClickPropagation(box);
+      var cfg = Object.assign({}, region, c, { el: "map-co-" + key + i, static: true, callouts: null, inset: null, labels: c.labels || [], frames: null, local: c.local || region.local });
+      var r = await buildRegion(key + "-co" + i, cfg);
+      return { cfg: c, box: box, r: r };
+    }));
+    function leaders() {
+      var hb = host.getBoundingClientRect(), lines = "";
+      built.forEach(function (b) {
+        var bb = b.box.getBoundingClientRect();
+        var sw = main.map.latLngToContainerPoint([b.cfg.bounds[0][0], b.cfg.bounds[0][1]]);
+        var ne = main.map.latLngToContainerPoint([b.cfg.bounds[1][0], b.cfg.bounds[1][1]]);
+        var x0 = Math.min(sw.x, ne.x), x1 = Math.max(sw.x, ne.x), y0 = Math.min(sw.y, ne.y), y1 = Math.max(sw.y, ne.y);
+        var bx0 = bb.left - hb.left, bx1 = bb.right - hb.left, by0 = bb.top - hb.top;
+        lines += '<rect x="' + x0 + '" y="' + y0 + '" width="' + (x1 - x0) + '" height="' + (y1 - y0) + '"/>' +
+          '<line x1="' + x0 + '" y1="' + y1 + '" x2="' + bx0 + '" y2="' + by0 + '"/>' +
+          '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + bx1 + '" y2="' + by0 + '"/>';
+      });
+      svg.innerHTML = lines;
+    }
+    main.map.on("move zoom resize", leaders);
+    if ("ResizeObserver" in window) new ResizeObserver(leaders).observe(host);
+    leaders();
+    main.attach(built.map(function (b) { return b.r; }).filter(Boolean));
+  }
+
+  function panel(p, legend) {
+    var leg = (legend || []).map(function (l) { return '<span class="' + l[0] + '"><i></i>' + l[1] + "</span>"; }).join("");
     return '<div class="route-panel">' +
-      '<div class="route-panel-head"><h3>' + cfg.title + ' <span class="zh">' + cfg.zh + '</span></h3><span class="route-days">' + cfg.dayLabel + "</span></div>" +
-      '<div id="' + cfg.el + '" class="route-map loading"></div>' +
+      '<div class="route-panel-head"><h3>' + p.title + ' <span class="zh">' + p.zh + '</span></h3><span class="route-days">' + p.dayLabel + "</span></div>" +
+      '<div id="map-' + p.key + '" class="route-map loading"></div>' +
       '<div class="route-panel-foot">' +
-        '<div class="route-daystrip" id="' + cfg.strip + '"></div>' +
-        '<div class="route-legend"><span class="rail"><i></i>Rail</span><span class="bus"><i></i>Bus / Car</span></div>' +
-        '<div class="route-cap" id="' + cfg.cap + '">点击 Day 高亮当天路线</div>' +
+        '<div class="route-daystrip" id="strip-' + p.key + '"></div>' +
+        '<div class="route-legend">' + leg + "</div>" +
+        '<div class="route-cap" id="cap-' + p.key + '">点击 Day 高亮当天路线</div>' +
       "</div>" +
     "</div>";
   }
 
+  /* 方案 A 的引线：总览图上的方框 → 下面对应的细节图（两张图并排时才画；上下排列时会穿过别的图，不画） */
+  function overviewLeaders(host, ov, frames) {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "overview-leaders");
+    host.appendChild(svg);
+    var ovEl = document.getElementById("map-overview");
+    function draw() {
+      var hb = host.getBoundingClientRect(), ob = ovEl.getBoundingClientRect(), out = "";
+      var panels = frames.map(function (f) { var el = document.getElementById(f.target); return el && el.closest(".route-panel"); });
+      var side = panels.length === 2 && panels[0] && panels[1] &&
+        Math.abs(panels[0].getBoundingClientRect().top - panels[1].getBoundingClientRect().top) < 4;
+      if (side) frames.forEach(function (f, i) {
+        var pb = panels[i].getBoundingClientRect();
+        var a = ov.map.latLngToContainerPoint([f.bounds[0][0], f.bounds[0][1]]);
+        var b = ov.map.latLngToContainerPoint([f.bounds[0][0], f.bounds[1][1]]);
+        var x0 = ob.left - hb.left + a.x, x1 = ob.left - hb.left + b.x, y = ob.top - hb.top + a.y;
+        var py = pb.top - hb.top, px0 = pb.left - hb.left, px1 = pb.right - hb.left;
+        out += '<line x1="' + x0 + '" y1="' + y + '" x2="' + px0 + '" y2="' + py + '"/>' +
+               '<line x1="' + x1 + '" y1="' + y + '" x2="' + px1 + '" y2="' + py + '"/>';
+      });
+      svg.innerHTML = out;
+    }
+    if ("ResizeObserver" in window) new ResizeObserver(draw).observe(host);
+    window.addEventListener("resize", draw);
+    ov.map.on("zoomend moveend resize", draw);
+    draw();
+  }
+
   window.renderChapterMaps = function (host) {
+    var M = window.CHAPTER_MAP;
     if (!host || host.dataset.mapsReady) return;
+    if (!M) { var sec = host.closest("section"); if (sec) sec.hidden = true; return; }
     host.dataset.mapsReady = "1";
+    var conn = M.connector ?
+      '<div class="route-connector"><div class="route-conn-kicker">' + M.connector.kicker + "</div>" +
+        '<div class="route-conn-main">' + M.connector.main + "</div>" +
+        '<div class="route-conn-meta">' + M.connector.meta + "</div></div>" : "";
+    var ov = M.overview ? '<div class="route-overview"><div class="route-panel-head"><h3>' + M.overview.title + ' <span class="zh">' + M.overview.zh + '</span></h3><span class="route-days">' + (M.overview.note || "") + '</span></div><div id="map-overview" class="route-map overview-map loading"></div></div>' : "";
     host.innerHTML =
-      '<div class="route-credit"><span>地图数据 © 国土地理院 · 路线与距离据 Timeline 重绘</span><span>拖动地图 · 左上角 + / − 缩放 · 点击 Day 筛选</span></div>' +
-      '<div class="route-panels">' +
-        panel({ title: "Kansai", zh: "关西", dayLabel: "Days I–IX", el: "map-kansai", strip: "strip-kansai", cap: "cap-kansai" }) +
-        panel({ title: "Kanto", zh: "关东", dayLabel: "Days X–XV", el: "map-kanto", strip: "strip-kanto", cap: "cap-kanto" }) +
-      "</div>" +
-      '<div class="route-connector"><div class="route-conn-kicker"><b>D9</b> · Night bus 夜巴<br>Osaka → Tokyo</div>' +
-        '<div class="route-conn-main">Osaka <span class="arrow">→</span> Tokyo</div>' +
-        '<div class="route-conn-meta"><b>374.8 km</b>2026.10.13 21:21 → 2026.10.14 05:33<br>约 8 小时 · 夜间移动</div></div>';
+      '<div class="route-credit"><span>' + M.credit + "</span><span>拖动地图 · 左上角 + / − 缩放 · 点击 Day 筛选</span></div>" + ov +
+      '<div class="route-panels' + (M.panels.length === 1 ? " single" : "") + '">' +
+        M.panels.map(function (p) { return panel(p, M.legend); }).join("") +
+      "</div>" + conn;
 
     var started = false;
     function start() {
       if (started) return;
       started = true;
-      Promise.all([buildRegion("kansai", REGIONS.kansai), buildRegion("kanto", REGIONS.kanto)]).catch(function (err) {
+      var jobs = M.panels.map(function (p) {
+        var region = Object.assign({ el: "map-" + p.key }, M.regions[p.key]);
+        return buildRegion(p.key, region).then(function (r) {
+          if (r && region.callouts) return buildCallouts(r, region, p.key);
+        });
+      });
+      if (M.overview) jobs.push(buildRegion("overview", Object.assign({ el: "map-overview", static: true, stops: [], days: [] }, M.overview))
+        .then(function (ov) { if (ov) overviewLeaders(host, ov, M.overview.frames || []); }));
+      Promise.all(jobs).catch(function (err) {
         console.error(err);
-        ["map-kansai", "map-kanto"].forEach(function (id) {
-          var el = document.getElementById(id);
+        M.panels.forEach(function (p) {
+          var el = document.getElementById("map-" + p.key);
           if (el) {
             el.classList.remove("loading");
             el.innerHTML = '<div class="route-map-error">底图载入失败：' + err.message + "</div>";

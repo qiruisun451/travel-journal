@@ -21,8 +21,8 @@ description: 为这个中英双语旅行手记网站新增或完善一个旅行�
 | `js/site.js` | 渲染首页与章节页 |
 | `references/ideas.md` | 已认可、待以后实施的想法（如首页真实世界地图） |
 | `references/inspiration.md` | 大改版前的参考调研记录（参考资料，不是规范） |
-| `js/map.js` + `css/map.css` + `data/map/*.json` | 路线图（Leaflet + 本地矢量底图） |
-| `tools/import_photos.py` | 选片 → 压缩 → 写清单 |
+| `js/map.js` + `css/map.css` + `data/<id>-map.js` + `data/map/*.json` | 路线图（Leaflet + 本地矢量底图）；路线备份在 `data/routes/<id>.geojson` |
+| `tools/import_photos.py` + `tools/picks/<id>.json` | 选片清单 → 压缩（日本 JPEG，第二章起 AVIF）→ 写清单 |
 | `tools/serve.py` | 本地预览服务器（不缓存），`.claude/launch.json` 里名为 `travel-site`，端口 8765 |
 | `Timeline.json` | 用户的定位记录，已 gitignore，只在本地读，绝不发布 |
 
@@ -43,7 +43,7 @@ description: 为这个中英双语旅行手记网站新增或完善一个旅行�
 1. **行程骨架**：写 `data/<id>.js`，每一天的 `date / en / zh / stops / noteEn / noteZh`。小记（note）如果是根据定位数据推出来的，就在文件里注明"草稿，请换成你自己的话"，并在回复里提醒用户。小记最影响质感，最好让用户口述，再由你整理成中英两版。
 2. **页面接线**：复制 `japan.html` 为 `<id>.html`，换掉 title、description 和 `data/` 脚本；在 `data/chapters.js` 加一项。第一次做第二章时，还要先处理下面"写死成日本的地方"。
 3. **照片**：按 `references/photos.md` 选片、导入。
-4. **路线图**（可选）：按 `references/maps.md` 做。
+4. **路线图**（可选）：国内、没有谷歌时间线的行程用 **route-map** skill（照片定位 → 沿公路连线 → 底图 + 周边地名 + 小位置图，西藏篇的做法）；地图代码的通用说明和修过的坑见 `references/maps.md`。
 5. **插画**（可选）：按 `references/illustration.md` 写提示词，用户生成后存到 `assets/chapters/<id>.jpg`，在 `chapters.js` 里填 `cover`。
 6. **校验**：按 `references/site-conventions.md` 的清单逐项检查，在手机宽度（375）和桌面宽度（1400）下都截图看。
 7. **提交与发布**：只在用户要求时提交。网站发布在 GitHub Pages：仓库 `qiruisun451/travel-journal`（公开），网址 https://qiruisun451.github.io/travel-journal/ ，推送到 `main` 后一两分钟自动更新。仓库是公开的，推送前确认没有住处照片、`Timeline.json`、真实邮箱等私人内容；提交作者邮箱用 GitHub 匿名邮箱（已在仓库本地配置）。用 `gh` 命令行操作 GitHub（GitHub 插件连不上）。
@@ -58,15 +58,22 @@ description: 为这个中英双语旅行手记网站新增或完善一个旅行�
 4. **让用户挑**：给出 2–3 个可借鉴的方向，最好配画布小样（见"和用户协作的方式"里的"先出小样再改"）。
 5. **落地**：用户认可的点写进 `site-conventions.md`（马上做的）或 `ideas.md`（以后做的），注明日期；`inspiration.md` 里同步写上用户的决定。
 
-## 写死成日本的地方（做第二章时先改通用）
+## 新章节要碰的文件（第二章西藏时已全部改成按章节读取）
 
-日本篇是第一章，有几处是按"只有一章"写的。做第二章时先把它们改成按章节读取，不要复制一份再改名：
-
-- 首页首屏轮换的是**所有章节**的 `highlights`：`index.html` 里每章加载 `data/<id>.js` 后紧跟一行 `<script>(window.ALL_CHAPTERS = window.ALL_CHAPTERS || []).push(window.CHAPTER);</script>`，`js/site.js` 的 `hero()` 会把它们汇在一起随机轮换，点击跳到 `<href>#day-N`。新章节照抄这几行（先加载 `data/<id>-photos.js`，首屏靠它判断照片横竖：宽屏只轮换横图、手机只轮换竖图），再在 `data/chapters.js` 加一项。首页章节卷里的插画按原比例完整显示，不裁切；悬停时边框和标题变黄绿、插画轻微放大倾斜、箭头前推。
-- `tools/import_photos.py` 里 `CHAPTER`、相机卡路径 `SOURCE`、手机文件夹 `PHONE_SOURCE`，以及"第几天 → 日期文件夹"的换算（`2026-10-%02d` % (4 + day)）都是日本篇的。改成从命令行参数或章节配置读取。
-- `js/map.js` 的 `REGIONS`、面板标题（Kansai / Kanto）、中间的连接条（Osaka → Tokyo 夜巴）、版权行（© 国土地理院）都写死了。建议把地图配置挪进 `data/<id>.js`（例如 `CHAPTER.maps`），`map.js` 只负责画。
-- 底图来自日本国土地理院（GSI），只覆盖日本。其他国家要换数据源，见 `references/maps.md`。
+- `tools/picks/<id>.json`：选片清单（来源文件夹 + 每天的照片），`python3 tools/import_photos.py <id>` 导入；已导入的默认跳过，换图或全部重做加 `--force`。第二章起 `format: "avif"`。
+- `data/<id>-map.js`：`window.CHAPTER_MAP`（面板、地名、每天路线、说明、图例、版权、可选的连接条）；`js/map.js` 只负责画。地名可加 `minor: true`，窄屏时只在选中当天才显示。
+- `data/routes/<id>.geojson`：每章路线的通用格式备份（`node tools/export_routes.mjs <id>` 从 `<id>-map.js` 导出），以后做"所有旅程的大地图"直接读它。改了路线就重新导出。
+- 底图：日本用国土地理院数据（`data/map/kansai.json`、`kanto.json`）；其他地区用 Natural Earth，`python3 tools/build_basemap_ne.py <下载文件夹> data/map/<名>.json 西 南 东 北`。
+- 没有 Timeline 时，路线从手机照片的定位生成：`python3 tools/route_from_photos.py <元数据.tsv> <首日> <末日> [终点坐标]`（坐标取整到约 2 km）。
+- 首页：`index.html` 每章加载 `data/<id>-photos.js`、`data/<id>.js`，再一行 `ALL_CHAPTERS.push`；`data/chapters.js` 加一项。首屏轮播汇总各章 `highlights`（宽屏只轮换横图、手机只轮换竖图，所以每章横竖都要有）；章节页顶部拼贴只用前 8 张。
+- 章节页：复制 `japan.html` 为 `<id>.html`，换 title、description 和三个 `data/` 脚本（`-photos.js`、`.js`、`-map.js`）。
 - `js/site.js` 用 `"一二三四五六七八九十"[c.number - 1]` 生成"第几章"，超过十章时要改。
+
+## 读 iPhone 照片的经验（西藏篇）
+
+- 自己写的小程序（ImageCaptureCore）读 iPhone 会被 macOS 拦下（一直报"请解锁"），打包成 App 也不行；读 Mac「照片」图库的索引被权限检查拦下。
+- 能用的办法：数据线连上、手机解锁并"信任"，用系统自带的「图像捕捉」按日期选中一段（先点第一张，再 Shift+点最后一张，需要全屏控制），下载到「图片」，再移进 `~/Pictures/<旅程>/phone-import/`。下载下来的是原件，带定位，用 ImageIO（Swift 小工具）读时间和坐标。
+- 手机里还会有相机通过 SnapBridge 同步过来的 `DSC_` 小图，选片时排除，用相机卡原图。
 
 ## 和用户协作的方式
 

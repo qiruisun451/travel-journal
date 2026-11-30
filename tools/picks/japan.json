@@ -1,0 +1,333 @@
+{
+ "chapter": "japan",
+ "format": "jpg",
+ "note": "日本篇：相机卡 + 手机候选（已移到废纸篓）。来源不在时保留已导入的照片。Day 4 住处的照片不放。",
+ "sources": {
+  "cam": "/Volumes/Untitled/DCIM/100NZ7_2",
+  "ph": "~/Desktop/japan-phone-candidates"
+ },
+ "days": {
+  "1": [
+   "ph:2026-10-05/IMG_7722.JPG",
+   "ph:2026-10-05/IMG_7729.HEIC",
+   "ph:2026-10-05/IMG_7741.HEIC",
+   "ph:2026-10-05/IMG_7740.JPG"
+  ],
+  "2": [
+   "ph:2026-10-06/IMG_7778.JPG",
+   "ph:2026-10-06/IMG_7765.HEIC",
+   "ph:2026-10-06/IMG_7759.HEIC",
+   "ph:2026-10-06/IMG_7770.HEIC"
+  ],
+  "3": [
+   "ph:2026-10-07/IMG_7802.HEIC",
+   "ph:2026-10-07/IMG_7791.JPG",
+   "ph:2026-10-07/IMG_7794.HEIC",
+   "ph:2026-10-07/IMG_7805.HEIC"
+  ],
+  "4": [
+   "ph:2026-10-08/IMG_7808.HEIC",
+   "ph:2026-10-08/IMG_7810.HEIC"
+  ],
+  "5": [
+   "cam:DSC_7748",
+   "cam:DSC_7720",
+   "cam:DSC_7698",
+   "cam:DSC_7771"
+  ],
+  "6": [
+   "cam:DSC_7810",
+   "cam:DSC_7800",
+   "cam:DSC_7857",
+   "cam:DSC_7868"
+  ],
+  "7": [
+   "cam:DSC_7926",
+   "cam:DSC_7887",
+   "cam:DSC_7902",
+   "cam:DSC_7943"
+  ],
+  "8": [
+   "cam:DSC_8090",
+   "cam:DSC_8031",
+   "cam:DSC_8017",
+   "cam:DSC_8106"
+  ],
+  "9": [
+   "ph:2026-10-13/IMG_8644.HEIC",
+   "ph:2026-10-13/IMG_8640.HEIC",
+   "ph:2026-10-13/IMG_8642.HEIC",
+   "ph:2026-10-13/IMG_8651.HEIC"
+  ],
+  "10": [
+   "ph:2026-10-14/IMG_8673.HEIC",
+   "ph:2026-10-14/IMG_8674.HEIC",
+   "ph:2026-10-14/IMG_8679.HEIC",
+   "ph:2026-10-14/IMG_8692.HEIC"
+  ],
+  "11": [
+   "ph:2026-10-15/IMG_8712.JPG",
+   "ph:2026-10-15/IMG_8709.HEIC",
+   "ph:2026-10-15/IMG_8718.HEIC",
+   "ph:2026-10-15/IMG_8715.JPG"
+  ],
+  "12": [
+   "cam:DSC_8144",
+   "cam:DSC_8141",
+   "cam:DSC_8172",
+   "cam:DSC_8177"
+  ],
+  "13": [
+   "cam:DSC_8203",
+   "cam:DSC_8182",
+   "cam:DSC_8192",
+   "cam:DSC_8293"
+  ],
+  "14": [
+   "cam:DSC_8327",
+   "cam:DSC_8316",
+   "cam:DSC_8334",
+   "cam:DSC_8351"
+  ],
+  "15": [
+   "cam:DSC_8366",
+   "cam:DSC_8365",
+   "cam:DSC_8377",
+   "cam:DSC_8375"
+  ]
+ },
+ "captions": {
+  "ph:2026-10-05/IMG_7722.JPG": [
+   "Tsutenkaku above the arcade. Shinsekai",
+   "商店街尽头的通天阁。新世界"
+  ],
+  "ph:2026-10-05/IMG_7729.HEIC": [
+   "A wet street after the rain. Shinsekai",
+   "雨后湿漉漉的街。新世界"
+  ],
+  "ph:2026-10-05/IMG_7741.HEIC": [
+   "Don Quijote lit up for the night. Shinsekai",
+   "夜里亮起来的唐吉诃德。新世界"
+  ],
+  "ph:2026-10-05/IMG_7740.JPG": [
+   "Tsutenkaku after dark. Shinsekai",
+   "入夜的通天阁。新世界"
+  ],
+  "ph:2026-10-06/IMG_7778.JPG": [
+   "Neon over the canal. Dotonbori",
+   "运河上的霓虹。道顿堀"
+  ],
+  "ph:2026-10-06/IMG_7765.HEIC": [
+   "Evening crowds on the shopping street. Namba",
+   "傍晚商店街上的人潮。难波"
+  ],
+  "ph:2026-10-06/IMG_7759.HEIC": [
+   "A quiet crossing by day. Namba",
+   "白天安静的路口。难波"
+  ],
+  "ph:2026-10-06/IMG_7770.HEIC": [
+   "A small shrine gate at night. Namba",
+   "夜里的一座小鸟居。难波"
+  ],
+  "ph:2026-10-07/IMG_7802.HEIC": [
+   "The canal by day. Dotonbori",
+   "白天的运河。道顿堀"
+  ],
+  "ph:2026-10-07/IMG_7791.JPG": [
+   "Chefs at work behind the counter. Shinsaibashi",
+   "柜台后忙碌的厨师。心斋桥"
+  ],
+  "ph:2026-10-07/IMG_7794.HEIC": [
+   "Tempura, fresh from the fryer. Shinsaibashi",
+   "刚出锅的天妇罗。心斋桥"
+  ],
+  "ph:2026-10-07/IMG_7805.HEIC": [
+   "Towers lit up at night. Umeda",
+   "夜里亮灯的高楼。梅田"
+  ],
+  "ph:2026-10-08/IMG_7808.HEIC": [
+   "The station towers after dark. Osaka Station",
+   "入夜的车站大楼。大阪站"
+  ],
+  "ph:2026-10-08/IMG_7810.HEIC": [
+   "Osaka Station City at night. Osaka Station",
+   "夜里的大阪站城。大阪站"
+  ],
+  "cam:DSC_7748": [
+   "Deer on the hill at sunset. Nara",
+   "山坡上的鹿与落日。奈良"
+  ],
+  "cam:DSC_7720": [
+   "The Great Buddha Hall. Todai-ji",
+   "大佛殿。东大寺"
+  ],
+  "cam:DSC_7698": [
+   "Through the temple gate. Nara Park",
+   "穿过寺门。奈良公园"
+  ],
+  "cam:DSC_7771": [
+   "A deer grazing as the sun goes down. Mt. Wakakusa",
+   "落日时低头吃草的鹿。若草山"
+  ],
+  "cam:DSC_7810": [
+   "A vermilion pagoda at Kiyomizu-dera. Kyoto",
+   "清水寺的朱红宝塔。京都"
+  ],
+  "cam:DSC_7800": [
+   "The wooden stage of Kiyomizu-dera. Kyoto",
+   "清水寺的木造舞台。京都"
+  ],
+  "cam:DSC_7857": [
+   "Under the gates. Fushimi Inari",
+   "千本鸟居下。伏见稻荷"
+  ],
+  "cam:DSC_7868": [
+   "Late sun through the torii. Fushimi Inari",
+   "穿过鸟居的夕阳。伏见稻荷"
+  ],
+  "cam:DSC_7926": [
+   "A pagoda above the valley. Arashiyama",
+   "山谷之上的多宝塔。岚山"
+  ],
+  "cam:DSC_7887": [
+   "Thousands of stone Buddhas. Adashino Nenbutsu-ji",
+   "成千的石佛。化野念佛寺"
+  ],
+  "cam:DSC_7902": [
+   "Light on the moss garden. Gio-ji",
+   "苔庭上的光。祇王寺"
+  ],
+  "cam:DSC_7943": [
+   "The Katsura River at the weir. Arashiyama",
+   "堰下的桂川。岚山"
+  ],
+  "cam:DSC_8090": [
+   "A pond just turning to autumn. Higashiyama",
+   "初染秋色的池塘。东山"
+  ],
+  "cam:DSC_8031": [
+   "The great Sanmon gate. Nanzen-ji",
+   "三门。南禅寺"
+  ],
+  "cam:DSC_8017": [
+   "A garden below the temple roof. Eikan-do",
+   "寺院屋檐下的庭园。永观堂"
+  ],
+  "cam:DSC_8106": [
+   "An ancient bronze mirror. Sen-oku Hakukokan",
+   "古代铜镜。泉屋博古馆"
+  ],
+  "ph:2026-10-13/IMG_8644.HEIC": [
+   "Shelves of drinks at the supermarket. Osaka",
+   "超市里一排排饮料。大阪"
+  ],
+  "ph:2026-10-13/IMG_8640.HEIC": [
+   "A set-meal lunch. Osaka",
+   "一份定食午餐。大阪"
+  ],
+  "ph:2026-10-13/IMG_8642.HEIC": [
+   "Cabbages and greens on ice. Osaka",
+   "冰上的卷心菜和青菜。大阪"
+  ],
+  "ph:2026-10-13/IMG_8651.HEIC": [
+   "On the night bus to Tokyo. Overnight to Tokyo",
+   "开往东京的夜巴上。夜间前往东京"
+  ],
+  "ph:2026-10-14/IMG_8673.HEIC": [
+   "The five-storey pagoda at Senso-ji. Asakusa",
+   "浅草寺的五重塔。浅草"
+  ],
+  "ph:2026-10-14/IMG_8674.HEIC": [
+   "Crowds under the Hozomon gate. Asakusa",
+   "宝藏门下的人群。浅草"
+  ],
+  "ph:2026-10-14/IMG_8679.HEIC": [
+   "A shop front in Akihabara. Akihabara",
+   "秋叶原的店招。秋叶原"
+  ],
+  "ph:2026-10-14/IMG_8692.HEIC": [
+   "Dusk between the buildings. Ginza",
+   "楼宇之间的黄昏。银座"
+  ],
+  "ph:2026-10-15/IMG_8712.JPG": [
+   "Shibuya crossing after dark. Shibuya",
+   "入夜的涩谷路口。涩谷"
+  ],
+  "ph:2026-10-15/IMG_8709.HEIC": [
+   "Shinjuku after dark. Tokyo",
+   "入夜的新宿。东京"
+  ],
+  "ph:2026-10-15/IMG_8718.HEIC": [
+   "The scramble in full swing. Shibuya",
+   "人潮涌动的十字路口。涩谷"
+  ],
+  "ph:2026-10-15/IMG_8715.JPG": [
+   "Crowds under the towers. Shinjuku",
+   "高楼下的人潮。新宿"
+  ],
+  "cam:DSC_8144": [
+   "Enoshima in the afternoon glare. Shonan",
+   "午后逆光里的江之岛。湘南"
+  ],
+  "cam:DSC_8141": [
+   "A wave breaking on the beach. Shichirigahama",
+   "拍上沙滩的浪。七里滨"
+  ],
+  "cam:DSC_8172": [
+   "Fuji faint above the coast. Shonan",
+   "海岸上方淡淡的富士山。湘南"
+  ],
+  "cam:DSC_8177": [
+   "People on the beach at sundown. Enoshima",
+   "日落时海滩上的人。江之岛"
+  ],
+  "cam:DSC_8203": [
+   "Fireworks over the water. Lake Yamanaka",
+   "湖上的烟火。山中湖"
+  ],
+  "cam:DSC_8182": [
+   "A lakeside path under heavy cloud. Lake Yamanaka",
+   "阴云下的湖边小路。山中湖"
+  ],
+  "cam:DSC_8192": [
+   "A tatami room for the night. Lake Yamanaka",
+   "过夜的榻榻米房间。山中湖"
+  ],
+  "cam:DSC_8293": [
+   "Fireworks bursting in threes. Lake Yamanaka",
+   "三朵同时绽开的烟火。山中湖"
+  ],
+  "cam:DSC_8327": [
+   "Fuji above the clouds. Lake Yamanaka",
+   "云上的富士。山中湖"
+  ],
+  "cam:DSC_8316": [
+   "Fuji over the pampas grass. Lake Yamanaka",
+   "芒草后的富士。山中湖"
+  ],
+  "cam:DSC_8334": [
+   "Anglers on the lake. Lake Kawaguchi",
+   "湖上钓鱼的人。河口湖"
+  ],
+  "cam:DSC_8351": [
+   "Flowers on the shore at Oishi Park. Lake Kawaguchi",
+   "大石公园湖边的花。河口湖"
+  ],
+  "cam:DSC_8366": [
+   "A gondola in the steam. Owakudani, Hakone",
+   "白烟里的缆车。箱根 大涌谷"
+  ],
+  "cam:DSC_8365": [
+   "Ropeway cars over the sulphur vents. Owakudani",
+   "硫磺喷气口上方的缆车。大涌谷"
+  ],
+  "cam:DSC_8377": [
+   "A pirate ship on the lake. Lake Ashi",
+   "湖上的海盗船。芦之湖"
+  ],
+  "cam:DSC_8375": [
+   "The ship below the mountains. Lake Ashi",
+   "群山下的游船。芦之湖"
+  ]
+ }
+}

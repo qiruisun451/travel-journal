@@ -27,7 +27,8 @@
 
   // 照片框：文件存在就显示照片，不存在就显示写着文件名的占位框
   // 已导入的照片在 data/<chapter>-photos.js 里登记了宽高，相框按照片原比例显示，不裁切
-  function photo(src, alt, ratio) {
+  // 第二章起照片是 AVIF：格子里用 1000px 的小图，大屏用 1800px；不支持 AVIF 的旧浏览器退回 1000px 的 JPEG
+  function photo(src, alt, ratio, sizes) {
     var frame = h("div", { class: "ph" });
     var size = (window.PHOTOS || {})[src.replace(/^photos\//, "")];
     frame.style.aspectRatio = size ? size[0] + "/" + size[1] : (ratio || "4/5");
@@ -35,13 +36,29 @@
     img.alt = alt; img.decoding = "async";
     if (size) { img.loading = "lazy"; img.width = size[0]; img.height = size[1]; }
     img.onerror = function () {
-      img.remove();
+      (pic || img).remove();
       frame.classList.add("empty");
       frame.appendChild(h("span", { class: "ph-label", text: src }));
     };
+    var pic = null;
+    if (size && size[2] === "avif") {
+      var stem = src.replace(/\.jpg$/, "");
+      pic = h("picture", null, h("source", {
+        type: "image/avif",
+        srcset: stem + "-1000.avif 1000w, " + stem + ".avif " + size[0] + "w",
+        sizes: sizes || "(min-width: 900px) 30vw, 50vw"
+      }));
+      pic.appendChild(img);
+    }
     img.src = src;
-    frame.appendChild(img);
+    frame.appendChild(pic || img);
     return frame;
+  }
+
+  // 首屏大图：AVIF 章节用 1800px 的 .avif，载入失败再退回 .jpg
+  function heroSrc(src) {
+    var size = (window.PHOTOS || {})[src.replace(/^photos\//, "")];
+    return size && size[2] === "avif" ? src.replace(/\.jpg$/, ".avif") : src;
   }
 
   function shotCount(chapterId, day) {
@@ -55,7 +72,8 @@
   }
 
   function collage(target, chapter, linkBase) {
-    chapter.highlights.forEach(function (item, i) {
+    // 拼贴版式只有 8 个位置（.k1–.k8）；更多的精选只进首页轮播
+    chapter.highlights.slice(0, 8).forEach(function (item, i) {
       var fig = h("figure", { class: "k" + (i + 1) + " reveal" });
       var body = [
         photo(shotPath(chapter.id, item.day, item.shot), item.en, item.ratio),
@@ -150,8 +168,11 @@
       var img = imgs[i];
       if (img.dataset.ready) { if (then) then(); return; }
       img.onload = function () { img.dataset.ready = "1"; if (then) then(); };
-      img.onerror = function () { if (then) then(); };
-      if (!img.getAttribute("src")) img.src = pool[i].src;
+      img.onerror = function () {
+        if (/\.avif$/.test(img.src)) { img.src = pool[i].src; return; }  // 旧浏览器：退回 JPEG
+        if (then) then();
+      };
+      if (!img.getAttribute("src")) img.src = heroSrc(pool[i].src);
     }
     function show(i) {
       load(i, function () {
@@ -214,49 +235,174 @@
 
     var mapHost = h("div", { class: "chapter-maps", id: "chapter-maps" });
     root.appendChild(h("section", { id: "route" },
-      h("div", { class: "section-head" }, h("h2", { class: "label" }, "The route ", zh("路线")),
+      h("div", { class: "section-head" }, h("h2", { class: "label" }, h("span", { class: "pg", text: "02" }), "The route ", zh("路线")),
         h("span", { class: "label", text: c.days.length + " days" })),
       mapHost));
 
     if (window.renderChapterMaps) window.renderChapterMaps(mapHost);
 
+    // 每天：只留标题；照片排成一条，同一天的照片等高（横图 3:2、竖图 3:4），往下滚时整条横向平移，
+    // 每张照片下面一句说明 + 地点（data/<章节>-photos.js 里的 window.CAPTIONS）
     var days = h("ol", { class: "days" });
     c.days.forEach(function (d, i) {
-      var n = i + 1;
-      var stops = h("ul", { class: "stops" });
-      d.stops.forEach(function (st) { stops.appendChild(h("li", null, h("span", { text: st[0] }), zh(st[1]))); });
-      var count = shotCount(c.id, n), shots = null;
+      var n = i + 1, count = shotCount(c.id, n);
+      var dayLabel = "Day " + pad(n) + " · " + d.date;
+      var head = h("header", { class: "day-head" },
+        h("p", { class: "label day-meta" }, h("span", { text: dayLabel }),
+          count ? h("span", { class: "day-count", text: "01 / " + pad(count) }) : null),
+        h("h3", null, d.en, zh(d.zh)));
+      var panel = h("div", { class: "day-panel" }, head);
       if (count) {
-        shots = h("div", { class: "shots" });
-        // 每两张一行；按照片宽高比分配宽度，同一行两张等高，上下两边都对齐，也不裁切
-        var row = null;
+        var strip = h("div", { class: "strip" });
         for (var k = 1; k <= count; k++) {
-          if (k % 2 === 1) { row = h("div", { class: "shot-row" }); shots.appendChild(row); }
-          var src = shotPath(c.id, n, k), frame = photo(src, d.en + ", photo " + k);
-          var size = (window.PHOTOS || {})[src.replace(/^photos\//, "")];
-          frame.style.flex = (size ? size[0] / size[1] : 0.8) + " 1 0";
-          row.appendChild(frame);
+          var src = shotPath(c.id, n, k), key = src.replace(/^photos\//, "");
+          var size = (window.PHOTOS || {})[key], cap = (window.CAPTIONS || {})[key];
+          var land = !size || size[0] >= size[1];
+          var frame = photo(src, cap ? cap[0] : d.en + ", photo " + k, null,
+            land ? "(min-width: 900px) 62vw, 92vw" : "(min-width: 900px) 32vw, 48vw");
+          frame.style.aspectRatio = "";
+          strip.appendChild(h("figure", { class: "pf " + (land ? "land" : "port") }, frame,
+            h("figcaption", null,
+              h("span", { class: "pday", text: dayLabel }),
+              cap ? h("span", { class: "pen", text: cap[0] }) : null,
+              cap ? h("span", { class: "pzh", lang: "zh-Hans", text: cap[1] }) : null)));
         }
+        panel.appendChild(h("div", { class: "strip-view" }, strip));
+        panel.appendChild(h("div", { class: "strip-bar", "aria-hidden": "true" }, h("i")));
       }
-      days.appendChild(h("li", { class: "day reveal" + (count ? "" : " text-only"), id: "day-" + n },
-        h("div", null,
-          h("p", { class: "num", text: roman(n) }),
-          h("p", { class: "label date", text: "Day " + pad(n) + " · " + d.date })),
-        h("div", null,
-          h("h3", null, d.en, zh(d.zh)),
-          stops,
-          h("p", { class: "note" }, d.noteEn, zh(d.noteZh))),
-        shots
-      ));
+      days.appendChild(h("li", { class: "day" + (count ? "" : " text-only"), id: "day-" + n },
+        h("div", { class: "day-stage" }, panel)));
     });
     root.appendChild(h("section", { id: "days" },
-      h("div", { class: "section-head" }, h("h2", { class: "label" }, "Day by day ", zh("逐日行程")),
+      h("div", { class: "section-head" }, h("h2", { class: "label" }, h("span", { class: "pg", text: "03" }), "Day by day ", zh("逐日行程")),
         h("span", { class: "label", text: c.dates })),
       days));
 
     root.appendChild(h("nav", { class: "chapter-foot block", "aria-label": "Chapter navigation" },
       h("a", { href: "index.html#chapters" }, "← All chapters ", zh("全部章节")),
       h("a", { href: "#top" }, "Back to top ", zh("回到顶部"), " ↑")));
+  }
+
+  /* ---------- 惯性滚动（章节页，电脑上）：页面滚动带一点阻尼，停下时轻轻吸到最近的"页"或某一天的开头 ---------- */
+  // 用 Lenis（和动效练习场同一个库）。手机触屏、减少动态效果时保持原生滚动 + CSS 吸附。
+  var smooth = null;
+  function smoothScroll() {
+    if (!document.body.classList.contains("chapter-page") || !window.Lenis) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(pointer: fine)").matches) return;
+    smooth = new Lenis({ lerp: 0.08, wheelMultiplier: 0.9, gestureOrientation: "both" });
+    document.documentElement.classList.add("smooth");
+    (function loop(t) { smooth.raf(t); requestAnimationFrame(loop); })(performance.now());
+    // 页内链接（回到顶部、#day-N）也走平滑滚动
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute("href").slice(1), t = id === "top" ? 0 : document.getElementById(id);
+      if (t === null) return;
+      e.preventDefault();
+      smooth.scrollTo(t, { duration: 1.4 });
+    });
+    // 停下来时，离某个"页"或某一天开头不到五分之一屏，就慢慢滑过去对齐
+    var timer = 0;
+    smooth.on("scroll", function () { clearTimeout(timer); timer = setTimeout(settle, 180); });
+    function settle() {
+      if (smooth.isScrolling) return;
+      var y = window.scrollY, vh = window.innerHeight, best = null;
+      var pts = Array.prototype.map.call(document.querySelectorAll("#route, #days, .day"), function (el) {
+        return el.getBoundingClientRect().top + y;
+      });
+      pts.forEach(function (pt) { if (Math.abs(pt - y) < vh * 0.2 && (best === null || Math.abs(pt - y) < Math.abs(best - y))) best = pt; });
+      if (best !== null && Math.abs(best - y) > 2) smooth.scrollTo(best, { duration: 0.9, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
+    }
+  }
+
+  /* ---------- day strips: pinned while the page scrolls, photos move sideways ---------- */
+  // 每天一个"舞台"：舞台高度 = 一屏 + 照片条超出屏幕的宽度；舞台里的面板 sticky 在屏幕上，
+  // 往下滚多少，照片条就往左移多少（带一点跟随延迟）。减少动态效果时退回普通的横向滑动。
+  function pinStrips() {
+    var stages = Array.prototype.slice.call(document.querySelectorAll(".day-stage"))
+      .filter(function (st) { return st.querySelector(".strip"); });
+    if (!stages.length) return;
+    var root = document.documentElement;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { root.classList.add("no-pin"); return; }
+    root.classList.add("pin");
+    var SPEED = 1.6;   // 往下滚 1px，照片条横移 1.6px：一天十来张照片不用滚太久
+    // 不留"停顿"（滚了却什么都不动，会像卡住）。改成阻尼：每天开头、结尾照片条走得慢，中间正常，
+    // 速度曲线 f'(p) = 1 - K·cos(2πp)，两端是 1-K，始终在动
+    var K = 0.7;
+    function damp(p) { return p - K * Math.sin(2 * Math.PI * p) / (2 * Math.PI); }
+    // 有惯性滚动（电脑）时页面本身已经平滑，照片条只需轻微跟随；手机原生滚动时多跟随一些
+    var EASE = smooth ? 0.3 : 0.14;
+    var raf = 0, vh = window.innerHeight;
+    var items = stages.map(function (st) {
+      return { stage: st, panel: st.querySelector(".day-panel"), view: st.querySelector(".strip-view"),
+        strip: st.querySelector(".strip"), bar: st.querySelector(".strip-bar i"), count: st.querySelector(".day-count"),
+        figs: st.querySelectorAll(".pf"), dist: 0, cur: 0, target: 0, p: 0, shown: 0 };
+    });
+    function measure() {
+      vh = window.innerHeight;
+      items.forEach(function (it) {
+        it.dist = Math.max(0, it.strip.scrollWidth - it.view.clientWidth);
+        it.stage.style.height = (it.panel.offsetHeight + it.dist / SPEED) + "px";
+        it.lefts = Array.prototype.map.call(it.figs, function (f) { return f.offsetLeft - it.figs[0].offsetLeft; });
+      });
+      update();
+    }
+    function update() {
+      items.forEach(function (it) {
+        var r = it.stage.getBoundingClientRect();
+        it.p = it.dist ? Math.min(1, Math.max(0, -r.top * SPEED / it.dist)) : 0;
+        it.target = damp(it.p) * it.dist;
+        // 进场、离场：面板内容跟着滚动慢半拍，并在交接时淡一点，前后两天自然叠过去
+        it.enter = r.top > 0 ? Math.max(0, 1 - r.top / vh) : 1;
+        it.exit = r.bottom < vh ? Math.max(0, r.bottom / vh) : 1;
+        it.near = r.bottom > -vh && r.top < 2 * vh;
+      });
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+    function tick() {
+      raf = 0;
+      var moving = false;
+      items.forEach(function (it) {
+        if (!it.near && it.cur === it.target) return;
+        var d = it.target - it.cur;
+        if (Math.abs(d) > 0.4) { it.cur += d * EASE; moving = true; } else it.cur = it.target;
+        if (it.near) {
+          var a = Math.min(it.enter, it.exit), ease = a * a * (3 - 2 * a);
+          var lag = (1 - it.enter) * 0.18 * vh - (1 - it.exit) * 0.12 * vh;
+          it.panel.style.setProperty("--o", (0.3 + 0.7 * ease).toFixed(3));
+          it.panel.style.setProperty("--y", lag.toFixed(1) + "px");
+        }
+        it.strip.style.transform = "translate3d(" + (-it.cur).toFixed(1) + "px,0,0)";
+        if (it.bar) it.bar.style.transform = "scaleX(" + (it.dist ? it.cur / it.dist : 1).toFixed(4) + ")";
+        // 计数：屏幕左侧三分之一处正对着第几张（滚到底时算最后一张）
+        var k = 0, edge = it.cur + it.view.clientWidth / 3;
+        while (k < it.lefts.length && it.lefts[k] <= edge) k++;
+        if (it.p >= 0.999) k = it.figs.length;
+        k = Math.max(1, k);
+        if (it.count && k !== it.shown) { it.shown = k; it.count.textContent = pad(k) + " / " + pad(it.figs.length); }
+      });
+      if (moving) raf = requestAnimationFrame(tick);
+    }
+    // 触控板横向滑、手机左右滑：换算成往下滚
+    items.forEach(function (it) {
+      it.panel.addEventListener("wheel", function (e) {
+        if (smooth) return;   // 惯性滚动已把横向手势换算成纵向
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && it.dist) { e.preventDefault(); window.scrollBy(0, e.deltaX / SPEED); }
+      }, { passive: false });
+      var x0 = null, y0 = 0, lock = null;
+      it.view.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; lock = null; }, { passive: true });
+      it.view.addEventListener("touchmove", function (e) {
+        if (x0 === null) return;
+        var dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
+        if (lock === null && Math.abs(dx) + Math.abs(dy) > 8) lock = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+        if (lock === "x") { e.preventDefault(); window.scrollBy(0, -dx / SPEED); x0 = e.touches[0].clientX; }
+      }, { passive: false });
+    });
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    measure();
   }
 
   /* ---------- reveal on scroll ---------- */
@@ -282,6 +428,8 @@
 
   renderHome();
   renderChapter();
+  smoothScroll();
+  pinStrips();
   reveal();
 
   // 带 #day-N 进入章节页时，内容是脚本生成的，需要手动滚动到位
