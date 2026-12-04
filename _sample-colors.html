@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小样 · 一趟旅行的颜色</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=EB+Garamond:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@chinese-fonts/jhlst@3.0.0/dist/%E4%BA%AC%E8%8F%AF%E8%80%81%E5%AE%8B%E4%BD%93v2_002/result.css" rel="stylesheet">
+<style>
+:root{--bg:#c9d256;--paper:#f2eee3;--ink:#111;--ink-soft:#33361a;--frame:#1b1c16;--frame-text:#d9dcc0;
+ --sans:"Archivo","Helvetica Neue",Arial,"PingFang SC",sans-serif;--zh:"KingHwa_OldSong","Songti SC","STSong",serif;
+ --serif:"Instrument Serif",var(--zh),serif;--body:"EB Garamond",var(--zh),serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body)}
+.note{font:500 12px/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#7a7668}
+section{padding:72px clamp(20px,5vw,72px);border-top:1px solid rgba(17,17,17,.12)}
+h1{font:400 clamp(44px,6vw,84px)/1 var(--serif);margin:10px 0 6px}
+h1 .zh{font-family:var(--zh);font-size:.72em;margin-left:.3em}
+h2{font:400 34px/1.1 var(--serif);margin:6px 0 28px}
+h2 .zh{font-family:var(--zh);font-size:.8em;margin-left:.3em}
+.lede{font:18px/1.6 var(--zh);max-width:40em;color:var(--ink-soft)}
+/* A 色带图 */
+.chap{margin:42px 0 56px}
+.chap h3{font:400 28px/1 var(--serif);margin:0 0 4px}.chap h3 .zh{font-family:var(--zh);font-size:.8em;margin-left:.4em}
+.chap .dates{font:500 12px var(--sans);letter-spacing:.06em;color:#7a7668;margin-bottom:18px}
+.bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;height:260px}
+.bar{display:flex;flex-direction:column;cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.bar i{display:block}.bar:hover{transform:translateY(-6px)}
+.lbls{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:8px;font:500 11px var(--sans);color:#7a7668;text-align:center}
+.dots{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:22px}
+.dots span{aspect-ratio:1;border-radius:50%;max-width:44px;justify-self:center;width:100%}
+.peek{margin-top:18px;min-height:132px;display:flex;gap:10px;align-items:flex-start}
+.peek .t{font:17px/1.4 var(--zh);min-width:12em}.peek .t small{display:block;font:500 11px/1.6 var(--sans);letter-spacing:.06em;color:#7a7668;text-transform:uppercase}
+.peek img{height:120px;width:auto;display:block}
+.kind{font:500 11px var(--sans);letter-spacing:.08em;color:#7a7668;text-transform:uppercase;margin:26px 0 8px}
+/* B1 首页 */
+.home{background:var(--frame);color:var(--frame-text);padding:56px clamp(20px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px}
+.card .no{font:500 12px var(--sans);letter-spacing:.08em;opacity:.7}
+.card h4{font:400 56px/1 var(--serif);margin:10px 0 2px;color:#f2eee3}.card h4 .zh{font-family:var(--zh);font-size:.6em;margin-left:.3em}
+.card .dt{font:500 12px var(--sans);letter-spacing:.06em;opacity:.7;margin-bottom:18px}
+.card .img{aspect-ratio:3/2;background-size:cover;background-position:center}
+.strip{display:flex;height:8px;margin-top:12px}.strip i{flex:1}
+.strip.tall{height:14px}
+/* B2 章节页每天 */
+.dayhead{display:grid;grid-template-columns:auto 1fr;gap:4px 28px;align-items:end;padding:28px 0;border-top:1px solid rgba(17,17,17,.85)}
+.dayhead .dn{font:800 13px var(--sans);letter-spacing:.06em}
+.dayhead .tt{font:30px/1.15 var(--zh)}.dayhead .en{font:18px/1.2 var(--body);color:var(--ink-soft);grid-column:2}
+.mini{display:flex;height:6px;width:180px;margin-top:10px;grid-column:2}.mini i{display:block}
+.side{display:flex;gap:28px;margin-top:36px}
+.side .rail{width:10px;display:flex;flex-direction:column;gap:3px}.side .rail i{flex:1}
+.side .pics{display:flex;gap:6px;flex:1;overflow:hidden}.side .pics img{height:220px;width:auto}
+/* B3 海报 */
+.poster{background:var(--paper);padding:64px clamp(24px,6vw,96px);border:1px solid rgba(17,17,17,.15);max-width:1100px;margin:0 auto}
+.poster h5{font:400 64px/1 var(--serif);margin:0}.poster h5 .zh{display:block;font:30px/1.4 var(--zh);margin-top:8px}
+.prow{margin-top:44px}.prow .lab{display:flex;justify-content:space-between;font:500 11px var(--sans);letter-spacing:.08em;color:#7a7668;text-transform:uppercase;margin-bottom:8px}
+.weave{display:flex;height:150px;gap:2px}.weave .col{flex:1;display:flex;flex-direction:column}.weave .col i{display:block}
+.foot{font:500 11px var(--sans);letter-spacing:.08em;color:#7a7668;margin-top:40px;text-transform:uppercase}
+.mode{position:fixed;right:20px;top:20px;z-index:9;display:flex;gap:2px;align-items:center;background:var(--frame);padding:4px;font:500 12px var(--sans)}
+.mode span{color:var(--frame-text);opacity:.7;padding:0 10px}
+.mode button{border:0;background:transparent;color:var(--frame-text);font:inherit;padding:7px 12px;cursor:pointer}
+.mode button.on{background:var(--bg);color:var(--ink)}
+</style></head><body>
+<div class="mode"><span>取色方式</span><button data-m="1" class="on">突出鲜艳色</button><button data-m="0">如实比例</button></div>
+<section style="border:0">
+ <div class="note">小样 · Sample — 不会上线</div>
+ <h1>The Colours of a Trip<span class="zh">一趟旅行的颜色</span></h1>
+ <p class="lede">从每天的照片里提取的颜色。每一天把当天网站上的照片缩小后放在一起，聚成 6 种颜色，色块的高度是它所占的比例；圆点是当天的“代表色”。右上角可以切换两种取色方式：“如实比例”按面积算，天空和地面占大头，颜色偏灰；“突出鲜艳色”给鲜艳的像素更大权重，朱红的塔、蓝绿的湖、经幡这些小面积的颜色会显出来。</p>
+</section>
+
+<section id="A">
+ <div class="note">A · 色带图</div>
+ <h2>Day by day<span class="zh">每一天的颜色</span></h2>
+ <p class="lede">鼠标移到某一天上，下面会出现那天的照片，对照着看颜色是从哪来的。</p>
+ <div id="chaps"></div>
+</section>
+
+<section id="B">
+ <div class="note">B · 放在网站上的样子（三个可能的位置）</div>
+ <h2>On the site<span class="zh">网站小样</span></h2>
+ <div class="kind">B1 · 首页每章的卡片：封面下面一条代表色细带，一天一格</div>
+ <div class="home" id="home"></div>
+
+ <div class="kind" style="margin-top:56px">B2 · 章节页每天的标题下：当天 6 种颜色的小色条；或者做成照片旁的竖条</div>
+ <div id="days"></div>
+
+ <div class="kind" style="margin-top:56px">B3 · 单独一页 / 可打印的“颜色年表”：每天一列，像织物</div>
+ <div class="poster" id="poster"></div>
+</section>
+<script>
+const DATA = {"japan": [{"d": 1, "date": "2026.10.05", "zh": "抵达大阪 · 新世界", "en": "Osaka · Shinsekai", "ph": ["japan/01-1.jpg", "japan/01-2.jpg", "japan/01-3.jpg", "japan/01-4.jpg"], "s0": "#5e4124", "p0": [["#0f0e0d", 0.366, 4.0], ["#4d4945", 0.2488, 31.3], ["#918678", 0.1412, 56.5], ["#d4d1ce", 0.1147, 84.0], ["#5e4124", 0.0984, 30.1], ["#d5bb44", 0.0309, 76.1]], "s1": "#f8d94a", "p1": [["#f8d94a", 0.291, 87.0], ["#50341e", 0.2835, 24.5], ["#9e802d", 0.1619, 55.0], ["#a1956a", 0.129, 61.8], ["#f25b5d", 0.0727, 59.1], ["#a89991", 0.0619, 64.3]]}, {"d": 2, "date": "2026.10.06", "zh": "难波 · 道顿堀", "en": "Namba · Dotonbori", "ph": ["japan/02-1.jpg", "japan/02-2.jpg", "japan/02-3.jpg", "japan/02-4.jpg"], "s0": "#b19875", "p0": [["#615951", 0.231, 38.3], ["#191313", 0.2239, 6.5], ["#ddd7d3", 0.1948, 86.3], ["#948f8c", 0.181, 59.7], ["#b19875", 0.1351, 64.2], ["#2460a5", 0.0342, 40.3]], "s1": "#410d9a", "p1": [["#776653", 0.2869, 44.3], ["#cdb67a", 0.271, 74.7], ["#410d9a", 0.155, 22.8], ["#c9362f", 0.0977, 46.0], ["#3995c6", 0.0968, 58.5], ["#1557ac", 0.0926, 37.8]]}, {"d": 3, "date": "2026.10.07", "zh": "道顿堀 · 梅田", "en": "Dotonbori · Umeda", "ph": ["japan/03-1.jpg", "japan/03-2.jpg", "japan/03-3.jpg", "japan/03-4.jpg"], "s0": "#c99857", "p0": [["#3c342d", 0.2701, 22.3], ["#7d726c", 0.2639, 48.9], ["#c3b5a8", 0.1595, 74.5], ["#805535", 0.1367, 40.2], ["#c99857", 0.09, 66.2], ["#b7d5ec", 0.0798, 83.8]], "s1": "#d89645", "p1": [["#8b5c30", 0.3077, 43.3], ["#eab665", 0.1912, 77.2], ["#d89645", 0.1747, 67.2], ["#584231", 0.1635, 29.9], ["#b89c88", 0.1109, 66.3], ["#afd5fe", 0.0521, 83.9]]}, {"d": 4, "date": "2026.10.08", "zh": "梅田 · 夜抵奈良", "en": "Umeda · Nara", "ph": ["japan/04-1.jpg", "japan/04-2.jpg"], "s0": "#8d675c", "p0": [["#4e3e37", 0.2186, 27.7], ["#6f5b54", 0.1959, 40.4], ["#342523", 0.1723, 16.4], ["#a49085", 0.1435, 61.2], ["#8d675c", 0.1402, 47.2], ["#d5bdaf", 0.1295, 78.2]], "s1": "#e4bda5", "p1": [["#7c5d54", 0.3371, 42.4], ["#a48171", 0.2091, 56.9], ["#45342f", 0.2007, 23.4], ["#e4bda5", 0.1826, 79.4], ["#cc5353", 0.0547, 51.4], ["#697cc1", 0.0158, 53.2]]}, {"d": 5, "date": "2026.10.09", "zh": "奈良：东大寺 · 山坡上的日落", "en": "Nara: Todai-ji · Mt. Wakakusa", "ph": ["japan/05-1.jpg", "japan/05-2.jpg", "japan/05-3.jpg", "japan/05-4.jpg", "japan/05-5.jpg", "japan/05-6.jpg", "japan/05-7.jpg", "japan/05-8.jpg", "japan/05-9.jpg"], "s0": "#574f30", "p0": [["#191615", 0.2934, 7.5], ["#3f4141", 0.274, 27.3], ["#73787e", 0.1888, 50.2], ["#574f30", 0.1315, 33.6], ["#bab7b1", 0.0723, 74.5], ["#c39e65", 0.0402, 67.3]], "s1": "#d5884e", "p1": [["#6a5f37", 0.2705, 40.5], ["#e2bb72", 0.2039, 77.8], ["#3c3826", 0.1937, 23.4], ["#4e79ba", 0.1427, 50.5], ["#d5884e", 0.1042, 63.6], ["#7d7e7f", 0.085, 52.7]]}, {"d": 6, "date": "2026.10.10", "zh": "京都：三十三间堂 · 清水寺 · 伏见稻荷", "en": "Kyoto: Sanjusangendo · Kiyomizu-dera · Fushimi Inari", "ph": ["japan/06-1.jpg", "japan/06-2.jpg", "japan/06-3.jpg", "japan/06-4.jpg", "japan/06-5.jpg", "japan/06-6.jpg", "japan/06-7.jpg", "japan/06-8.jpg", "japan/06-9.jpg", "japan/06-10.jpg", "japan/06-11.jpg"], "s0": "#b49754", "p0": [["#2b251d", 0.2718, 15.1], ["#63603f", 0.1903, 40.2], ["#5c2a18", 0.1871, 23.7], ["#eff3f6", 0.1325, 95.6], ["#799ed8", 0.1231, 64.5], ["#b49754", 0.0951, 63.7]], "s1": "#daa75f", "p1": [["#787133", 0.2064, 47.0], ["#662612", 0.2057, 24.5], ["#73a1dc", 0.2028, 65.2], ["#daa75f", 0.1914, 71.8], ["#402f1b", 0.1361, 20.8], ["#93523a", 0.0577, 42.1]]}, {"d": 7, "date": "2026.10.11", "zh": "岚山 · 宇治", "en": "Arashiyama · Uji", "ph": ["japan/07-1.jpg", "japan/07-2.jpg", "japan/07-3.jpg", "japan/07-4.jpg", "japan/07-5.jpg", "japan/07-6.jpg", "japan/07-7.jpg", "japan/07-8.jpg"], "s0": "#7d8338", "p0": [["#191b0c", 0.3463, 9.1], ["#373d12", 0.2208, 24.3], ["#5e645f", 0.1377, 41.7], ["#7d8338", 0.1226, 52.8], ["#77b1f1", 0.1123, 70.7], ["#bdd9f2", 0.0603, 85.4]], "s1": "#a3aa46", "p1": [["#72792b", 0.2034, 48.8], ["#474d18", 0.1981, 31.1], ["#5e97e2", 0.1719, 61.7], ["#252a0a", 0.149, 15.9], ["#a3aa46", 0.1426, 67.3], ["#83befc", 0.1349, 75.3]]}, {"d": 8, "date": "2026.10.12", "zh": "南禅寺 · 永观堂 · 夜游神户", "en": "Nanzen-ji · Eikan-do · Kobe", "ph": ["japan/08-1.jpg", "japan/08-2.jpg", "japan/08-3.jpg", "japan/08-4.jpg", "japan/08-5.jpg", "japan/08-6.jpg", "japan/08-7.jpg", "japan/08-8.jpg", "japan/08-9.jpg", "japan/08-10.jpg", "japan/08-11.jpg", "japan/08-12.jpg"], "s0": "#768047", "p0": [["#1f1e18", 0.3526, 11.2], ["#383d25", 0.1963, 24.7], ["#585d55", 0.132, 38.8], ["#d5d6d7", 0.1297, 85.6], ["#768047", 0.0978, 51.5], ["#5a532b", 0.0917, 35.1]], "s1": "#839043", "p1": [["#56612e", 0.2961, 39.1], ["#33341c", 0.2441, 21.0], ["#839043", 0.2213, 57.2], ["#6d4f28", 0.113, 36.0], ["#d3c59a", 0.0787, 79.7], ["#a6d2fe", 0.0468, 82.6]]}, {"d": 9, "date": "2026.10.13", "zh": "大阪慢一日", "en": "Osaka", "ph": ["japan/09-1.jpg", "japan/09-2.jpg", "japan/09-3.jpg", "japan/09-4.jpg"], "s0": "#c8a268", "p0": [["#d7cdc4", 0.2581, 83.0], ["#a8998e", 0.241, 64.2], ["#695b53", 0.2113, 39.8], ["#262426", 0.1767, 14.5], ["#c8a268", 0.0725, 68.8], ["#7d839e", 0.0403, 55.1]], "s1": "#ddba50", "p1": [["#cab19f", 0.2497, 73.9], ["#bea471", 0.2042, 68.5], ["#735a48", 0.1882, 40.3], ["#cc7042", 0.1516, 56.9], ["#ddba50", 0.1302, 76.7], ["#6078a2", 0.0761, 50.1]]}, {"d": 10, "date": "2026.10.14", "zh": "东京：秋叶原 · 上野 · 浅草 · 银座", "en": "Tokyo: Akihabara · Ueno · Asakusa · Ginza", "ph": ["japan/10-1.jpg", "japan/10-2.jpg", "japan/10-3.jpg", "japan/10-4.jpg"], "s0": "#7c4949", "p0": [["#e2ddde", 0.2882, 88.5], ["#312625", 0.1908, 16.4], ["#645d58", 0.173, 40.0], ["#a4948e", 0.1718, 62.5], ["#7c4949", 0.1229, 37.0], ["#c47356", 0.0533, 56.8]], "s1": "#d16542", "p1": [["#d16542", 0.2255, 55.3], ["#7a403a", 0.2151, 34.2], ["#a1726c", 0.2052, 52.6], ["#ddceba", 0.1199, 83.5], ["#c09156", 0.1183, 63.4], ["#453a35", 0.116, 25.4]]}, {"d": 11, "date": "2026.10.15", "zh": "阿美横町 · 涩谷 · 新宿", "en": "Ameyoko · Shibuya · Shinjuku", "ph": ["japan/11-1.jpg", "japan/11-2.jpg", "japan/11-3.jpg", "japan/11-4.jpg"], "s0": "#d1c5b4", "p0": [["#2d3237", 0.2615, 20.5], ["#0b0d0e", 0.2087, 3.5], ["#6d6660", 0.2076, 43.5], ["#a1978e", 0.1663, 63.1], ["#d1c5b4", 0.1209, 80.1], ["#985642", 0.035, 43.8]], "s1": "#c1584d", "p1": [["#7b5f4c", 0.2517, 42.6], ["#c2ae95", 0.2413, 72.2], ["#c1584d", 0.1746, 50.5], ["#252e3b", 0.1744, 18.6], ["#d1be6d", 0.1133, 77.0], ["#8c9bba", 0.0447, 63.8]]}, {"d": 12, "date": "2026.10.16", "zh": "江之岛 · 湘南海岸", "en": "Enoshima · Shonan Coast", "ph": ["japan/12-1.jpg", "japan/12-2.jpg", "japan/12-3.jpg", "japan/12-4.jpg", "japan/12-5.jpg", "japan/12-6.jpg", "japan/12-7.jpg"], "s0": "#ad9a82", "p0": [["#4e5251", 0.2349, 34.5], ["#817f7f", 0.2085, 53.4], ["#aeb1b2", 0.2068, 72.0], ["#1e1f1f", 0.1368, 11.7], ["#e3e7e5", 0.1302, 91.3], ["#ad9a82", 0.0829, 64.6]], "s1": "#bda081", "p1": [["#bda081", 0.2649, 67.7], ["#a18e79", 0.2007, 60.2], ["#756b5c", 0.1826, 45.7], ["#dad0c0", 0.1313, 83.9], ["#464e52", 0.1132, 32.6], ["#999fa3", 0.1073, 65.1]]}, {"d": 13, "date": "2026.10.17", "zh": "小田原 · 箱根 · 御殿场 · 山中湖", "en": "Odawara · Hakone · Gotemba · Lake Yamanaka", "ph": ["japan/13-1.jpg", "japan/13-2.jpg", "japan/13-3.jpg", "japan/13-4.jpg", "japan/13-5.jpg", "japan/13-6.jpg", "japan/13-7.jpg"], "s0": "#d7faba", "p0": [["#060503", 0.5497, 1.4], ["#272832", 0.1434, 16.4], ["#2e261f", 0.1, 15.8], ["#4a525d", 0.076, 34.6], ["#d7faba", 0.0711, 94.5], ["#1e4515", 0.0598, 25.5]], "s1": "#a2e087", "p1": [["#a2e087", 0.2849, 83.3], ["#183d10", 0.2213, 22.2], ["#558845", 0.2011, 51.8], ["#2d2a2b", 0.1719, 17.4], ["#d9febb", 0.0726, 95.7], ["#61202c", 0.0482, 22.8]]}, {"d": 14, "date": "2026.10.18", "zh": "河口湖 · 忍野八海 · 强罗", "en": "Lake Kawaguchi · Oshino Hakkai · Gora", "ph": ["japan/14-1.jpg", "japan/14-2.jpg", "japan/14-3.jpg", "japan/14-4.jpg"], "s0": "#7f95b3", "p0": [["#7f95b3", 0.2812, 61.0], ["#c5cbd6", 0.2473, 81.5], ["#5d6978", 0.187, 43.9], ["#1a1a0b", 0.1075, 8.8], ["#424127", 0.1031, 27.0], ["#a49a82", 0.0739, 63.8]], "s1": "#6280ae", "p1": [["#6280ae", 0.2632, 53.0], ["#83a0cc", 0.215, 65.2], ["#383616", 0.1702, 22.1], ["#9c8d5a", 0.134, 58.8], ["#5e6d7f", 0.114, 45.4], ["#a5b4c6", 0.1036, 72.7]]}, {"d": 15, "date": "2026.10.19", "zh": "大涌谷 · 芦之湖 · 经东京返程", "en": "Owakudani · Lake Ashi · Tokyo", "ph": ["japan/15-1.jpg", "japan/15-2.jpg", "japan/15-3.jpg", "japan/15-4.jpg"], "s0": "#515762", "p0": [["#3d4041", 0.2525, 26.8], ["#868890", 0.2166, 56.8], ["#9a9ba2", 0.1772, 64.1], ["#625f5d", 0.1706, 40.5], ["#515762", 0.1184, 36.8], ["#e7e8ea", 0.0648, 92.0]], "s1": "#585f6c", "p1": [["#8d8f97", 0.3198, 59.5], ["#585f6c", 0.2452, 40.2], ["#3e4247", 0.2048, 27.8], ["#57524e", 0.1063, 35.2], ["#b9bbc3", 0.0696, 75.9], ["#7a655c", 0.0543, 44.5]]}], "tibet": [{"d": 1, "date": "2026.08.15", "zh": "拉萨 · 赛马", "en": "Lhasa · Horse Races", "ph": ["tibet/01-1.jpg", "tibet/01-2.jpg"], "s0": "#c0b194", "p0": [["#e1dbd8", 0.2884, 87.8], ["#c0b194", 0.1983, 72.8], ["#8a8072", 0.1722, 54.1], ["#aba49f", 0.1314, 67.8], ["#242120", 0.1071, 13.0], ["#585046", 0.1026, 34.5]], "s1": "#a9af7d", "p1": [["#c2b096", 0.3296, 72.7], ["#93816c", 0.2276, 55.1], ["#a9af7d", 0.2036, 69.9], ["#ddd2ca", 0.1006, 84.9], ["#554536", 0.1003, 30.5], ["#4e1622", 0.0382, 17.0]]}, {"d": 2, "date": "2026.08.16", "zh": "羊卓雍措 · 卡若拉冰川 · 日喀则", "en": "Yamdrok Tso · Karola Glacier · Shigatse", "ph": ["tibet/02-1.jpg", "tibet/02-2.jpg", "tibet/02-3.jpg", "tibet/02-4.jpg", "tibet/02-5.jpg", "tibet/02-6.jpg", "tibet/02-7.jpg", "tibet/02-8.jpg", "tibet/02-9.jpg", "tibet/02-10.jpg", "tibet/02-11.jpg"], "s0": "#787752", "p0": [["#5a584f", 0.2762, 37.3], ["#798383", 0.2203, 54.0], ["#afb1b2", 0.2179, 72.1], ["#dee1ea", 0.1812, 89.5], ["#787752", 0.0967, 49.2], ["#cc6551", 0.0077, 54.8]], "s1": "#e44c41", "p1": [["#696c4c", 0.4068, 44.6], ["#849baa", 0.2162, 62.7], ["#939435", 0.1341, 59.6], ["#a7a48a", 0.1081, 67.0], ["#cf7058", 0.0699, 57.6], ["#e44c41", 0.0649, 54.1]]}, {"d": 3, "date": "2026.08.17", "zh": "嘉措拉山口 · 珠峰大本营", "en": "Gyatso La · Everest Base Camp", "ph": ["tibet/03-1.jpg", "tibet/03-2.jpg", "tibet/03-3.jpg", "tibet/03-4.jpg", "tibet/03-5.jpg", "tibet/03-6.jpg", "tibet/03-7.jpg", "tibet/03-8.jpg", "tibet/03-9.jpg", "tibet/03-10.jpg", "tibet/03-11.jpg"], "s0": "#928a56", "p0": [["#72716a", 0.3719, 47.5], ["#aaa79e", 0.2067, 68.5], ["#dfe5eb", 0.1803, 90.7], ["#36352d", 0.1219, 22.0], ["#928a56", 0.073, 57.0], ["#7d99b8", 0.0462, 62.2]], "s1": "#b9b546", "p1": [["#80835a", 0.266, 53.6], ["#b9b546", 0.21, 72.1], ["#636354", 0.1852, 41.6], ["#7baee9", 0.1472, 69.7], ["#bab7aa", 0.129, 74.3], ["#a15444", 0.0625, 44.8]]}, {"d": 4, "date": "2026.08.18", "zh": "加乌拉山口 · 佩枯错 · 吉隆", "en": "Gawu La · Paiku Co · Gyirong", "ph": ["tibet/04-1.jpg", "tibet/04-2.jpg", "tibet/04-3.jpg", "tibet/04-4.jpg", "tibet/04-5.jpg", "tibet/04-6.jpg", "tibet/04-7.jpg", "tibet/04-8.jpg", "tibet/04-9.jpg", "tibet/04-10.jpg", "tibet/04-11.jpg"], "s0": "#455772", "p0": [["#d4dbe5", 0.3012, 87.2], ["#96a0ac", 0.2786, 65.4], ["#706855", 0.1711, 44.2], ["#a9997f", 0.1217, 64.0], ["#455772", 0.0746, 36.5], ["#0f1114", 0.0528, 5.0]], "s1": "#b6ac85", "p1": [["#8a7d5d", 0.2308, 52.8], ["#8197ab", 0.1955, 61.4], ["#bbcede", 0.1719, 81.8], ["#b6ac85", 0.1603, 70.3], ["#3a5170", 0.1502, 33.9], ["#625b46", 0.0913, 38.8]]}, {"d": 5, "date": "2026.08.19", "zh": "吉隆沟", "en": "Gyirong Valley", "ph": ["tibet/05-1.jpg", "tibet/05-2.jpg", "tibet/05-3.jpg"], "s0": "#9b9183", "p0": [["#e1e1e4", 0.3562, 89.6], ["#9b9183", 0.2345, 60.7], ["#151710", 0.1219, 7.3], ["#2f2f2e", 0.107, 19.4], ["#636764", 0.095, 43.2], ["#4a4a49", 0.0853, 31.4]], "s1": "#79c99f", "p1": [["#9a8e7e", 0.4277, 59.6], ["#d2ced0", 0.1691, 83.1], ["#5d6062", 0.133, 40.5], ["#1d1e10", 0.1127, 10.8], ["#79c99f", 0.1007, 75.0], ["#cf5c5b", 0.0568, 53.7]]}, {"d": 6, "date": "2026.08.20", "zh": "吉隆口岸 · 帕巴寺 · 宗嘎", "en": "Gyirong Port · Phagpa Monastery · Dzongka", "ph": ["tibet/06-1.jpg", "tibet/06-2.jpg", "tibet/06-3.jpg", "tibet/06-4.jpg", "tibet/06-5.jpg", "tibet/06-6.jpg", "tibet/06-7.jpg", "tibet/06-8.jpg", "tibet/06-9.jpg", "tibet/06-10.jpg", "tibet/06-11.jpg"], "s0": "#4a4938", "p0": [["#d5d5da", 0.3096, 85.4], ["#4a4938", 0.2751, 30.7], ["#7c7566", 0.1966, 49.5], ["#252621", 0.1315, 14.9], ["#8199ba", 0.0558, 62.5], ["#ab6838", 0.0314, 50.5]], "s1": "#c2372a", "p1": [["#444a2a", 0.2904, 30.1], ["#88805e", 0.1848, 53.5], ["#8ea8c3", 0.1598, 67.8], ["#7b4a39", 0.1405, 36.8], ["#cc982f", 0.1302, 66.1], ["#c2372a", 0.0943, 44.8]]}, {"d": 7, "date": "2026.08.21", "zh": "国王峰 · 仲巴 · 帕羊", "en": "King Peak · Zhongba · Paryang", "ph": ["tibet/07-1.jpg", "tibet/07-2.jpg", "tibet/07-3.jpg", "tibet/07-4.jpg", "tibet/07-5.jpg", "tibet/07-6.jpg", "tibet/07-7.jpg", "tibet/07-8.jpg", "tibet/07-9.jpg", "tibet/07-10.jpg"], "s0": "#40536f", "p0": [["#c9d0d6", 0.3168, 83.1], ["#9d9992", 0.2295, 63.4], ["#5f5b47", 0.2072, 38.5], ["#0e120f", 0.1337, 5.1], ["#40536f", 0.067, 34.9], ["#738db8", 0.0458, 58.2]], "s1": "#5274a6", "p1": [["#655e3e", 0.2918, 39.8], ["#a9cffe", 0.1832, 82.0], ["#5274a6", 0.1726, 48.3], ["#a4987d", 0.1247, 63.2], ["#2f4667", 0.1234, 29.5], ["#c3c9d0", 0.1043, 80.7]]}, {"d": 8, "date": "2026.08.22", "zh": "玛旁雍错 · 冈仁波齐", "en": "Lake Manasarovar · Mount Kailash", "ph": ["tibet/08-1.jpg", "tibet/08-2.jpg", "tibet/08-3.jpg", "tibet/08-4.jpg", "tibet/08-5.jpg", "tibet/08-6.jpg", "tibet/08-7.jpg"], "s0": "#849fc0", "p0": [["#62778b", 0.2764, 49.1], ["#c1c6cd", 0.1927, 79.7], ["#a99279", 0.1817, 62.0], ["#33454c", 0.1497, 28.1], ["#849fc0", 0.1004, 64.6], ["#6d6353", 0.0991, 42.5]], "s1": "#77a0d4", "p1": [["#577087", 0.292, 46.1], ["#77a0d4", 0.178, 64.8], ["#b79778", 0.1699, 64.6], ["#a08970", 0.1477, 58.5], ["#90a5bd", 0.1365, 66.9], ["#6f624c", 0.076, 42.2]]}, {"d": 9, "date": "2026.08.23", "zh": "穹窿银城 · 札达土林 · 喜马拉雅大转崖", "en": "Khyunglung · Zanda Earth Forest · Himalaya Turning Cliff", "ph": ["tibet/09-1.jpg", "tibet/09-2.jpg", "tibet/09-3.jpg", "tibet/09-4.jpg", "tibet/09-5.jpg", "tibet/09-6.jpg", "tibet/09-7.jpg", "tibet/09-8.jpg", "tibet/09-9.jpg", "tibet/09-10.jpg", "tibet/09-11.jpg", "tibet/09-12.jpg"], "s0": "#a78862", "p0": [["#7c7365", 0.3544, 48.9], ["#bcc9db", 0.1657, 80.5], ["#514c43", 0.1472, 32.5], ["#a78862", 0.1117, 58.7], ["#bbae97", 0.1112, 71.6], ["#788da6", 0.1098, 57.8]], "s1": "#cb544a", "p1": [["#988261", 0.2709, 55.6], ["#7993bc", 0.2619, 60.4], ["#c5a880", 0.1869, 70.5], ["#71624d", 0.1588, 42.4], ["#cb544a", 0.0678, 51.3], ["#ee9d44", 0.0537, 71.4]]}, {"d": 10, "date": "2026.08.24", "zh": "狮泉河 · 昂拉仁错", "en": "Shiquanhe · Ngangla Ringco", "ph": ["tibet/10-1.jpg", "tibet/10-2.jpg", "tibet/10-3.jpg", "tibet/10-4.jpg", "tibet/10-5.jpg", "tibet/10-6.jpg", "tibet/10-7.jpg", "tibet/10-8.jpg"], "s0": "#b4a66c", "p0": [["#92969b", 0.2438, 61.9], ["#252521", 0.2388, 14.5], ["#62696d", 0.1892, 44.0], ["#b4a66c", 0.1384, 68.1], ["#c5cbd3", 0.1036, 81.4], ["#6585a9", 0.0863, 54.5]], "s1": "#b2a366", "p1": [["#b2a366", 0.4512, 67.0], ["#7285a4", 0.1642, 55.1], ["#6a9eda", 0.1288, 63.8], ["#e1c893", 0.1164, 81.5], ["#44567b", 0.0853, 36.6], ["#453c2e", 0.0541, 25.8]]}, {"d": 11, "date": "2026.08.25", "zh": "扎布耶茶卡 · 彩色山 · 扎日南木错", "en": "Zabuye Caka · Coloured Hills · Zhari Namco", "ph": ["tibet/11-1.jpg", "tibet/11-2.jpg", "tibet/11-3.jpg", "tibet/11-4.jpg", "tibet/11-5.jpg", "tibet/11-6.jpg", "tibet/11-7.jpg", "tibet/11-8.jpg", "tibet/11-9.jpg"], "s0": "#88835b", "p0": [["#37382d", 0.2504, 23.1], ["#727879", 0.2351, 50.0], ["#a6abb1", 0.197, 69.8], ["#e4e5e4", 0.138, 90.8], ["#88835b", 0.1212, 54.3], ["#496a9c", 0.0583, 44.4]], "s1": "#ac9a49", "p1": [["#486b9d", 0.2731, 44.7], ["#86825b", 0.2628, 53.8], ["#3d4130", 0.1482, 26.7], ["#a6b3bc", 0.139, 72.2], ["#ac9a49", 0.0951, 63.6], ["#7d6024", 0.0817, 42.5]]}, {"d": 12, "date": "2026.08.26", "zh": "当惹雍错 · 当穹错 · 尼玛", "en": "Tangra Yumco · Dangqiong Co · Nyima", "ph": ["tibet/12-1.jpg", "tibet/12-2.jpg", "tibet/12-3.jpg", "tibet/12-4.jpg", "tibet/12-5.jpg", "tibet/12-6.jpg", "tibet/12-7.jpg", "tibet/12-8.jpg"], "s0": "#587fb7", "p0": [["#737052", 0.2896, 46.8], ["#c3cbd6", 0.206, 81.4], ["#6e8496", 0.1874, 54.0], ["#8fb0dd", 0.1283, 70.9], ["#587fb7", 0.1136, 52.6], ["#1b1c18", 0.0751, 10.0]], "s1": "#5d87be", "p1": [["#5d87be", 0.2908, 55.5], ["#8fb4e3", 0.2535, 72.2], ["#537892", 0.1583, 48.7], ["#85814f", 0.1303, 53.2], ["#655e44", 0.1023, 39.9], ["#a7997a", 0.0649, 63.7]]}, {"d": 13, "date": "2026.08.27", "zh": "羌塘 · 色林错 · 回到拉萨", "en": "Changtang · Siling Co · Lhasa", "ph": ["tibet/13-1.jpg", "tibet/13-2.jpg"], "s0": "#516fa1", "p0": [["#ac9681", 0.3374, 63.5], ["#d8d9dd", 0.2062, 86.7], ["#95816f", 0.1656, 55.3], ["#98a8b0", 0.1512, 67.9], ["#516fa1", 0.1197, 46.6], ["#57463c", 0.0199, 31.2]], "s1": "#4b689a", "p1": [["#a38f78", 0.2913, 60.6], ["#4b689a", 0.2525, 43.8], ["#5f80b4", 0.1623, 53.1], ["#b49a89", 0.1591, 65.5], ["#9aabc6", 0.1009, 69.5], ["#7b6353", 0.034, 43.9]]}]};
+const META = {japan:{en:"Japan",zh:"日本",no:"01",dates:"2026.10.05 – 10.19"},tibet:{en:"Tibet",zh:"西藏 · 阿里大环线",no:"02",dates:"2026.08.15 – 08.27"}};
+const ORDER = ["tibet","japan"]; // 按时间先后
+const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,y]of Object.entries(a))x==="style"?e.style.cssText=y:x==="text"?e.textContent=y:e.setAttribute(x,y);k.forEach(c=>c&&e.append(c));return e};
+const byL=p=>[...p].sort((a,b)=>b[2]-a[2]); // 亮的在上（天空在上、地面在下）
+const src=p=>"photos/"+p;
+
+let MODE=1;
+function render(){
+for(const ch of ORDER)DATA[ch].forEach(d=>{d.p=d['p'+MODE];d.sig=d['s'+MODE]});
+for(const id of ['chaps','home','days','poster'])document.getElementById(id).replaceChildren();
+// A
+const chaps=document.getElementById("chaps");
+for(const ch of ORDER){
+  const days=DATA[ch], m=META[ch];
+  const peek=h("div",{class:"peek"});
+  const bars=h("div",{class:"bars"}), lbls=h("div",{class:"lbls"}), dots=h("div",{class:"dots"});
+  const show=d=>{peek.replaceChildren(h("div",{class:"t"},h("small",{text:"D"+d.d+" · "+d.date}),document.createTextNode(d.zh)),...d.ph.slice(0,6).map(p=>h("img",{src:src(p),loading:"lazy"})))};
+  for(const d of days){
+    const b=h("div",{class:"bar"});
+    byL(d.p).forEach(([c,s])=>b.append(h("i",{style:`background:${c};flex:${s}`})));
+    b.onmouseenter=()=>show(d);
+    bars.append(b); lbls.append(h("span",{text:"D"+d.d}));
+    const dot=h("span",{style:"background:"+d.sig,title:"D"+d.d+" "+d.sig});dot.onmouseenter=()=>show(d);dots.append(dot);
+  }
+  show(days[0]);
+  chaps.append(h("div",{class:"chap"},h("h3",{},document.createTextNode(m.en),h("span",{class:"zh",text:m.zh})),h("div",{class:"dates",text:m.dates}),
+    h("div",{class:"kind",text:"比例色带：每天 6 种颜色和占比"}),bars,lbls,h("div",{class:"kind",text:"代表色：每天一个"}),dots,peek));
+}
+
+// B1
+const cover={japan:"japan/14-1.jpg",tibet:"tibet/08-6.jpg"};
+for(const ch of ORDER){
+  const m=META[ch];const s=h("div",{class:"strip"});DATA[ch].forEach(d=>s.append(h("i",{style:"background:"+d.sig,title:"D"+d.d})));
+  document.getElementById("home").append(h("div",{class:"card"},h("div",{class:"no",text:"CHAPTER "+m.no}),
+    h("h4",{},document.createTextNode(m.en),h("span",{class:"zh",text:m.zh.split(" · ")[0]})),h("div",{class:"dt",text:m.dates}),
+    h("div",{class:"img",style:`background-image:url(${src(cover[ch])})`}),s));
+}
+
+// B2
+const dayEl=document.getElementById("days");
+for(const [ch,i] of [["japan",5],["tibet",7]]){
+  const d=DATA[ch][i];const mini=h("div",{class:"mini"});[...d.p].sort((a,b)=>b[1]-a[1]).forEach(([c,s])=>mini.append(h("i",{style:`background:${c};flex:${s}`})));
+  dayEl.append(h("div",{class:"dayhead"},h("div",{class:"dn",text:"D"+d.d}),h("div",{class:"tt",text:d.zh}),h("div",{class:"en",text:d.en}),mini));
+  const rail=h("div",{class:"rail"});byL(d.p).forEach(([c,s])=>rail.append(h("i",{style:`background:${c};flex:${s}`})));
+  dayEl.append(h("div",{class:"side"},rail,h("div",{class:"pics"},...d.ph.slice(0,5).map(p=>h("img",{src:src(p),loading:"lazy"})))));
+}
+
+// B3
+const po=document.getElementById("poster");
+po.append(h("h5",{},document.createTextNode("The Colours of 2026"),h("span",{class:"zh",text:"二〇二六 · 旅行的颜色"})));
+for(const ch of ORDER){
+  const m=META[ch];const w=h("div",{class:"weave"});
+  DATA[ch].forEach(d=>{const c=h("div",{class:"col",title:"D"+d.d+" "+d.zh});byL(d.p).forEach(([x,s])=>c.append(h("i",{style:`background:${x};flex:${s}`})));w.append(c)});
+  po.append(h("div",{class:"prow"},h("div",{class:"lab"},h("span",{text:m.no+" · "+m.en+" "+m.zh}),h("span",{text:m.dates})),w));
+}
+po.append(h("div",{class:"foot",text:"每一列是一天 · 颜色取自当天的照片"}));
+}
+document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{MODE=+b.dataset.m;document.querySelectorAll('.mode button').forEach(x=>x.classList.toggle('on',x===b));render()});
+render();
+</script></body></html>

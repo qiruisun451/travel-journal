@@ -10,9 +10,9 @@
 
 - 网页上每天的照片排成一条，**同一排等高，横图 3:2、竖图 3:4**，往下滚时整条横向平移（`js/site.js` 的 `pinStrips`）。
 - 导入时在 `tools/picks/<章节>.json` 写 `"crop": {"landscape": [3, 2], "portrait": [3, 4]}`，`import_photos.py` 会居中裁成这两种比例；没裁的老照片由 CSS `object-fit: cover` 裁成同样的框。
-- **每张照片下面一句说明 + 地点**，写在 picks 的 `"captions": {"cam:DSC_7748": ["Fuji above the clouds. Lake Yamanaka", "云上的富士。山中湖"]}`：英文一句短描述，句号后接地点；中文同样。导入时随清单写进 `window.CAPTIONS`。
+- **每张照片下面写说明**，写在 picks 的 `"captions": {"cam:DSC_7748": ["Mt. Fuji · Lake Yamanaka", "云上的富士。山中湖"]}`。**英文只写地名**（2026-12 用户定："英文内容太多，感受、描述、形容词都去掉"）：照片里有具体景点就写"景点 · 地点"（`Sanmon · Nanzen-ji`），没有就只写地点（`Lake Yamanaka`）。首页轮播用的 `highlights[].en`（`data/<id>.js`）也一样只写地名。**中文保留一句短描述**，句号后接地点。导入时随清单写进 `window.CAPTIONS`；只改文字时可以直接同时改 picks 和 `data/<id>-photos.js` 里的 `CAPTIONS`，不必重跑导入。
 - 相机照片没有 GPS 时，用拍摄时间去对手机照片的定位（相差几分钟内），再取最近的地图站点当地点；看联系表（20 张一页，标上编号、时间、推测地点）逐张写说明。
-- 每天只留标题（英文 + 中文），不再列地点清单和小记段落。
+- 每天只留标题（英文 + 中文），不再列地点清单和小记段落。英文标题也只写地名，用 ` · ` 分隔（`Nanzen-ji · Eikan-do · Kobe`、`Kyoto: Sanjusangendo · Kiyomizu-dera`），不写 "and""then""by night""a slow day" 这类叙述。
 
 ## 不上网站的照片
 

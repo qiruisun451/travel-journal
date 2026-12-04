@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小样 · 展厅 + 册子</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@chinese-fonts/jhlst@3.0.0/dist/%E4%BA%AC%E8%8F%AF%E8%80%81%E5%AE%8B%E4%BD%93v2_002/result.css" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+/* ===== 小样：展厅（页面规划）+ 册子（内容气质）。只用于比较，定稿后删除 =====
+   字体只有一套：EB Garamond + 京华老宋；颜色只有纸、墨、灰和花押红 */
+:root {
+  --zh: "KingHwa_OldSong", "Songti SC", "STSong", "Noto Serif SC", serif;
+  --font: "EB Garamond", var(--zh), "Times New Roman", serif;
+  --paper: #f7f6f2; --desk: #efeee9; --ink: #1f1e1b; --soft: #55524b; --mute: #8e8a81;
+  --rule: rgba(31, 30, 27, 0.13); --ph: #e7e4dc; --seal: #b3262c;
+  --edge: clamp(16px, 2.6vw, 40px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (min-width: 761px) { html { scroll-snap-type: y proximity; } }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font); font-size: 18px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+h1, h2, p, ol, figure { margin: 0; padding: 0; }
+ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.zh { font-size: 0.9em; }
+.sc { font-variant-caps: all-small-caps; letter-spacing: 0.08em; }
+body.lock { overflow: hidden; }
+
+/* ---- 花押（回目录） ---- */
+.seal { display: block; width: 44px; height: 44px; }
+.seal i {
+  display: block; width: 100%; height: 100%; background: var(--seal);
+  -webkit-mask: url(assets/logo-kao.png) center / contain no-repeat; mask: url(assets/logo-kao.png) center / contain no-repeat;
+  transition: transform 400ms var(--ease);
+}
+.seal:hover i { transform: rotate(-6deg) scale(1.06); }
+
+/* ---- 左上角花押 ---- */
+.top { position: fixed; z-index: 20; top: var(--edge); left: var(--edge); }
+
+/* ===== 章节封面：一屏一张照片，文字只在左下角小签里 ===== */
+.cover { position: relative; height: 100svh; scroll-snap-align: start; overflow: hidden; background: #111; }
+.cover img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity 1400ms var(--ease), transform 3000ms var(--ease); }
+.cover.loaded img { opacity: 1; transform: none; }
+
+/* ===== 印样：全章照片按时间顺序密排在一起，点任意一张直接看 ===== */
+.sheet { scroll-snap-align: start; padding: clamp(72px, 10vh, 112px) var(--edge) clamp(72px, 10vh, 112px); }
+.sheet-grid { --rh: clamp(64px, 7.4vw, 112px); display: flex; flex-wrap: wrap; gap: 4px; }
+.sheet-grid::after { content: ""; flex: 999 1 0; }
+.sheet-grid a { position: relative; display: block; background: var(--ph); outline: none; }
+.sheet-grid img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 700ms var(--ease); }
+.sheet-grid img.ok { opacity: 1; }
+/* 天数标记：每天第一张照片左下角一个小号数字（像胶片印样边上的片号），不抢眼，但能看出哪几张是同一天 */
+.sheet-grid .dayno { position: absolute; left: 6px; bottom: 4px; z-index: 1; pointer-events: none;
+  font-size: 13px; line-height: 1; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.9); font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.4); }
+@media (max-width: 760px) { .sheet-grid .dayno { font-size: 11px; left: 4px; bottom: 3px; } }
+/* 预览：鼠标在一张照片上停稳，这张就从原位"长"成一块液态玻璃浮起来；一离开这张就缩回原位、背景亮回来，
+   在下一张上再停稳才会弹出——中间留出空档，可以看清周围的照片。
+   动画只用 transform 和 opacity（交给显卡合成），不改尺寸，所以不卡 */
+.dim { position: fixed; inset: 0; z-index: 11; pointer-events: none; background: rgba(20, 19, 17, 0.6); opacity: 0; transition: opacity 800ms ease; }
+.dim.on { opacity: 1; }
+/* 两块浮层轮流用：一块慢慢缩回去的同时，另一块可以从下一张照片里长出来，互不打断。
+   防虚影的关键：浮层里的照片在起点和终点都和网格里的原照片**完全重合**，玻璃边框、阴影只在放大时淡入、缩回时淡出；
+   这样浮层可以瞬间出现、落回原位后瞬间消失，全程不透明，不会有半透明的照片叠在原照片上 */
+.lens { position: absolute; left: 0; top: 0; z-index: 12; pointer-events: none; transform-origin: 0 0; opacity: 0; will-change: transform;
+  transition: transform 780ms cubic-bezier(0.45, 0, 0.25, 1), opacity 160ms ease; }
+.lens.show { opacity: 1; }
+/* 展开：缓起、匀速、缓停，约 1 秒，不回弹（ease-out-expo 会把位移挤在前 0.15 秒，像"弹"出来，用户嫌急） */
+.lens.on { z-index: 13; transition: transform 1050ms cubic-bezier(0.33, 0, 0.18, 1), opacity 160ms ease; }
+.lens.snap, .lens.snap * { transition: none !important; }
+.lens .shade { position: absolute; inset: 0; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.3), 0 30px 90px rgba(0,0,0,0.5); opacity: 0; transition: opacity 520ms ease; }
+.lens .glass { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; }
+/* 液态玻璃：外圈是同一张照片放大、虚化、提亮，像光从厚玻璃边缘折进来；上沿一道高光 */
+.lens .rim { position: absolute; left: -12%; top: -12%; width: 124%; height: 124%; object-fit: cover; filter: blur(18px) saturate(1.8) brightness(1.25); opacity: 0; transition: opacity 520ms ease; }
+.lens .glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 520ms ease;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.85), inset 0 -1px 0 rgba(255,255,255,0.25), inset 0 0 0 1px rgba(255,255,255,0.35), inset 0 0 24px rgba(255,255,255,0.2); }
+.lens.on .shade, .lens.on .rim, .lens.on .glass::after { opacity: 1; }
+.lens .pic { position: absolute; border-radius: 10px; overflow: hidden; }
+.lens .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 照片说明做进同一块玻璃里：照片下方的一条，底色就是这张照片虚化后的颜色，和照片是一个整体。
+   只一行：中文在前、英文在后 */
+.lens .band { position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 10px 18px 11px; text-align: center;
+  color: #f6f4ee; line-height: 1.4; text-shadow: 0 1px 10px rgba(0,0,0,0.35);
+  background: linear-gradient(rgba(12,11,9,0.16), rgba(12,11,9,0.34)); opacity: 0; transition: opacity 160ms ease; }
+.lens.on .band { opacity: 1; transition: opacity 600ms ease 380ms; }
+.lens .band .l2 { font-size: 16px; }
+.lens .band .en { font-size: 14px; color: rgba(246, 244, 238, 0.72); margin-left: 0.6em; white-space: nowrap; }
+@media (hover: none), (max-width: 760px) { .dim, .lens { display: none; } }
+
+/* ===== 展厅：每天一整屏 ===== */
+.room { position: relative; height: 100svh; scroll-snap-align: start; overflow: hidden; display: block; background: #111; cursor: pointer; }
+.room img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 2400ms var(--ease), opacity 1200ms var(--ease); opacity: 0; }
+.room.loaded img { opacity: 1; }
+.room.in img { transform: scale(1); }
+.room:hover img { transform: scale(1.015); }
+
+/* 左下角小签：跟着当前这一天变（杨泳梁式），点击进入当天 */
+.tab {
+  position: fixed; z-index: 15; left: 0; bottom: 0; display: flex; align-items: stretch;
+  background: var(--paper); font-size: 14px; line-height: 1.3; max-width: calc(100vw - 72px);
+  transform: translateY(100%); transition: transform 500ms var(--ease);
+}
+.tab.show { transform: none; }
+.tab > * { padding: 12px 16px 13px; }
+.tab .where { display: flex; flex-direction: column; min-width: 0; }
+.tab .where b { font-weight: 400; color: var(--mute); }
+.tab .where span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tab .open[hidden] { display: none; }
+.tab .open { border-left: 1px solid var(--rule); display: flex; align-items: center; color: var(--seal); white-space: nowrap; }
+.pager { position: fixed; z-index: 15; right: 0; bottom: 0; background: var(--paper); font-size: 14px; padding: 12px 16px 13px; color: var(--mute); font-variant-numeric: tabular-nums; transform: translateY(100%); transition: transform 500ms var(--ease); }
+.pager.show { transform: none; }
+
+/* ===== 当天的看图页：一屏、一次一张、下一张露边、读者自己翻 ===== */
+.viewer {
+  position: fixed; inset: 0; z-index: 30; background: var(--paper);
+  display: grid; grid-template-rows: auto 1fr auto; opacity: 0; visibility: hidden;
+  transition: opacity 500ms var(--ease), visibility 0s 500ms;
+}
+.viewer.open { opacity: 1; visibility: visible; transition: opacity 500ms var(--ease), visibility 0s; }
+.v-head { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; padding: var(--edge) var(--edge) 0; }
+.v-run { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--mute); padding-bottom: 10px; border-bottom: 1px solid var(--rule); align-self: end; min-width: 0; }
+.v-run span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v-close { font-size: 14px; color: var(--soft); padding: 8px 0 8px 8px; }
+.v-close:hover { color: var(--ink); }
+
+.track {
+  --h: min(calc(100svh - 250px), 860px);              /* 照片更大：约占屏幕 72%；照片 + 说明在中间一行里垂直居中 */
+  position: relative; overflow: hidden; min-height: 0; display: flex; align-items: center;
+  touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none;
+  transform: translateX(48px); transition: transform 900ms var(--ease);
+}
+.track.dragging { cursor: grabbing; }
+.viewer.open .track { transform: none; }
+.rail { display: flex; align-items: flex-start; gap: clamp(18px, 2.4vw, 36px); width: max-content; padding: 0 var(--edge); will-change: transform; }
+.slide { flex: none; transition: opacity 700ms var(--ease); }
+.slide img { -webkit-user-drag: none; pointer-events: none; }
+/* 不是当前这张：照片压暗（像印样里背景压暗一样），不再调透明度——透明叠在纸色上会发白、像没加载好；说明先藏起来 */
+/* 当前这张放在正中间，前一张、后一张在两边露出来，都能直接点。
+   鼠标提示：左边的照片上是"←"，右边的和当前这张上是"→"（小圆片，JS 里生成） */
+.slide.bef { cursor: var(--cur-l, w-resize); }
+.slide.aft, .slide.ph.cur { cursor: var(--cur-r, e-resize); }
+.slide.ph.cur:last-child { cursor: default; }
+.slide.next.cur { cursor: pointer; }
+.track.dragging, .track.dragging .slide { cursor: grabbing; }
+.slide.text:not(.cur), .slide.next:not(.cur) { opacity: 0.38; }
+.slide.text:not(.cur):hover, .slide.next:not(.cur):hover { opacity: 0.6; }
+.slide.ph .frame { transition: filter 700ms var(--ease); }
+.slide.ph:not(.cur) .frame { filter: brightness(0.6) saturate(0.6); }
+.slide.ph:not(.cur):hover .frame { filter: brightness(0.78) saturate(0.8); }
+.slide.ph figcaption { transition: opacity 500ms var(--ease); }
+.slide.ph:not(.cur) figcaption { opacity: 0; }
+
+.slide.text { width: min(25em, 80vw); height: var(--h); display: flex; flex-direction: column; justify-content: flex-end; }
+.slide.text .eyebrow { font-size: 14px; color: var(--mute); }
+/* 中文在前：中文标题做主标题，英文小一号放在下面；简介、地点也是中文在前 */
+.slide.text h2 { font-weight: 400; font-size: clamp(28px, 2.6vw, 38px); line-height: 1.3; margin-top: 12px; word-break: keep-all; letter-spacing: 0.02em; text-wrap: balance; }
+.slide.text h2 .en { display: block; font-size: 0.56em; line-height: 1.25; color: var(--soft); margin-top: 10px; letter-spacing: 0; }
+.slide.text .note { margin-top: 22px; font-size: 16.5px; line-height: 1.8; }
+.slide.text .note .en { display: block; color: var(--soft); margin-top: 6px; font-size: 15px; line-height: 1.55; }
+.slide.text ol .en { color: var(--mute); margin-left: 0.5em; }
+.slide.text ol { margin-top: 18px; font-size: 15px; color: var(--soft); counter-reset: s; }
+.slide.text ol li { counter-increment: s; display: grid; grid-template-columns: 2em 1fr; }
+.slide.text ol li::before { content: "(" counter(s, lower-alpha) ")"; color: var(--mute); }
+.slide.text .hint { margin-top: 22px; font-size: 14px; color: var(--seal); }
+
+.slide.ph { width: calc(var(--h) * var(--arn)); }
+.slide.ph .frame { height: var(--h); background: var(--ph); overflow: hidden; }
+.slide.ph img { height: 100%; width: auto; max-width: none; opacity: 0; transition: opacity 800ms var(--ease); }
+.slide.ph img.ok { opacity: 1; }
+/* 说明：一行，中文在前、英文在后（略小略淡），不写编号；和印样预览的说明一致 */
+.slide.ph figcaption { margin-top: 14px; font-size: 15.5px; line-height: 1.45; max-width: 100%; text-align: center; color: var(--ink); }
+.slide.ph figcaption .en { font-size: 14px; color: var(--mute); margin-left: 0.8em; white-space: nowrap; }
+
+.slide.next { width: min(18em, 70vw); height: var(--h); display: flex; flex-direction: column; justify-content: flex-end; border-left: 1px solid var(--rule); padding-left: 24px; }
+.slide.next .eyebrow { font-size: 14px; color: var(--mute); }
+.slide.next p.t { font-size: 22px; line-height: 1.2; margin-top: 8px; }
+.slide.next p.t .en { display: block; color: var(--soft); font-size: 16px; margin-top: 6px; }
+.slide.next .go { margin-top: 16px; color: var(--seal); font-size: 14px; }
+
+/* 底部导航：不要方框，只留细字 */
+.v-bar { display: flex; justify-content: center; align-items: center; gap: 20px; padding: 0 var(--edge) calc(var(--edge) + 2px); font-size: 14px; color: var(--mute); }
+.v-bar .box { display: flex; align-items: center; gap: 6px; }
+.v-bar .arr { padding: 4px 10px; font-size: 20px; line-height: 1; color: var(--soft); transition: color 200ms, opacity 200ms; }
+.v-bar .arr:hover:not(:disabled) { color: var(--ink); }
+.v-bar .arr:disabled { opacity: 0.25; cursor: default; }
+.v-bar .count { display: none; min-width: 4.2em; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+/* 底部小样张：这一天按顺序排成一行（小记 · 照片 · 下一日），点哪个跳哪个；一条红细线滑到当前位置 */
+.strip { position: relative; display: flex; align-items: center; gap: 5px; height: 30px; margin: 0 8px; }
+.strip .lb { height: 100%; padding: 0 7px; font-size: 13px; color: var(--mute); white-space: nowrap; transition: color 300ms; }
+.strip .lb:hover, .strip .lb.on { color: var(--ink); }
+.strip .th { flex: none; height: 100%; width: calc(30px * var(--arn)); background: var(--ph); opacity: 0.36; transition: opacity 400ms var(--ease); }
+.strip .th img { width: 100%; height: 100%; object-fit: cover; }
+.strip .th:hover { opacity: 0.78; }
+.strip .th.on { opacity: 1; }
+.strip .ind { position: absolute; left: 0; bottom: -7px; width: 1px; height: 1.5px; background: var(--seal); transform-origin: 0 0; pointer-events: none; transition: transform 650ms cubic-bezier(0.33, 0, 0.18, 1), opacity 300ms; }
+
+/* 从印样点进来：照片从原位置（或液态玻璃浮层）飞到看图页里它的位置；关闭时飞回去 */
+.flyer { position: fixed; z-index: 40; left: 0; top: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; }
+.flyer .clip { position: absolute; inset: 0; overflow: hidden; }
+.flyer .clip img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.flyer .sh { position: absolute; inset: 0; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28), 0 40px 120px rgba(0, 0, 0, 0.45); opacity: 0; }
+.flyer.lift .sh { opacity: 1; }
+.flyer.go { transition: transform 900ms cubic-bezier(0.33, 0, 0.18, 1); }
+.flyer.go .clip { transition: border-radius 900ms cubic-bezier(0.33, 0, 0.18, 1); }
+.flyer.go .sh { opacity: 0; transition: opacity 700ms ease; }
+.flyer.back.go { transition-duration: 780ms; transition-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+.viewer.fly .track { transform: none; transition: none; }
+.viewer.fly .slide.cur figcaption { opacity: 0; }
+.v-bar .sep { color: var(--mute); opacity: 0.6; }
+.v-bar .all-link { color: var(--mute); transition: color 200ms; }
+.v-bar .all-link:hover { color: var(--ink); }
+body.lock .sample-note { display: none; }
+
+/* ---- 手机 ---- */
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  .track { --w: calc(100vw - 2 * var(--edge) - 36px); --h: auto; }
+  .rail { gap: 14px; align-items: center; height: 100%; padding-top: 0; padding-bottom: 24px; }
+  .slide.text, .slide.next { width: var(--w); height: auto; min-height: 50svh; }
+  .slide.ph { width: var(--w); }
+  .slide.ph .frame { height: auto; aspect-ratio: var(--ar); max-height: 62svh; }
+  .slide.ph img { width: 100%; height: 100%; object-fit: cover; }
+  .v-head { grid-template-columns: auto 1fr auto; gap: 12px; }
+  .v-bar .count { display: inline; }
+  .strip { display: none; }
+  .seal { width: 36px; height: 36px; }
+  .sheet-grid { gap: 3px; }
+  .tab .where span:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .room img, .cover img, .sheet-grid img, .lens, .track, .slide, .viewer { transition: none !important; transform: none !important; }
+}
+.sample-note { position: fixed; z-index: 50; right: var(--edge); top: calc(var(--edge) + 44px); font-size: 12px; color: var(--mute); max-width: 220px; text-align: right; line-height: 1.4; }
+@media (max-width: 760px) { .sample-note { display: none; } }
+</style>
+</head>
+<body>
+  <header class="top"><a class="seal" href="#top" aria-label="Top 回到开头"><i></i></a></header>
+  <div class="dim" id="dim"></div>
+  <div class="lens" aria-hidden="true"><div class="shade"></div><div class="glass"><img class="rim" alt=""><div class="pic"><img alt=""></div><div class="band"><div class="l2"></div></div></div></div>
+  <div class="lens" aria-hidden="true"><div class="shade"></div><div class="glass"><img class="rim" alt=""><div class="pic"><img alt=""></div><div class="band"><div class="l2"></div></div></div></div>
+  <p class="sample-note" id="sample-note">小样：封面 → 印样（全部照片，点任意一张直接看）→ 每天一屏的展厅（点进去翻看当天）</p>
+
+  <main>
+    <section class="cover" id="top"><img id="cover-img" alt="" decoding="async"></section>
+    <section class="sheet" id="sheet" aria-label="Contact sheet 印样"><div class="sheet-grid" id="sheet-grid"></div></section>
+    <div id="rooms"></div>
+  </main>
+
+  <a class="tab" id="tab" href="#"><span class="where"><b id="tab-a"></b><span id="tab-b"></span></span><span class="open" id="tab-open">Open <span class="zh" lang="zh-Hans">&nbsp;打开</span>&nbsp;→</span></a>
+  <div class="pager" id="pager"></div>
+
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Day viewer">
+    <div class="v-head">
+      <a class="seal" href="#top" aria-label="Top 回到开头"><i></i></a>
+      <p class="v-run"><span id="v-run-a"></span><span id="v-run-b"></span></p>
+      <button class="v-close" id="v-close" type="button"><span lang="zh-Hans">关闭</span> Close ×</button>
+    </div>
+    <div class="track" id="track"></div>
+    <div class="v-bar">
+      <span class="box">
+        <button type="button" class="arr" id="prev" aria-label="Previous 上一张">‹</button>
+        <span class="count" id="count"></span>
+        <span class="strip" id="strip"></span>
+        <button type="button" class="arr" id="next" aria-label="Next 下一张">›</button>
+      </span>
+      <span class="sep" aria-hidden="true">·</span>
+      <a class="all-link" href="#sheet"><span lang="zh-Hans">全部照片</span> All</a>
+    </div>
+  </div>
+
+  <script src="data/japan-photos.js"></script>
+  <script src="data/japan.js"></script>
+  <script>
+  (function () {
+    var C = window.CHAPTER, P = window.PHOTOS || {}, CAP = window.CAPTIONS || {};
+    var ZH = "〇一二三四五六七八九十";
+    function zhNum(n) { return n <= 10 ? ZH[n] : n < 20 ? "十" + ZH[n - 10] : ZH[Math.floor(n / 10)] + "十" + (n % 10 ? ZH[n % 10] : ""); }
+    function pad(n) { return String(n).padStart(2, "0"); }
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function $(id) { return document.getElementById(id); }
+
+    // 每天的照片
+    // 中文说明里的句号一律换成间隔号"·"（和英文的分隔一致，中英统一），句末的句号去掉
+    function zhDots(c) { return [c[0], String(c[1] || "").replace(/。\s*$/, "").replace(/\s*。\s*/g, " · ")]; }
+    var DAYS = C.days.map(function (d, i) {
+      var n = i + 1, list = [];
+      for (var k = 1; k < 40; k++) {
+        var key = C.id + "/" + pad(n) + "-" + k + ".jpg";
+        if (!P[key]) break;
+        list.push({ key: key, src: "photos/" + key, w: P[key][0], h: P[key][1], k: k, cap: zhDots(CAP[key] || [d.en, d.zh]) });
+      }
+      return { n: n, d: d, photos: list };
+    });
+    function coverOf(day) {
+      var h = (C.highlights || []).filter(function (x) { return x.day === day.n; })[0];
+      var wantLand = innerWidth >= innerHeight;
+      if (h && day.photos[h.shot - 1] && (day.photos[h.shot - 1].w > day.photos[h.shot - 1].h) === wantLand) return day.photos[h.shot - 1];
+      return day.photos.filter(function (p) { return (p.w > p.h) === wantLand; })[0] || day.photos[0];
+    }
+
+    // ---------- 封面 ----------
+    var cs = C.coverShot ? DAYS[C.coverShot.day - 1].photos[C.coverShot.shot - 1] : DAYS[0].photos[0];
+    var ci = $("cover-img"); ci.onload = function () { $("top").classList.add("loaded"); }; ci.src = cs.src;
+
+    // ---------- 印样：全部照片密排 ----------
+    var total = 0, grid = $("sheet-grid");
+    DAYS.forEach(function (x) {
+      x.photos.forEach(function (p, i) {
+        total++;
+        var ar = (p.w / p.h).toFixed(4), a = document.createElement("a");
+        a.href = "#d" + x.n + "-" + (i + 1); a.dataset.no = x.n + "." + (i + 1);
+        a.style.flex = ar + " 1 calc(var(--rh) * " + ar + ")"; a.style.aspectRatio = p.w + "/" + p.h;
+        a._day = x; a._p = p;
+        var img = new Image(); img.alt = p.cap[0]; img.loading = "lazy"; img.decoding = "async";
+        img.onload = function () { img.classList.add("ok"); };
+        img.src = p.src; a.appendChild(img);
+        if (i === 0) { var dn = document.createElement("span"); dn.className = "dayno"; dn.textContent = x.n; dn.title = "第" + zhNum(x.n) + "日"; a.appendChild(dn); }
+        grid.appendChild(a);
+        a.addEventListener("focus", function () { if (a.matches(":focus-visible")) openLens(a); });
+      });
+    });
+
+    // ---------- 预览 ----------
+    var CAN_HOVER = matchMedia("(hover: hover) and (min-width: 761px)").matches;
+    var dim = $("dim"), lenses = [].slice.call(document.querySelectorAll(".lens")), li = 0, curLens = null;   // 注意：别和看图页的 cur（第几张）同名
+    // 节奏参考 YouTube 缩略图预览（换一张时旧的约 10ms 收掉、新的约 100–130ms 出现）和 hoverIntent（100ms 内移动不到 7px 算"停下"）
+    var REST = 130, GAP_AFTER_CLOSE = 280, JITTER = 7;   // 停稳多久弹出；收回后至少隔多久；多小的晃动不算移动
+    var RIM = 8;                                         // 玻璃边宽
+    var openTile = null, restTimer = 0, closedAt = 0;
+    lenses.forEach(function (el) {
+      // 缩回动画结束、照片已经和原照片重合：瞬间隐藏
+      el.addEventListener("transitionend", function (e) { if (e.target === el && e.propertyName === "transform" && !el.classList.contains("on")) el.classList.remove("show"); });
+    });
+    // 浮层固定是放大后的尺寸，靠 translate + scale 变到原照片的大小（只动 transform，不卡）
+    function place(el, x, y, sc) { el.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) scale(" + sc.toFixed(5) + ")"; }
+    // 让浮层里的照片（不算玻璃边）正好盖在网格里的原照片上
+    function onTile(el, a) {
+      var r = a.getBoundingClientRect(), pw = el._pw, ph = el._ph, sc = Math.max(r.width / pw, r.height / ph);
+      place(el, r.left + scrollX + (r.width - pw * sc) / 2 - RIM * sc, r.top + scrollY + (r.height - ph * sc) / 2 - RIM * sc, sc);
+    }
+    function openLens(a) {
+      if (!CAN_HOVER || openTile === a) return;
+      clearTimeout(restTimer);
+      if (openTile) closeLens();
+      li = 1 - li; var el = lenses[li], band = el.querySelector(".band"), pic = el.querySelector(".pic"), img = pic.querySelector("img");
+      var p = a._p, r = a.getBoundingClientRect(), g = grid.getBoundingClientRect();
+      var ph = Math.min(Math.max(r.height * 2.8, 260), innerHeight * 0.52, 420), pw = ph * p.w / p.h;
+      if (pw > g.width * 0.62) { pw = g.width * 0.62; ph = pw * p.h / p.w; }
+      var w = pw + 2 * RIM;
+      // 说明条：先填字，量出它多高，再定浮层总高
+      band.querySelector(".l2").innerHTML = "<span lang=zh-Hans>" + esc(p.cap[1]) + "</span><span class=en>" + esc(p.cap[0]) + "</span>";
+      el.style.width = w + "px";
+      var h = RIM + ph + band.offsetHeight;
+      el._pw = pw; el._ph = ph; el._tile = a;
+      pic.style.left = RIM + "px"; pic.style.top = RIM + "px"; pic.style.width = pw + "px"; pic.style.height = ph + "px";
+      var cx = Math.max(g.left + w / 2, Math.min(g.right - w / 2, r.left + r.width / 2));
+      var cy = Math.max(16 + h / 2, Math.min(innerHeight - 16 - h / 2, r.top + r.height / 2));
+      el.style.height = h + "px";
+      img.src = p.src; el.querySelector(".rim").src = p.src;
+      openTile = a; curLens = el;
+      var go = function () {
+        if (openTile !== a || curLens !== el || flying) return;          // 解码期间鼠标已经走了
+        // 正在收回的另一块：别等它落地了，直接淡掉，免得和新的叠在一起
+        lenses.forEach(function (o) { if (o !== el && !o.classList.contains("on")) o.classList.remove("show"); });
+        // 起点：瞬间出现在原照片上（完全重合，看不出来），再长到放大后的位置
+        el.classList.add("snap"); el.classList.remove("on"); el.classList.add("show"); onTile(el, a);
+        void el.offsetWidth;
+        el.classList.remove("snap"); el.classList.add("on");
+        var x = cx - w / 2 + scrollX, y = cy - h / 2 + scrollY;
+        place(el, x, y, 1);
+        dim.classList.add("on");
+      };
+      // 等图片解码好再弹，避免弹出来是空的或一闪
+      if (img.decode) img.decode().then(go, go); else go();
+    }
+    function closeLens(instant) {
+      clearTimeout(restTimer);
+      if (!openTile) return;
+      var el = curLens;
+      if (el && instant) {
+        // 点了这张、要飞进看图页：浮层立刻收起，由飞行的那张照片接着走，不留两份
+        el.classList.add("snap"); el.classList.remove("on"); el.classList.remove("show"); void el.offsetWidth; el.classList.remove("snap");
+      } else if (el && el.classList.contains("on")) { el.classList.remove("on"); onTile(el, el._tile); }
+      dim.classList.remove("on");
+      openTile = null; curLens = null; closedAt = performance.now();
+    }
+    // 点的那一刻记下照片在哪儿（浮层开着就用浮层里照片的位置），看图页打开后从这里飞过去
+    var flyFrom = null, flying = false;
+    function srcOf(a) {
+      var el = curLens, o = { key: a.hash, src: a._p.src, tile: a, t: performance.now(), lens: false, r: 0 };
+      if (openTile === a && el && el.classList.contains("on")) {
+        o.rect = el.querySelector(".pic").getBoundingClientRect(); o.r = 10 * o.rect.width / el._pw; o.lens = true;
+      } else o.rect = a.getBoundingClientRect();
+      return o;
+    }
+    var restX = -99, restY = -99, restTile = null;
+    grid.addEventListener("mousemove", function (e) {
+      if (!CAN_HOVER || flying) return;
+      var a = e.target.closest("a");
+      if (openTile) {
+        if (a && a !== openTile) closeLens();    // 离开了正在看的那张：马上收回，露出周围
+        else return;                              // 还在这张上（或在缝里）：不动
+      }
+      if (!a) return;
+      // 手在动就不弹；手停下（几像素内的晃动不算）才开始计时
+      if (a === restTile && Math.abs(e.clientX - restX) < JITTER && Math.abs(e.clientY - restY) < JITTER) return;
+      restTile = a; restX = e.clientX; restY = e.clientY;
+      clearTimeout(restTimer);
+      var wait = Math.max(REST, GAP_AFTER_CLOSE - (performance.now() - closedAt));
+      restTimer = setTimeout(function () { openLens(a); }, wait);
+    });
+    grid.addEventListener("mouseleave", function () { closeLens(); restTile = null; setActive("sheet"); });
+    grid.addEventListener("click", function (e) {
+      var a = e.target.closest("a");
+      flyFrom = a && !e.metaKey && !e.ctrlKey && !e.shiftKey ? srcOf(a) : null;
+      closeLens(!!(flyFrom && flyFrom.lens));
+    });
+    grid.addEventListener("focusout", function (e) { if (!grid.contains(e.relatedTarget)) closeLens(); });
+    addEventListener("scroll", function () { if (openTile) closeLens(); else clearTimeout(restTimer); }, { passive: true });
+
+    // ---------- 展厅：每天一屏 ----------
+    var rooms = $("rooms");
+    DAYS.forEach(function (x) {
+      if (!x.photos.length) return;
+      var c = coverOf(x);
+      var a = document.createElement("a");
+      a.className = "room"; a.id = "room-" + x.n; a.href = "#d" + x.n; a.dataset.n = x.n;
+      a.setAttribute("aria-label", "Day " + pad(x.n) + " " + x.d.en + " " + x.d.zh);
+      var img = new Image(); img.alt = ""; img.decoding = "async"; img.loading = x.n <= 2 ? "eager" : "lazy";
+      img.onload = function () { a.classList.add("loaded"); };
+      img.src = c.src; a.appendChild(img);
+      rooms.appendChild(a);
+    });
+
+    var tab = $("tab"), pager = $("pager");
+    function setActive(k) {
+      tab.classList.add("show");
+      if (k === "top") {
+        $("tab-a").innerHTML = "Chapter I <span lang=zh-Hans>第一章</span>";
+        $("tab-b").innerHTML = esc(C.en) + " <span class=zh lang=zh-Hans>" + esc(C.zh) + "</span>　" + esc(C.dates);
+        $("tab-open").hidden = true; tab.href = "#sheet"; pager.classList.remove("show"); return;
+      }
+      if (k === "sheet") {
+        $("tab-a").innerHTML = "Japan <span lang=zh-Hans>日本</span> / Contact sheet <span lang=zh-Hans>印样</span>";
+        $("tab-b").innerHTML = total + " photographs <span class=zh lang=zh-Hans>全部 " + total + " 张，点任意一张查看</span>";
+        $("tab-open").hidden = true; tab.href = "#sheet"; pager.classList.remove("show"); return;
+      }
+      var n = +k, x = DAYS[n - 1];
+      $("tab-a").innerHTML = "Japan <span lang=zh-Hans>日本</span> / Day " + pad(n) + " <span lang=zh-Hans>第" + zhNum(n) + "日</span>";
+      $("tab-b").innerHTML = esc(x.d.en) + " <span class=zh lang=zh-Hans>" + esc(x.d.zh) + "</span>";
+      $("tab-open").hidden = false; tab.href = "#d" + n;
+      pager.textContent = pad(n) + " / " + pad(DAYS.length); pager.classList.add("show");
+    }
+    var vis = {};
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var k = e.target.dataset.n || e.target.id;
+        vis[k] = e.intersectionRatio;
+        if (e.target.classList.contains("room") && e.isIntersecting && e.intersectionRatio > 0.3) e.target.classList.add("in");
+      });
+      var best = "top", r = -1;
+      Object.keys(vis).forEach(function (k) { if (vis[k] > r) { r = vis[k]; best = k; } });
+      setActive(best);
+      $("sample-note").style.opacity = best === "top" ? 1 : 0;
+    }, { threshold: [0, 0.15, 0.3, 0.5, 0.7, 1] });
+    io.observe($("top")); io.observe($("sheet"));
+    document.querySelectorAll(".room").forEach(function (r) { io.observe(r); });
+
+    // ---------- 看图页 ----------
+    var viewer = $("viewer"), track = $("track"), strip = $("strip"), slides = [], thumbs = [], cur = 0, curDay = 0, lastRoom = 0;
+    var rail = document.createElement("div"); rail.className = "rail"; track.appendChild(rail);
+    // 标题折行时不让"·"跑到下一行开头：点和前一个词粘在一起
+    function glue(t) { return t.replace(/ · /g, "&nbsp;· "); }
+
+    // 鼠标形状：左边的照片上是"←"，右边的是"→"——一个半透明深色小圆片，照片上、纸上都看得清
+    (function () {
+      function svg(dir, size) {
+        var d = dir < 0 ? "M19 10.5 13.5 16l5.5 5.5" : "M13 10.5 18.5 16 13 21.5";
+        return 'url("data:image/svg+xml,' + encodeURIComponent(
+          "<svg xmlns='http://www.w3.org/2000/svg' width='" + size + "' height='" + size + "' viewBox='0 0 32 32'>" +
+          "<circle cx='16' cy='16' r='13.5' fill='rgba(28,26,23,0.74)' stroke='rgba(255,255,255,0.9)' stroke-width='1'/>" +
+          "<path d='" + d + "' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") + '")';
+      }
+      var hi = window.CSS && CSS.supports("cursor", "-webkit-image-set(url(x.png) 1x) 16 16, auto");   // 视网膜屏用 2 倍图，不发虚
+      [[-1, "--cur-l", "w-resize"], [1, "--cur-r", "e-resize"]].forEach(function (c) {
+        viewer.style.setProperty(c[1], (hi ? "-webkit-image-set(" + svg(c[0], 32) + " 1x, " + svg(c[0], 64) + " 2x)" : svg(c[0], 32)) + " 16 16, " + c[2]);
+      });
+    })();
+
+    function buildDay(n) {
+      var x = DAYS[n - 1], nx = DAYS[n];
+      curDay = n; rail.innerHTML = "";
+      var t = document.createElement("div");
+      t.className = "slide text";
+      t.innerHTML =
+        '<p class="eyebrow"><span lang="zh-Hans">第' + zhNum(n) + '日</span> · Day ' + pad(n) + ' · ' + x.d.date + '</p>' +
+        '<h2><span lang="zh-Hans">' + glue(esc(x.d.zh)) + '</span><span class="en">' + glue(esc(x.d.en)) + '</span></h2>' +
+        '<p class="note"><span lang="zh-Hans">' + esc(x.d.noteZh) + '</span><span class="en">' + esc(x.d.noteEn) + '</span></p>' +
+        '<ol>' + (x.d.stops || []).map(function (s) { return '<li><span><span lang="zh-Hans">' + esc(s[1]) + '</span><span class="en">' + esc(s[0]) + '</span></span></li>'; }).join("") + '</ol>' +
+        '<p class="hint"><span lang="zh-Hans">' + zhNum(x.photos.length) + '张照片</span> · ' + x.photos.length + ' photographs →</p>';
+      rail.appendChild(t);
+      x.photos.forEach(function (p, i) {
+        var f = document.createElement("figure");
+        f.className = "slide ph"; f.style.setProperty("--ar", p.w + "/" + p.h);
+        f.style.setProperty("--arn", (p.w / p.h).toFixed(4));
+        var fr = document.createElement("div"); fr.className = "frame";
+        var img = new Image(); img.alt = p.cap[0]; img.decoding = "async"; img.loading = "eager"; img.draggable = false;
+        img.onload = function () { img.classList.add("ok"); };
+        img.src = p.src; fr.appendChild(img); f.appendChild(fr);
+        var fc = document.createElement("figcaption");
+        fc.innerHTML = '<span lang="zh-Hans">' + esc(p.cap[1]) + '</span><span class="en">' + esc(p.cap[0]) + '</span>';
+        f.appendChild(fc);
+        rail.appendChild(f);
+      });
+      if (nx) {
+        var e = document.createElement("a");
+        e.className = "slide next"; e.href = "#d" + (n + 1);
+        e.innerHTML = '<p class="eyebrow"><span lang="zh-Hans">下一日</span> · Day ' + pad(n + 1) + '</p><p class="t"><span lang="zh-Hans">' + esc(nx.d.zh) + '</span><span class="en">' + esc(nx.d.en) + '</span></p><p class="go"><span lang="zh-Hans">继续</span> Continue →</p>';
+        rail.appendChild(e);
+      }
+      slides = Array.prototype.slice.call(rail.querySelectorAll(".slide"));
+      // 点哪张就去哪张：两边露出来的直接点；当前这张点一下 = 下一张
+      slides.forEach(function (s, i) {
+        s.addEventListener("click", function (ev) {
+          if (moved) { ev.preventDefault(); return; }                                // 刚拖动过，不算点击
+          if (s.classList.contains("next") && s.classList.contains("cur")) return;   // 让链接正常跳到下一天
+          ev.preventDefault();
+          if (i !== cur) go(i);
+          else if (s.classList.contains("ph")) go(i + 1);
+        });
+      });
+      // 底部小样张：小记 · 每张照片 · 下一日，顺序和上面一一对应
+      strip.innerHTML = ""; thumbs = [];
+      function add(el, i, label) {
+        el.type = "button"; el.setAttribute("aria-label", label);
+        el.addEventListener("click", function () { go(i); });
+        strip.appendChild(el); thumbs[i] = el;
+      }
+      var lb = document.createElement("button"); lb.className = "lb"; lb.innerHTML = '<span lang="zh-Hans">小记</span>'; add(lb, 0, "小记 Notes");
+      x.photos.forEach(function (p, i) {
+        var b = document.createElement("button"); b.className = "th"; b.title = p.cap[1];
+        b.style.setProperty("--arn", (p.w / p.h).toFixed(4));
+        var im = new Image(); im.alt = ""; im.decoding = "async"; im.draggable = false; im.src = p.src; b.appendChild(im);
+        add(b, i + 1, p.cap[1] + " " + p.cap[0]);
+      });
+      if (nx) { var nb = document.createElement("button"); nb.className = "lb"; nb.innerHTML = '<span lang="zh-Hans">下一日</span>'; add(nb, slides.length - 1, "下一日 Next day"); }
+      var ind = document.createElement("i"); ind.className = "ind"; ind._fresh = true; strip.appendChild(ind);
+      $("v-run-a").innerHTML = "<span lang=zh-Hans>日本</span> Japan · <span lang=zh-Hans>第" + zhNum(n) + "日</span> Day " + pad(n);
+    }
+    /* ===== 翻页引擎（参考 Embla / Swiper / Lenis 的做法）=====
+       - 只改 transform，不用浏览器原生的滚动吸附（原生吸附 + 平滑滚动会互相抢，产生顿挫）
+       - 当前这张停在正中间，两边露出前一张和后一张；开头的小记、结尾的"下一日"贴边，不留空白
+       - 一步一步翻：位置用"指数趋近"每帧追目标，x += (目标 - x) * (1 - e^(-dt/τ))，连按也顺
+       - 一下跳好几张（点小样张）：按时长走一条缓动曲线，起步不突兀、收尾慢慢停，不会"嗖"一下飞过去
+       - 拖动时 1:1 跟手，两端有橡皮筋阻尼；松手按速度预测落点，再平滑吸到最近的一张
+       - 触控板 / 滚轮：一次手势翻一张，惯性尾巴不会连翻 */
+    var REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var TAU = 150;                     // 时间常数（毫秒）：越大越柔
+    var x = 0, tx = 0, rafId = 0, lastT = 0, dragging = false, moved = false, tw = null;
+    // cubic-bezier 求值（和 CSS 的同一套曲线）
+    function bezier(x1, y1, x2, y2) {
+      function c(a1, a2, t) { return ((1 - 3 * a2 + 3 * a1) * t + (3 * a2 - 6 * a1)) * t * t + 3 * a1 * t; }
+      function d(a1, a2, t) { return 3 * (1 - 3 * a2 + 3 * a1) * t * t + 2 * (3 * a2 - 6 * a1) * t + 3 * a1; }
+      return function (p) {
+        if (p <= 0) return 0; if (p >= 1) return 1;
+        var t = p;
+        for (var k = 0; k < 8; k++) { var e = c(x1, x2, t) - p, s = d(x1, x2, t); if (Math.abs(e) < 1e-5 || !s) break; t -= e / s; }
+        return c(y1, y2, Math.max(0, Math.min(1, t)));
+      };
+    }
+    var EASE_JUMP = bezier(0.33, 0, 0.18, 1);           // 和印样浮层同一条曲线：起步从容，收尾长
+    var EASE_RETARGET = bezier(0.2, 0.5, 0.18, 1);      // 半路改目标：接着当前的势头走，不先停一下
+    function lim() { return Math.min(0, track.clientWidth - rail.offsetWidth); }
+    function posOf(i) {
+      var s = slides[i], c = track.clientWidth / 2 - (s.offsetLeft + s.offsetWidth / 2);
+      return Math.max(lim(), Math.min(0, c));
+    }
+    function minX() { return lim(); }
+    function render() { rail.style.transform = "translate3d(" + x.toFixed(2) + "px,0,0)"; }
+    function frame(t) {
+      var dt = lastT ? Math.min(50, t - lastT) : 16; lastT = t;
+      if (tw && !dragging) {
+        if (!tw.t0) tw.t0 = t;
+        var p = Math.min(1, (t - tw.t0) / tw.d);
+        x = tw.from + (tw.to - tw.from) * tw.e(p);
+        if (p >= 1) { tw = null; x = tx; }
+      } else if (!dragging) x += (tx - x) * (1 - Math.exp(-dt / TAU));
+      render();
+      if (dragging || tw || Math.abs(tx - x) > 0.25) rafId = requestAnimationFrame(frame);
+      else { x = tx; render(); rafId = 0; lastT = 0; }
+    }
+    function kick() { if (!rafId) { lastT = 0; rafId = requestAnimationFrame(frame); } }
+    function go(i, instant) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      var to = posOf(i), moving = !!rafId && Math.abs(tx - x) > 2;
+      var far = cur >= 0 && Math.abs(i - cur) > 1 && Math.abs(to - x) > 2;
+      tx = to;
+      if (instant || REDUCED) { tw = null; x = tx; render(); }
+      else if (far) { tw = { from: x, to: to, t0: 0, d: Math.min(1100, 620 + Math.abs(to - x) * 0.08), e: moving ? EASE_RETARGET : EASE_JUMP }; kick(); }
+      else { tw = null; kick(); }
+      mark(i);
+    }
+    function nearest(pos) {
+      var best = 0, d = 1e9;
+      slides.forEach(function (s, i) { var dd = Math.abs(posOf(i) - pos); if (dd < d) { d = dd; best = i; } });
+      return best;
+    }
+    // 底部红细线滑到当前那一格
+    function moveInd(i) {
+      var ind = strip.querySelector(".ind"), b = thumbs[i];
+      if (!ind) return;
+      if (!b || !b.offsetWidth) { ind.style.opacity = 0; return; }
+      if (ind._fresh) ind.style.transition = "none";
+      ind.style.opacity = 1;
+      ind.style.transform = "translateX(" + b.offsetLeft + "px) scaleX(" + b.offsetWidth + ")";
+      if (ind._fresh) { void ind.offsetWidth; ind.style.transition = ""; ind._fresh = false; }
+    }
+    function mark(i) {
+      if (i === cur && slides[i] && slides[i].classList.contains("cur")) return;
+      cur = i;
+      slides.forEach(function (s, j) { s.classList.toggle("cur", j === i); s.classList.toggle("bef", j < i); s.classList.toggle("aft", j > i); });
+      thumbs.forEach(function (b, j) { if (b) b.classList.toggle("on", j === i); });
+      moveInd(i);
+      var nph = DAYS[curDay - 1].photos.length, s = slides[i];
+      var label = s.classList.contains("ph") ? "" : s.classList.contains("next") ? "下一日 Next" : "小记 Notes";
+      $("v-run-b").textContent = label;
+      $("count").textContent = s.classList.contains("ph") ? i + " / " + nph : s.classList.contains("text") ? "0 / " + nph : nph + " / " + nph;
+      $("prev").disabled = i === 0; $("next").disabled = i === slides.length - 1;
+      history.replaceState(null, "", "#d" + curDay + (i && s.classList.contains("ph") ? "-" + i : ""));
+    }
+
+    // 拖动（鼠标 + 手指）
+    var startX = 0, startPos = 0, samples = [], pid = null;
+    track.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      dragging = true; moved = false; pid = e.pointerId; tw = null;
+      startX = e.clientX; startPos = x; tx = x; samples = [[performance.now(), e.clientX]];
+      kick();
+    });
+    addEventListener("pointermove", function (e) {
+      if (!dragging || e.pointerId !== pid) return;
+      var dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add("dragging"); try { track.setPointerCapture(pid); } catch (_) {} }
+      if (!moved) return;
+      var nx = startPos + dx, lo = minX();
+      if (nx > 0) nx = nx * 0.35; else if (nx < lo) nx = lo + (nx - lo) * 0.35;   // 两端橡皮筋
+      x = tx = nx;
+      samples.push([performance.now(), e.clientX]); if (samples.length > 6) samples.shift();
+    });
+    function endDrag(e) {
+      if (!dragging || (e && e.pointerId !== pid)) return;
+      dragging = false; track.classList.remove("dragging");
+      if (!moved) { tx = posOf(cur); kick(); return; }
+      var a = samples[0], b = samples[samples.length - 1];
+      var v = b && a && b[0] - a[0] > 0 ? (b[1] - a[1]) / (b[0] - a[0]) : 0;       // 像素/毫秒
+      var target = nearest(x + v * 220);                                             // 按速度预测落点
+      if (target === cur && Math.abs(x - posOf(cur)) > 40) target = cur + (x < posOf(cur) ? 1 : -1);
+      cur = -1; go(target);                                                          // 拖完一律用"一步"的手感吸附（接着手的势头）
+      setTimeout(function () { moved = false; }, 0);
+    }
+    addEventListener("pointerup", endDrag);
+    addEventListener("pointercancel", endDrag);
+    track.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+    // 触控板 / 滚轮：一次手势翻一张；手势结束（静默 180ms）或明显的新一次滑动才解锁
+    var wheelLocked = false, wheelTimer = 0, lastMag = 0;
+    track.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (e.deltaMode === 1) d *= 16;
+      var mag = Math.abs(d);
+      clearTimeout(wheelTimer); wheelTimer = setTimeout(function () { wheelLocked = false; lastMag = 0; }, 180);
+      if (wheelLocked && mag > lastMag * 2.2 && mag > 30) wheelLocked = false;      // 惯性尾巴里又来了一次新滑动
+      lastMag = mag;
+      if (wheelLocked || mag < 3) return;
+      wheelLocked = true; go(cur + (d > 0 ? 1 : -1));
+    }, { passive: false });
+    $("prev").onclick = function () { go(cur - 1); };
+    $("next").onclick = function () { go(cur + 1); };
+
+    // ---------- 飞行：一张照片从 A 处移到 B 处（只动 transform；元素按大的那头定尺寸，缩小时不发糊） ----------
+    function flyImg(o) {
+      var A = o.from, B = o.to, big = B.width * B.height >= A.width * A.height ? B : A;
+      var f = document.createElement("div"); f.className = "flyer" + (o.back ? " back" : "") + (o.lift ? " lift" : "");
+      f.innerHTML = '<div class="sh"></div><div class="clip"></div>';
+      var clip = f.lastChild, im = new Image(); im.alt = ""; im.src = o.src; clip.appendChild(im);
+      f.style.left = big.left + "px"; f.style.top = big.top + "px"; f.style.width = big.width + "px"; f.style.height = big.height + "px";
+      function at(r, rad) {
+        var sx = r.width / big.width, sy = r.height / big.height;
+        f.style.transform = "translate3d(" + (r.left - big.left).toFixed(2) + "px," + (r.top - big.top).toFixed(2) + "px,0) scale(" + sx.toFixed(5) + "," + sy.toFixed(5) + ")";
+        clip.style.borderRadius = (rad / sx).toFixed(2) + "px";   // 圆角跟着缩放补偿，看上去始终是 rad
+      }
+      var done = false;
+      function end() { if (done) return; done = true; flying = false; if (o.onEnd) o.onEnd(); f.remove(); }
+      function start() {
+        at(A, o.r0 || 0);
+        document.body.appendChild(f);
+        if (o.onStart) o.onStart();
+        void f.offsetWidth;
+        f.classList.add("go"); at(B, o.r1 || 0);
+        f.addEventListener("transitionend", function (e) { if (e.target === f && e.propertyName === "transform") end(); });
+        setTimeout(end, 1500);                                      // 万一 transitionend 没来（比如标签页在后台）
+      }
+      flying = true;
+      if (im.decode) im.decode().then(start, start); else start();   // 图解码好再出现，不会先闪一块空白
+    }
+    function inView(r) { return r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; }
+
+    // 关闭：回到打开前所在的位置（印样里的那张 / 展厅里的那一天）；当前这张在印样里看得见的话，飞回它在印样里的位置
+    var savedY = 0;
+    function closeHere() {
+      var s = slides[cur], back = null;
+      if (!REDUCED && s && s.classList.contains("ph") && viewer.classList.contains("open")) {
+        var fr = s.querySelector(".frame");
+        back = { fr: fr, rect: fr.getBoundingClientRect(), key: "#d" + curDay + "-" + cur, src: DAYS[curDay - 1].photos[cur - 1].src };
+      }
+      history.pushState(null, "", location.pathname + location.search);
+      closeViewer(); document.body.classList.remove("lock");
+      document.documentElement.style.scrollBehavior = "auto"; scrollTo(0, savedY); document.documentElement.style.scrollBehavior = "";
+      if (!back) return;
+      var tile = grid.querySelector('a[href="' + back.key + '"]');
+      if (!tile) return;
+      var r = tile.getBoundingClientRect();
+      if (!inView(r)) return;
+      var ti = tile.querySelector("img");
+      closeLens(true);
+      flyImg({ src: back.src, from: back.rect, to: r, back: true,
+        onStart: function () { back.fr.style.visibility = "hidden"; ti.style.visibility = "hidden"; },
+        onEnd: function () { ti.style.visibility = ""; back.fr.style.visibility = ""; } });
+    }
+    $("v-close").onclick = closeHere;
+
+    function openViewer(n, k) {
+      var wasOpen = viewer.classList.contains("open");
+      if (!wasOpen) savedY = scrollY;
+      if (curDay !== n || !slides.length) buildDay(n);
+      lastRoom = n; k = k || 0;
+      // 从印样点进来的那一张：飞过去
+      var f = flyFrom; flyFrom = null;
+      var fly = !wasOpen && !REDUCED && f && f.key === "#d" + n + "-" + k && performance.now() - f.t < 2000 && slides[k] && slides[k].classList.contains("ph");
+      viewer.classList.toggle("fly", !!fly);
+      viewer.classList.add("open"); document.body.classList.add("lock");
+      cur = -1;
+      go(k, true);
+      if (!fly) return;
+      var fr = slides[k].querySelector(".frame"), im = fr.querySelector("img"), ti = f.tile.querySelector("img");
+      fr.style.visibility = "hidden";                                // 落地前，看图页里的这张先藏着，不出现两份
+      flyImg({ src: f.src, from: f.rect, to: fr.getBoundingClientRect(), r0: f.r, lift: f.lens,
+        onStart: function () { ti.style.visibility = "hidden"; },
+        onEnd: function () {
+          im.style.transition = "none"; im.classList.add("ok"); fr.style.visibility = "";
+          void im.offsetWidth; im.style.transition = "";
+          ti.style.visibility = "";
+          viewer.classList.remove("fly");                            // 说明这时才淡入
+        } });
+    }
+    function closeViewer() { viewer.classList.remove("open"); }
+
+    // ---------- 路由：#d6 / #d6-3 / 其他（页内锚点） ----------
+    function route() {
+      var h = location.hash, m = h.match(/^#d(\d+)(?:-(\d+))?$/);
+      if (m && DAYS[+m[1] - 1]) {
+        openViewer(+m[1], m[2] ? +m[2] : 0); return;
+      }
+      closeViewer(); document.body.classList.remove("lock");
+      var target = h && document.querySelector(h);
+      if (target) { document.documentElement.style.scrollBehavior = "auto"; target.scrollIntoView(); document.documentElement.style.scrollBehavior = ""; }
+    }
+    addEventListener("hashchange", route);
+    addEventListener("keydown", function (e) {
+      if (viewer.classList.contains("open")) {
+        if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
+        else if (e.key === "Home") { e.preventDefault(); go(0); }
+        else if (e.key === "End") { e.preventDefault(); go(slides.length - 1); }
+        else if (e.key === "Escape") closeHere();
+      }
+    });
+    addEventListener("resize", function () { if (viewer.classList.contains("open")) { var c = cur; cur = -1; go(c, true); } });
+    route();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>深色小样 · 旅行手记</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@chinese-fonts/jhlst@3.0.0/dist/%E4%BA%AC%E8%8F%AF%E8%80%81%E5%AE%8B%E4%BD%93v2_002/result.css" rel="stylesheet">
+<link rel="stylesheet" href="js/vendor/leaflet/leaflet.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+/* ===== 深色小样：只用于比较，定稿后删除 =====
+   结构：封面 → 路线与每一天（右边地图钉住，左边按天往下读，地图跟着飞到当天、画出当天的路线）→ 全部照片（印样）→ 下一章
+   颜色：几层暖黑（不用纯黑）、奶白字（不用纯白）、一个朱色强调；细线一律用半透明奶白
+   字体只有一套：EB Garamond + 京华老宋 */
+:root {
+  --zh: "KingHwa_OldSong", "Songti SC", "STSong", "Noto Serif SC", serif;
+  --font: "EB Garamond", var(--zh), "Times New Roman", serif;
+  /* 名字沿用浅色小样（paper / ink …），值换成深色，看图页的样式可以原样复用 */
+  --paper: #0e0d0b;      /* 底色：暖黑 */
+  --raise: #161512;      /* 抬起一层：面板、占位 */
+  --land: #24211d;       /* 地图上的陆地 */
+  --ph: #1b1916;         /* 照片没加载出来时的占位 */
+  --ink: #ebe5d9;        /* 正文：奶白 */
+  --soft: #b9b1a3;
+  --mute: #8a8276;
+  --faint: #5f5950;
+  --rule: rgba(235, 229, 217, 0.12);
+  --seal: #d6492f;       /* 唯一的强调色：朱 */
+  --logo: #c4392d;
+  --edge: clamp(16px, 2.6vw, 40px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--paper); }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font); font-size: 18px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden;
+}
+h1, h2, h3, p, ol, ul, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.en { font-style: italic; }
+body.lock { overflow: hidden; }
+::selection { background: var(--seal); color: var(--paper); }
+
+/* ---- 花押（回到开头） ---- */
+.seal { display: block; width: 44px; height: 44px; }
+.seal i {
+  display: block; width: 100%; height: 100%; background: var(--logo);
+  -webkit-mask: url(assets/logo-kao.png) center / contain no-repeat; mask: url(assets/logo-kao.png) center / contain no-repeat;
+  transition: transform 400ms var(--ease);
+}
+.seal:hover i { transform: rotate(-6deg) scale(1.06); }
+.top { position: fixed; z-index: 20; top: var(--edge); left: var(--edge); }
+
+/* 小标题：编号 + 中文 + 英文斜体，一条细线（Ambre Fumé 式的 "00 The walnut box"） */
+.sec-head { display: flex; align-items: baseline; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); font-size: 15px; color: var(--mute); }
+.sec-head .no { color: var(--seal); font-variant-numeric: lining-nums tabular-nums; }
+.sec-head .t { color: var(--ink); }
+.sec-head .en { margin-left: 0.4em; }
+.sec-head .r { margin-left: auto; font-variant-numeric: lining-nums tabular-nums; }
+
+/* ===== 封面：一整屏照片，底部渐变融进页面，标题在左下 ===== */
+.cover { position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.05); transition: opacity 1600ms var(--ease), transform 3200ms var(--ease); }
+.cover.loaded img { opacity: 1; transform: none; }
+.cover::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, var(--paper) 0%, rgba(14, 13, 11, 0.78) 22%, rgba(14, 13, 11, 0.18) 55%, rgba(14, 13, 11, 0.32) 100%); }
+.cover-text { position: absolute; z-index: 1; left: var(--edge); right: var(--edge); bottom: clamp(36px, 8vh, 80px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 6vw; align-items: end; }
+.cv-eyebrow { font-size: 15px; color: var(--soft); letter-spacing: 0.04em; }
+.cover h1 { font-weight: 400; margin-top: 10px; line-height: 0.95; }
+.cover h1 .zh { display: block; font-family: var(--zh); font-size: clamp(64px, 9.4vw, 150px); letter-spacing: 0.08em; }
+.cover h1 .en { display: block; font-size: clamp(26px, 2.6vw, 40px); color: var(--soft); margin-top: 14px; letter-spacing: 0.01em; }
+.cv-dates { margin-top: 16px; font-size: 16px; color: var(--soft); font-variant-numeric: lining-nums; }
+.cv-side { max-width: 30em; }
+.cv-intro { font-size: 17px; line-height: 1.75; }
+.cv-intro .en { display: block; margin-top: 8px; font-size: 15.5px; line-height: 1.55; color: var(--soft); }
+.stats { display: flex; gap: clamp(20px, 3vw, 44px); margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.stats b { display: block; font-weight: 400; font-size: clamp(30px, 2.8vw, 42px); line-height: 1; font-variant-numeric: lining-nums; }
+.stats li > span { display: block; margin-top: 6px; font-size: 13.5px; color: var(--mute); }
+.cue { position: absolute; z-index: 1; right: var(--edge); top: 50%; writing-mode: vertical-rl; font-size: 13px; letter-spacing: 0.3em; color: var(--soft); opacity: 0.8; }
+.cue::after { content: ""; display: block; width: 1px; height: 56px; margin: 12px auto 0; background: linear-gradient(var(--soft), transparent); animation: cue 2.4s var(--ease) infinite; transform-origin: top; }
+@keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ===== 路线与每一天：右边地图钉住，左边一天一段往下读 ===== */
+.journey { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); position: relative; border-top: 1px solid var(--rule); }
+.mapcol { grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100svh; z-index: 1; border-left: 1px solid var(--rule); background: var(--paper); }
+.daycol { grid-column: 1; grid-row: 1; padding: clamp(76px, 10vh, 100px) clamp(24px, 3.6vw, 56px) 20vh var(--edge); min-width: 0; }
+.journey.nomap { grid-template-columns: 1fr; } .journey.nomap .mapcol { display: none; }
+
+.step { scroll-margin-top: 10vh; opacity: 0; transform: translateY(26px); transition: opacity 900ms var(--ease), transform 1100ms var(--ease); }
+.step.in { opacity: 1; transform: none; }
+.intro { padding: 0 0 8vh; min-height: 78vh; }   /* 导语占大半屏：地图"全程"多停一会儿 */
+.intro .eyebrow { font-size: 15px; color: var(--mute); }
+.intro h2 { word-break: keep-all; font-weight: 400; font-family: var(--zh); font-size: clamp(22px, 1.9vw, 28px); line-height: 1.6; margin-top: 14px; letter-spacing: 0.04em; text-wrap: balance; }
+.intro h2 .en { display: block; font-family: var(--font); font-size: 0.68em; line-height: 1.5; color: var(--soft); margin-top: 10px; letter-spacing: 0; }
+
+.day { padding-top: 13vh; }
+.day-head { display: flex; align-items: baseline; gap: 16px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.day-head .num { font-size: clamp(46px, 4.4vw, 66px); line-height: 0.82; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); transition: color 700ms var(--ease); }
+.day.on .day-head .num { color: var(--seal); }
+.day-head .meta { font-size: 15px; color: var(--mute); font-variant-numeric: lining-nums; }
+.day-head .meta .en { margin-left: 0.3em; }
+.day h2 { font-weight: 400; margin-top: 22px; font-family: var(--zh); font-size: clamp(23px, 2vw, 30px); line-height: 1.4; letter-spacing: 0.03em; text-wrap: balance; word-break: keep-all; }
+.day h2 .en { display: block; font-family: var(--font); font-size: 0.64em; line-height: 1.35; color: var(--soft); margin-top: 8px; letter-spacing: 0; }
+.day .note { margin-top: 16px; max-width: 34em; font-size: 16.5px; line-height: 1.8; }
+.day .note .en { display: block; margin-top: 4px; font-size: 15px; line-height: 1.55; color: var(--soft); }
+.day-foot { display: flex; justify-content: flex-end; margin-top: 14px; font-size: 14.5px; }
+.day-foot a { color: var(--soft); transition: color 250ms; }
+.day-foot a:hover { color: var(--seal); }
+.day-foot a .en { margin-left: 0.3em; }
+
+/* ---- 照片块：每天一组、和全部照片同一套"按原比例排满一行"的排法 ---- */
+.tiles { display: flex; flex-wrap: wrap; gap: 6px; }
+.tiles::after { content: ""; flex: 999 1 0; }
+.tiles a { position: relative; display: block; background: var(--ph); outline: none; overflow: hidden; }
+.tiles a:focus-visible { box-shadow: 0 0 0 2px var(--seal); }
+.tiles img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 800ms var(--ease); }
+.tiles img.ok { opacity: 1; }
+.day-tiles { --rh: clamp(118px, 10.4vw, 190px); margin-top: 26px; }
+
+/* ---- 地图面板 ---- */
+.map-frame { position: absolute; inset: 0; }
+#map { position: absolute; inset: 0; z-index: 0; background: var(--land); }   /* 自成一层：Leaflet 内部的 z-index 不会盖过上面的文字 */
+#map.loading::after { content: "载入底图 · Loading"; position: absolute; inset: 0; z-index: 500; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--mute); background: var(--paper); }
+.map-err { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--mute); font-size: 14px; padding: 24px; }
+.map-frame::before, .map-frame::after { content: ""; position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none; }
+.map-frame::before { top: 0; height: 150px; background: linear-gradient(var(--paper), rgba(14, 13, 11, 0)); }
+.map-frame::after { bottom: 0; height: 110px; background: linear-gradient(rgba(14, 13, 11, 0), var(--paper)); }
+.hud { position: absolute; z-index: 3; left: clamp(20px, 2.4vw, 36px); top: clamp(22px, 4vh, 40px); display: flex; align-items: flex-start; gap: 16px; pointer-events: none; max-width: calc(100% - 120px); }
+.hud .n { font-size: clamp(44px, 4vw, 60px); line-height: 0.82; font-variant-numeric: lining-nums tabular-nums; color: var(--seal); }
+.hud .n.zh { font-family: var(--zh); font-size: clamp(26px, 2.2vw, 34px); line-height: 1.1; color: var(--ink); letter-spacing: 0.1em; }
+.hud .t { font-size: 15px; line-height: 1.45; color: var(--ink); padding-top: 2px; }
+.hud .t span { display: block; color: var(--mute); font-size: 13.5px; font-variant-numeric: lining-nums; }
+.hud .swap { animation: hudIn 700ms var(--ease) both; }
+@keyframes hudIn { from { opacity: 0; transform: translateY(10px); } }
+.daybar { position: absolute; z-index: 3; left: clamp(20px, 2.4vw, 36px); right: clamp(20px, 2.4vw, 36px); bottom: clamp(18px, 3vh, 30px); display: flex; gap: 2px; align-items: flex-end; }
+.daybar button { flex: 1 1 0; min-width: 0; padding: 10px 0 8px; font-size: 13.5px; color: var(--mute); font-variant-numeric: lining-nums tabular-nums; border-top: 1px solid var(--rule); transition: color 300ms, border-color 300ms; }
+.daybar button:hover { color: var(--ink); border-top-color: var(--soft); }
+.daybar button.on { color: var(--ink); border-top: 1px solid var(--seal); box-shadow: inset 0 1px 0 var(--seal); }
+.daybar .all { flex: 1.6 1 0; }
+
+/* Leaflet：配色全部改成深色；只动 transform/不透明度 */
+#map.leaflet-container { background: var(--land); font-family: var(--font); outline: none; }
+.leaflet-control-zoom { border: 1px solid var(--rule) !important; border-radius: 0 !important; box-shadow: none !important; margin: clamp(22px, 4vh, 40px) clamp(20px, 2.4vw, 36px) 0 0 !important; }
+.leaflet-control-zoom a { background: rgba(14, 13, 11, 0.8) !important; color: var(--soft) !important; border-bottom: 1px solid var(--rule) !important; border-radius: 0 !important; width: 28px !important; height: 28px !important; line-height: 27px !important; font: 16px/27px var(--font) !important; }
+.leaflet-control-zoom a:hover { color: var(--ink) !important; }
+.leaflet-control-zoom a:last-child { border-bottom: 0 !important; }
+.leaflet-control-attribution { background: transparent !important; color: var(--faint) !important; font-size: 10px !important; margin: 0 clamp(20px, 2.4vw, 36px) 72px 0 !important; }
+.leaflet-control-attribution a { color: inherit !important; }
+.leaflet-route-pane path, .leaflet-routeHi-pane path { transition: stroke-opacity 700ms ease; }
+.geo-icon, .stop-icon { background: none; border: 0; }
+.geo-label { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; text-align: center; color: var(--ink); opacity: 0.2; }
+.geo-label b { display: block; font-family: var(--zh); font-weight: 400; font-size: 12px; letter-spacing: 0.3em; }
+.geo-label i { display: block; font-size: 9px; letter-spacing: 0.3em; margin-top: 1px; font-style: normal; }
+.geo-label.big { opacity: 0.13; } .geo-label.big b { font-size: 21px; letter-spacing: 0.5em; }
+.geo-label.range b { font-style: italic; }
+.stop { position: relative; width: 0; height: 0; }
+/* 画线时线头的小圆点：沿当天的路慢慢走 */
+.trav { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; transition: opacity 700ms ease; }
+.trav::before { content: ""; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--seal); box-shadow: 0 0 0 4px rgba(214, 73, 47, 0.22), 0 0 16px 3px rgba(214, 73, 47, 0.5); }
+.trav.on { opacity: 1; transition: opacity 250ms ease; }
+.stop .dot { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); opacity: 0.55; transition: opacity 500ms, background 500ms, transform 500ms var(--ease); }
+.stop .lbl { position: absolute; white-space: nowrap; line-height: 1.15; opacity: 0; transition: opacity 500ms; pointer-events: none; text-shadow: 0 0 4px var(--land), 0 0 10px var(--land); }
+.stop .lbl b { display: block; font-family: var(--zh); font-weight: 400; font-size: 13px; color: var(--ink); letter-spacing: 0.04em; }
+.stop .lbl em { display: block; font-size: 11px; color: var(--soft); }
+.pos-r .lbl { left: 10px; top: -13px; } .pos-l .lbl { right: 10px; top: -13px; text-align: right; }
+.pos-t .lbl { left: 0; bottom: 9px; transform: translateX(-50%); text-align: center; }
+.pos-b .lbl { left: 0; top: 9px; transform: translateX(-50%); text-align: center; }
+#map.overview .stop:not(.minor) .lbl { opacity: 0.85; }
+#map.overview .stop .lbl em { display: none; }
+#map.overview .stop .dot { opacity: 0.85; }
+#map:not(.overview) .stop:not(.on) .dot { opacity: 0.25; }
+.stop.on .dot { background: var(--seal); opacity: 1; transform: scale(1.35); box-shadow: 0 0 0 3px rgba(214, 73, 47, 0.22); }
+.stop.on .lbl { opacity: 1; }
+.route-inset { width: var(--inset-w, 150px); margin: 0 clamp(20px, 2.4vw, 36px) 6px 0 !important; opacity: 0.6; pointer-events: none; }
+.route-inset img { width: 100%; height: auto; max-width: none; filter: invert(1) hue-rotate(180deg) brightness(0.62) contrast(1.15) sepia(0.2); mix-blend-mode: screen; }
+#map.compact .geo-label, #map.compact .route-inset { display: none; }
+/* 路线上的日号：全程时都在，点一下跳到那一天；选中某天时当天的藏起来（左上角已经写了），别的变淡 */
+.badge-icon { background: none; border: 0; }
+.badge { position: absolute; transform: translate(-50%, -50%); padding: 3px 6px 2px; font-size: 11.5px; line-height: 1; color: var(--soft); background: var(--paper);
+  border: 1px solid rgba(235, 229, 217, 0.22); border-radius: 10px; cursor: pointer; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap;
+  transition: opacity 500ms, color 250ms, border-color 250ms; }
+.badge:hover { color: var(--ink); border-color: var(--seal); }
+#map:not(.overview) .badge { opacity: 0.5; }
+#map:not(.overview) .badge.cur { opacity: 0; pointer-events: none; }
+#map.compact .badge { display: none; }
+#map .badge.hide { opacity: 0; pointer-events: none; }
+.stop .dot::after { content: ""; position: absolute; inset: -7px; }
+.stop-icon.leaflet-interactive { cursor: pointer; }
+.leaflet-tooltip.route-tip { background: rgba(14, 13, 11, 0.94); color: var(--ink); border: 1px solid var(--rule); border-radius: 0; box-shadow: none; font-family: var(--font); font-size: 14px; line-height: 1.35; padding: 6px 10px; white-space: nowrap; }
+.leaflet-tooltip.route-tip::before { display: none; }
+.route-tip b { font-weight: 400; color: var(--seal); margin-right: 0.5em; font-variant-numeric: lining-nums; }
+.route-tip span { display: block; color: var(--mute); font-size: 12.5px; }
+
+/* ===== 全部照片（印样） ===== */
+/* 紧跟封面的第二屏：全部照片一屏看完（行高由 JS 按屏幕算），先看全貌，再按天读 */
+.sheet { padding: clamp(76px, 10vh, 100px) var(--edge) clamp(40px, 7vh, 72px); }
+.sheet-grid { --rh: clamp(64px, 7.4vw, 112px); gap: 4px; margin-top: 22px; }
+.sheet-grid.flush::after { display: none; }
+/* 横拍为主的章节：JS 算好每张的位置（两行小图、一块大图交替） */
+.sheet-grid.mosaic { display: block; position: relative; }
+.sheet-grid.mosaic::after { display: none; }
+.sheet-grid.mosaic > a { position: absolute; }
+.sheet-grid .dayno { position: absolute; left: 6px; bottom: 4px; z-index: 1; pointer-events: none; font-size: 13px; line-height: 1; color: rgba(255, 255, 255, 0.9); font-variant-numeric: lining-nums tabular-nums; text-shadow: 0 0 6px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.5); }
+
+/* ===== 下一章 ===== */
+.next-ch { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; padding: clamp(64px, 12vh, 120px) var(--edge) clamp(40px, 7vh, 64px); border-top: 1px solid var(--rule); }
+.next-ch .k { font-size: 15px; color: var(--mute); }
+.next-ch a.go { display: inline-block; margin-top: 12px; }
+.next-ch a.go .zh { font-family: var(--zh); font-size: clamp(48px, 7vw, 108px); line-height: 1; letter-spacing: 0.08em; transition: color 400ms; }
+.next-ch a.go .en { font-size: clamp(22px, 2.2vw, 32px); color: var(--soft); margin-left: 0.5em; }
+.next-ch a.go:hover .zh { color: var(--seal); }
+.next-ch .m { margin-top: 10px; font-size: 15px; color: var(--mute); }
+.next-ch .home { font-size: 15px; color: var(--soft); }
+.next-ch .home:hover { color: var(--ink); }
+
+/* ===== 印样的悬停浮层（液态玻璃），从浅色小样原样搬来，压暗层改深 ===== */
+.dim { position: fixed; inset: 0; z-index: 11; pointer-events: none; background: rgba(6, 5, 4, 0.66); opacity: 0; transition: opacity 800ms ease; }
+.dim.on { opacity: 1; }
+.lens { position: absolute; left: 0; top: 0; z-index: 12; pointer-events: none; transform-origin: 0 0; opacity: 0; will-change: transform;
+  transition: transform 780ms cubic-bezier(0.45, 0, 0.25, 1), opacity 160ms ease; }
+.lens.show { opacity: 1; }
+.lens.on { z-index: 13; transition: transform 1050ms cubic-bezier(0.33, 0, 0.18, 1), opacity 160ms ease; }
+.lens.snap, .lens.snap * { transition: none !important; }
+.lens .shade { position: absolute; inset: 0; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.4), 0 30px 90px rgba(0,0,0,0.65); opacity: 0; transition: opacity 520ms ease; }
+.lens .glass { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; }
+.lens .rim { position: absolute; left: -12%; top: -12%; width: 124%; height: 124%; object-fit: cover; filter: blur(18px) saturate(1.8) brightness(1.15); opacity: 0; transition: opacity 520ms ease; }
+.lens .glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 520ms ease;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.7), inset 0 -1px 0 rgba(255,255,255,0.2), inset 0 0 0 1px rgba(255,255,255,0.28), inset 0 0 24px rgba(255,255,255,0.14); }
+.lens.on .shade, .lens.on .rim, .lens.on .glass::after { opacity: 1; }
+.lens .pic { position: absolute; border-radius: 10px; overflow: hidden; }
+.lens .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lens .band { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 18px 11px; text-align: center; color: #f6f4ee; line-height: 1.4; text-shadow: 0 1px 10px rgba(0,0,0,0.35);
+  background: linear-gradient(rgba(12,11,9,0.2), rgba(12,11,9,0.42)); opacity: 0; transition: opacity 160ms ease; }
+.lens.on .band { opacity: 1; transition: opacity 600ms ease 380ms; }
+.lens .band .l2 { font-size: 16px; }
+.lens .band .en { font-size: 14px; color: rgba(246, 244, 238, 0.72); margin-left: 0.6em; white-space: nowrap; }
+/* 地图这一段的照片：不随鼠标弹出，点一下才浮起来；再点浮层进入看图页 */
+.lens.tap.on { pointer-events: auto; cursor: zoom-in; }
+.lens .band .go { display: none; margin-left: 1em; font-size: 13.5px; color: rgba(246, 244, 238, 0.62); white-space: nowrap; }
+.lens.tap .band .go { display: inline; }
+.day-tiles a { cursor: zoom-in; }
+.day-tiles a img { transition: opacity 800ms var(--ease), filter 400ms ease; }
+@media (hover: hover) { .day-tiles a:hover img.ok { filter: brightness(1.08); } }
+@media (hover: none), (max-width: 760px) { .dim, .lens { display: none; } .day-tiles a { cursor: pointer; } }
+
+/* ===== 看图页（翻页引擎、飞入飞出都和浅色小样一样；颜色跟着变量变深） ===== */
+.viewer { position: fixed; inset: 0; z-index: 30; background: var(--paper); display: grid; grid-template-rows: auto 1fr auto; opacity: 0; visibility: hidden; transition: opacity 500ms var(--ease), visibility 0s 500ms; }
+.viewer.open { opacity: 1; visibility: visible; transition: opacity 500ms var(--ease), visibility 0s; }
+.v-head { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; padding: var(--edge) var(--edge) 0; }
+.v-run { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--mute); padding-bottom: 10px; border-bottom: 1px solid var(--rule); align-self: end; min-width: 0; }
+.v-run span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v-close { font-size: 14px; color: var(--soft); padding: 8px 0 8px 8px; }
+.v-close:hover { color: var(--ink); }
+.track { --h: min(calc(100svh - 250px), 860px); position: relative; overflow: hidden; min-height: 0; display: flex; align-items: center; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; transform: translateX(48px); transition: transform 900ms var(--ease); }
+.track.dragging { cursor: grabbing; }
+.viewer.open .track { transform: none; }
+.rail { display: flex; align-items: flex-start; gap: clamp(18px, 2.4vw, 36px); width: max-content; padding: 0 var(--edge); will-change: transform; }
+.slide { flex: none; transition: opacity 700ms var(--ease); }
+.slide img { -webkit-user-drag: none; pointer-events: none; }
+.slide.bef { cursor: var(--cur-l, w-resize); }
+.slide.aft, .slide.ph.cur { cursor: var(--cur-r, e-resize); }
+.slide.ph.cur:last-child { cursor: default; }
+.slide.next.cur { cursor: pointer; }
+.track.dragging, .track.dragging .slide { cursor: grabbing; }
+.slide.text:not(.cur), .slide.next:not(.cur) { opacity: 0.32; }
+.slide.text:not(.cur):hover, .slide.next:not(.cur):hover { opacity: 0.55; }
+.slide.ph .frame { transition: filter 700ms var(--ease); }
+.slide.ph:not(.cur) .frame { filter: brightness(0.42) saturate(0.6); }
+.slide.ph:not(.cur):hover .frame { filter: brightness(0.62) saturate(0.8); }
+.slide.ph figcaption { transition: opacity 500ms var(--ease); }
+.slide.ph:not(.cur) figcaption { opacity: 0; }
+.slide.text { width: min(25em, 80vw); height: var(--h); display: flex; flex-direction: column; justify-content: flex-end; }
+.slide.text .eyebrow { font-size: 14px; color: var(--mute); }
+.slide.text h2 { font-weight: 400; font-family: var(--zh); font-size: clamp(26px, 2.4vw, 34px); line-height: 1.35; margin-top: 12px; word-break: keep-all; letter-spacing: 0.03em; text-wrap: balance; }
+.slide.text h2 .en { display: block; font-family: var(--font); font-size: 0.6em; line-height: 1.25; color: var(--soft); margin-top: 10px; letter-spacing: 0; }
+.slide.text .note { margin-top: 22px; font-size: 16.5px; line-height: 1.8; }
+.slide.text .note .en { display: block; color: var(--soft); margin-top: 6px; font-size: 15px; line-height: 1.55; }
+.slide.text .hint { margin-top: 22px; font-size: 14px; color: var(--seal); }
+.slide.ph { width: calc(var(--h) * var(--arn)); }
+.slide.ph .frame { height: var(--h); background: var(--ph); overflow: hidden; }
+.slide.ph img { height: 100%; width: auto; max-width: none; opacity: 0; transition: opacity 800ms var(--ease); }
+.slide.ph img.ok { opacity: 1; }
+.slide.ph figcaption { margin-top: 14px; font-size: 15.5px; line-height: 1.45; max-width: 100%; text-align: center; color: var(--ink); }
+.slide.ph figcaption .en { font-size: 14px; color: var(--mute); margin-left: 0.8em; white-space: nowrap; }
+.slide.next { width: min(18em, 70vw); height: var(--h); display: flex; flex-direction: column; justify-content: flex-end; border-left: 1px solid var(--rule); padding-left: 24px; }
+.slide.next .eyebrow { font-size: 14px; color: var(--mute); }
+.slide.next p.t { font-family: var(--zh); font-size: 22px; line-height: 1.3; margin-top: 8px; }
+.slide.next p.t .en { display: block; font-family: var(--font); color: var(--soft); font-size: 16px; margin-top: 6px; }
+.slide.next .go { margin-top: 16px; color: var(--seal); font-size: 14px; }
+.v-bar { display: flex; justify-content: center; align-items: center; gap: 20px; padding: 0 var(--edge) calc(var(--edge) + 2px); font-size: 14px; color: var(--mute); }
+.v-bar .box { display: flex; align-items: center; gap: 6px; }
+.v-bar .arr { padding: 4px 10px; font-size: 20px; line-height: 1; color: var(--soft); transition: color 200ms, opacity 200ms; }
+.v-bar .arr:hover:not(:disabled) { color: var(--ink); }
+.v-bar .arr:disabled { opacity: 0.25; cursor: default; }
+.v-bar .count { display: none; min-width: 4.2em; text-align: center; font-variant-numeric: lining-nums tabular-nums; letter-spacing: 0.04em; }
+.strip { position: relative; display: flex; align-items: center; gap: 5px; height: 30px; margin: 0 8px; }
+.strip .lb { height: 100%; padding: 0 7px; font-size: 13px; color: var(--mute); white-space: nowrap; transition: color 300ms; }
+.strip .lb:hover, .strip .lb.on { color: var(--ink); }
+.strip .th { flex: none; height: 100%; width: calc(30px * var(--arn)); background: var(--ph); opacity: 0.32; transition: opacity 400ms var(--ease); }
+.strip .th img { width: 100%; height: 100%; object-fit: cover; }
+.strip .th:hover { opacity: 0.7; }
+.strip .th.on { opacity: 1; }
+.strip .ind { position: absolute; left: 0; bottom: -7px; width: 1px; height: 1.5px; background: var(--seal); transform-origin: 0 0; pointer-events: none; transition: transform 650ms cubic-bezier(0.33, 0, 0.18, 1), opacity 300ms; }
+.flyer { position: fixed; z-index: 40; left: 0; top: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; }
+.flyer .clip { position: absolute; inset: 0; overflow: hidden; }
+.flyer .clip img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.flyer .sh { position: absolute; inset: 0; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 40px 120px rgba(0, 0, 0, 0.6); opacity: 0; }
+.flyer.lift .sh { opacity: 1; }
+.flyer.go { transition: transform 900ms cubic-bezier(0.33, 0, 0.18, 1); }
+.flyer.go .clip { transition: border-radius 900ms cubic-bezier(0.33, 0, 0.18, 1); }
+.flyer.go .sh { opacity: 0; transition: opacity 700ms ease; }
+.flyer.back.go { transition-duration: 780ms; transition-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+.viewer.fly .track { transform: none; transition: none; }
+.viewer.fly .slide.cur figcaption { opacity: 0; }
+.v-bar .sep { color: var(--mute); opacity: 0.6; }
+.v-bar .all-link { color: var(--mute); transition: color 200ms; }
+.v-bar .all-link:hover { color: var(--ink); }
+
+.sample-note { position: fixed; z-index: 50; right: var(--edge); top: var(--edge); font-size: 12.5px; color: var(--soft); max-width: 240px; text-align: right; line-height: 1.45; transition: opacity 400ms; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
+body.lock .sample-note { display: none; }
+
+/* ---- 窄屏：地图钉在上面 40% 高，每一天在下面滚 ---- */
+@media (max-width: 900px) {
+  .cover-text { grid-template-columns: 1fr; }
+  .cue { display: none; }
+  .journey { display: block; }
+  .mapcol { height: 40svh; border-left: 0; border-bottom: 1px solid var(--rule); z-index: 5; }
+  .daycol { padding: 0 var(--edge) 16vh; }
+  .step { scroll-margin-top: calc(40svh + 16px); }
+  .intro { padding-top: 6vh; }
+  .day { padding-top: 10vh; }
+  .hud { top: auto; bottom: 16px; left: 16px; gap: 10px; }
+  .hud .n { font-size: 34px; }
+  .hud .t { font-size: 13.5px; min-width: 0; } .hud .t span { font-size: 12px; }
+  .hud .t span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13.5px !important; }
+  .hud { right: 16px; max-width: none; }
+  .daybar { display: none; }
+  .map-frame::before { height: 70px; }
+  .map-frame::after { height: 90px; }
+  .leaflet-control-zoom { display: none; }
+  .leaflet-control-attribution { margin: 0 8px 4px 0 !important; font-size: 9px !important; }
+  .sample-note { display: none; }
+}
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  .seal { width: 36px; height: 36px; }
+  .day-tiles { --rh: 96px; gap: 4px; }
+  .sheet-grid { gap: 3px; --rh: 48px; }   /* 手机上印样压到一屏多一点，路线和每一天不被推太远 */
+  .sheet-grid .dayno { font-size: 11px; left: 4px; bottom: 3px; }
+  .track { --w: calc(100vw - 2 * var(--edge) - 36px); --h: auto; }
+  .rail { gap: 14px; align-items: center; height: 100%; padding-top: 0; padding-bottom: 24px; }
+  .slide.text, .slide.next { width: var(--w); height: auto; min-height: 50svh; }
+  .slide.ph { width: var(--w); }
+  .slide.ph .frame { height: auto; aspect-ratio: var(--ar); max-height: 62svh; }
+  .slide.ph img { width: 100%; height: 100%; object-fit: cover; }
+  .v-head { gap: 12px; }
+  .v-bar .count { display: inline; }
+  .strip { display: none; }
+  .next-ch { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover img, .tiles img, .lens, .track, .slide, .viewer, .step { transition: none !important; transform: none !important; opacity: 1; }
+  .cue::after, .hud .swap { animation: none; }
+}
+</style>
+</head>
+<body>
+  <header class="top"><a class="seal" href="#top" aria-label="Top 回到开头"><i></i></a></header>
+  <div class="dim" id="dim"></div>
+  <div class="lens" aria-hidden="true"><div class="shade"></div><div class="glass"><img class="rim" alt=""><div class="pic"><img alt=""></div><div class="band"><div class="l2"></div></div></div></div>
+  <div class="lens" aria-hidden="true"><div class="shade"></div><div class="glass"><img class="rim" alt=""><div class="pic"><img alt=""></div><div class="band"><div class="l2"></div></div></div></div>
+  <p class="sample-note" id="sample-note">深色小样：封面 → 全部照片（一屏）→ 路线与每一天（往下滚，地图跟着走）→ 下一章。<br>换一章看：<a href="?c=tibet" id="other-ch" style="text-decoration:underline">西藏</a></p>
+
+  <main>
+    <section class="cover" id="top">
+      <img id="cover-img" alt="" decoding="async">
+      <div class="cover-text">
+        <div>
+          <p class="cv-eyebrow" id="cv-eyebrow"></p>
+          <h1><span class="zh" lang="zh-Hans" id="cv-zh"></span><span class="en" id="cv-en"></span></h1>
+          <p class="cv-dates" id="cv-dates"></p>
+        </div>
+        <div class="cv-side">
+          <p class="cv-intro" id="cv-intro"></p>
+          <ul class="stats" id="cv-stats"></ul>
+        </div>
+      </div>
+      <a class="cue" href="#sheet"><span lang="zh-Hans">向下</span></a>
+    </section>
+
+    <section class="sheet" id="sheet" aria-label="All photographs 全部照片">
+      <header class="sec-head"><span class="no">01</span><span class="t"><span lang="zh-Hans">全部照片</span><span class="en">All frames</span></span><span class="r"><span id="sheet-count"></span><span lang="zh-Hans"> 张 · 点任意一张看大图</span></span></header>
+      <div class="tiles sheet-grid" id="sheet-grid"></div>
+    </section>
+
+    <section class="journey" id="journey" aria-label="The route, day by day 路线与每一天">
+      <div class="mapcol">
+        <div class="map-frame">
+          <div id="map" class="loading" role="img" aria-label="Route map 路线图"></div>
+          <div class="hud" aria-live="polite"><p class="n" id="hud-n"></p><p class="t" id="hud-t"></p></div>
+          <nav class="daybar" id="daybar" aria-label="Days 每一天"></nav>
+        </div>
+      </div>
+      <div class="daycol" id="daycol"></div>
+    </section>
+
+    <footer class="next-ch" id="next-ch"></footer>
+  </main>
+
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Day viewer">
+    <div class="v-head">
+      <a class="seal" href="#top" aria-label="Top 回到开头"><i></i></a>
+      <p class="v-run"><span id="v-run-a"></span><span id="v-run-b"></span></p>
+      <button class="v-close" id="v-close" type="button"><span lang="zh-Hans">关闭</span> Close ×</button>
+    </div>
+    <div class="track" id="track"></div>
+    <div class="v-bar">
+      <span class="box">
+        <button type="button" class="arr" id="prev" aria-label="Previous 上一张">‹</button>
+        <span class="count" id="count"></span>
+        <span class="strip" id="strip"></span>
+        <button type="button" class="arr" id="next" aria-label="Next 下一张">›</button>
+      </span>
+      <span class="sep" aria-hidden="true">·</span>
+      <a class="all-link" href="#sheet"><span lang="zh-Hans">全部照片</span> All</a>
+    </div>
+  </div>
+
+  <script src="js/vendor/leaflet/leaflet.js"></script>
+  <script>
+  function boot() {
+    var C = window.CHAPTER, P = window.PHOTOS || {}, CAP = window.CAPTIONS || {}, M = window.CHAPTER_MAP, CH = window.CHAPTERS || [];
+    if (!C) { document.body.innerHTML = '<p style="padding:40px">没有找到这一章的数据</p>'; return; }
+    var ZH = "〇一二三四五六七八九十";
+    function zhNum(n) { return n <= 10 ? ZH[n] : n < 20 ? "十" + ZH[n - 10] : ZH[Math.floor(n / 10)] + "十" + (n % 10 ? ZH[n % 10] : ""); }
+    function roman(n) { var s = ""; [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]].forEach(function (m) { while (n >= m[0]) { s += m[1]; n -= m[0]; } }); return s; }
+    function pad(n) { return String(n).padStart(2, "0"); }
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function $(id) { return document.getElementById(id); }
+    var WK = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"], WKE = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    function weekday(s) { var m = String(s).split("."); var d = new Date(+m[0], +m[1] - 1, +m[2]); return isNaN(d) ? ["", ""] : [WK[d.getDay()], WKE[d.getDay()]]; }
+    var REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var NARROW = matchMedia("(max-width: 900px)").matches;
+    var chapterName = String(C.zh).split(" · ")[0];
+    document.title = chapterName + " " + C.en + " · 深色小样";
+    var other = CH.filter(function (c) { return c.id !== C.id; })[0];
+    if (other) { $("other-ch").href = "?c=" + other.id; $("other-ch").textContent = other.zh; }
+
+    // 每天的照片；中文说明里的句号换成间隔号
+    function zhDots(c) { return [c[0], String(c[1] || "").replace(/。\s*$/, "").replace(/\s*。\s*/g, " · ")]; }
+    var DAYS = C.days.map(function (d, i) {
+      var n = i + 1, list = [];
+      for (var k = 1; k < 40; k++) {
+        var key = C.id + "/" + pad(n) + "-" + k + ".jpg";
+        if (!P[key]) break;
+        list.push({ key: key, src: "photos/" + key, w: P[key][0], h: P[key][1], k: k, cap: zhDots(CAP[key] || [d.en, d.zh]) });
+      }
+      return { n: n, d: d, photos: list };
+    });
+    var total = DAYS.reduce(function (s, x) { return s + x.photos.length; }, 0);
+
+    // ---------- 封面 ----------
+    var cs = C.coverShot && DAYS[C.coverShot.day - 1] ? DAYS[C.coverShot.day - 1].photos[C.coverShot.shot - 1] : null;
+    cs = cs || (DAYS.filter(function (x) { return x.photos.length; })[0] || { photos: [] }).photos[0];
+    var ci = $("cover-img"); ci.onload = function () { $("top").classList.add("loaded"); }; if (cs) ci.src = cs.src;
+    var num = C.number || 1, zhSub = String(C.zh).split(" · ")[1];
+    $("cv-eyebrow").innerHTML = '<span lang="zh-Hans">第' + zhNum(num) + "章</span> · Chapter " + roman(num);
+    $("cv-zh").textContent = chapterName; $("cv-en").textContent = C.en;
+    $("cv-dates").innerHTML = (zhSub ? '<span lang="zh-Hans">' + esc(zhSub) + "</span> · " : "") + esc(C.dates);
+    $("cv-intro").innerHTML = '<span lang="zh-Hans">' + esc(C.introZh) + '</span><span class="en">' + esc(C.introEn) + "</span>";
+    $("cv-stats").innerHTML = (C.stats || []).map(function (s) { return "<li><b>" + esc(s[0]) + '</b><span><span lang="zh-Hans">' + esc(s[2]) + "</span> " + esc(s[1]) + "</span></li>"; }).join("");
+
+    // ---------- 照片块（每天一组 + 全部照片，同一套） ----------
+    function makeTile(x, p, i, dayno) {
+      var ar = (p.w / p.h).toFixed(4), a = document.createElement("a");
+      a.href = "#d" + x.n + "-" + (i + 1);
+      a.style.flex = ar + " 1 calc(var(--rh) * " + ar + ")"; a.style.aspectRatio = p.w + "/" + p.h;
+      a.setAttribute("aria-label", p.cap[1] + " " + p.cap[0]);
+      a._day = x; a._p = p;
+      var img = new Image(); img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+      img.onload = function () { img.classList.add("ok"); };
+      img.src = p.src; a.appendChild(img);
+      if (dayno && i === 0) { var dn = document.createElement("span"); dn.className = "dayno"; dn.textContent = x.n; a.appendChild(dn); }
+      return a;
+    }
+
+    // ---------- 左栏：路线导语 + 每一天 ----------
+    var daycol = $("daycol");
+    var stats = C.stats || [];
+    var intro = document.createElement("div");
+    intro.className = "step intro"; intro.id = "route"; intro.dataset.day = 0;
+    intro.innerHTML =
+      '<header class="sec-head"><span class="no">02</span><span class="t"><span lang="zh-Hans">路线与每一天</span><span class="en">The route, day by day</span></span><span class="r">' + DAYS.length + " / " + esc(stats[1] ? stats[1][0] + " km" : "") + "</span></header>" +
+      '<p class="eyebrow" style="margin-top:6vh">' + esc(C.dates) + "</p>" +
+      '<h2><span lang="zh-Hans">' + esc(C.routeZh || "") + '</span><span class="en">' + esc(C.routeEn || "") + "</span></h2>";
+    // 说明、图例、数据来源都去掉了（2026.12.04 用户）：版权小字留在地图右下角
+    daycol.appendChild(intro);
+
+    DAYS.forEach(function (x) {
+      var d = x.d, w = weekday(d.date);
+      var art = document.createElement("article");
+      art.className = "step day"; art.id = "day-" + x.n; art.dataset.day = x.n;
+      art.innerHTML =
+        '<header class="day-head"><span class="num">' + pad(x.n) + '</span><span class="meta"><span lang="zh-Hans">第' + zhNum(x.n) + "日 · " + w[0] + "</span> · " + esc(d.date) + '<span class="en">' + w[1] + "</span></span></header>" +
+        '<h2><span lang="zh-Hans">' + esc(d.zh) + '</span><span class="en">' + esc(d.en) + "</span></h2>" +
+        (d.noteZh || d.noteEn ? '<p class="note"><span lang="zh-Hans">' + esc(d.noteZh) + '</span><span class="en">' + esc(d.noteEn) + "</span></p>" : "");
+      if (x.photos.length) {
+        var box = document.createElement("div"); box.className = "tiles day-tiles";
+        x.photos.forEach(function (p, i) { box.appendChild(makeTile(x, p, i)); });
+        art.appendChild(box); bindTiles(box, true);
+        var foot = document.createElement("p"); foot.className = "day-foot";
+        foot.innerHTML = '<a href="#d' + x.n + '"><span lang="zh-Hans">翻看这一天 · ' + zhNum(x.photos.length) + '张</span><span class="en">View the day</span> →</a>';
+        art.appendChild(foot);
+      }
+      daycol.appendChild(art);
+    });
+
+    // ---------- 全部照片 ----------
+    var grid = $("sheet-grid");
+    DAYS.forEach(function (x) { x.photos.forEach(function (p, i) { grid.appendChild(makeTile(x, p, i, true)); }); });
+    bindTiles(grid);
+    $("sheet-count").textContent = total;
+    // 全部照片一屏放下：按屏幕高度反推行高（排满一行的排法，总高度约和行高的平方成正比），量几次收敛
+    function fitSheet() {
+      // 印样一屏放下：二分找"放得下的最大行高"。行数是整数跳的，所以底边只留 28px 呼吸，
+      // 这一块的高度跟内容走（不再撑满 100svh），下一节的分隔线紧跟着露出来。
+      unMosaic();
+      if (innerWidth <= 760) { grid.style.removeProperty("--rh"); return; }
+      var sec = $("sheet"), cs = getComputedStyle(sec);
+      var base = innerHeight - parseFloat(cs.paddingTop) - sec.querySelector(".sec-head").offsetHeight - parseFloat(getComputedStyle(grid).marginTop) - 28;
+      if (base < 200) return;
+      var W = grid.clientWidth;
+      function lastFill() {
+        var t = grid.children, y = t[t.length - 1].offsetTop, w = 0;
+        for (var i = t.length - 1; i >= 0 && t[i].offsetTop === y; i--) w += t[i].offsetWidth + 4;
+        return w / W;
+      }
+      function fitTo(avail) {
+        grid.classList.remove("flush");
+        var lo = 46, hi = 220;
+        for (var k = 0; k < 14; k++) {
+          var m = (lo + hi) / 2;
+          grid.style.setProperty("--rh", m + "px");
+          if (!grid.offsetHeight) return 0;
+          if (grid.offsetHeight <= avail) lo = m; else hi = m;
+        }
+        // 最后一行别只剩一两张：往小里退，找第一个"末行至少三分之一满"的行高；末行快满了就干脆撑齐，排成一整块
+        var best = lo;
+        for (var r = lo; r >= lo * 0.8; r -= 0.4) {
+          grid.style.setProperty("--rh", r.toFixed(1) + "px");
+          if (grid.offsetHeight <= avail && lastFill() >= 0.35) { best = r; break; }
+        }
+        grid.style.setProperty("--rh", best.toFixed(1) + "px");
+        if (lastFill() >= 0.85) {
+          grid.classList.add("flush");
+          if (grid.offsetHeight > avail) grid.classList.remove("flush");
+        }
+        return best;
+      }
+      if (MOSAIC) {
+        // 几乎全是横拍：二分找两屏内放得下的最大基准行高（上限一排约 7 张横图）
+        grid.classList.add("mosaic");
+        var avail = base + innerHeight, lo = 70, hi = Math.min(200, W / 9.5);
+        for (var k = 0; k < 16; k++) { var m = (lo + hi) / 2; if (mosaic(W, m, false) <= avail) lo = m; else hi = m; }
+        grid.style.height = mosaic(W, lo, true) + "px";
+        return;
+      }
+      // 屏幕矮、一屏里行高不足 80px 时放宽到两屏
+      for (var screens = 1; screens <= 3; screens++) if (fitTo(base + (screens - 1) * innerHeight) >= 80) break;
+    }
+
+    // 照片墙两种排法：
+    // · 竖拍多的（日本）：等高行、两端对齐，一屏放下——竖图自然把格子打散，好看。
+    // · 几乎全是横拍的（西藏 105 张，竖拍不到两成）：等高行只会排成一张"表格"。
+    //   改成"两行小图、一块大图"交替：大图是一张横图，占两行高，旁边两行小图，左右轮换；
+    //   仍按时间顺序往下读，允许排到两屏（2026.12.04 用户："我不介意它长一点"）。
+    var sheetTiles = [].slice.call(grid.children);
+    // 当大图的：封面那张优先，再按精选（highlights）的顺序挑，彼此至少隔 20 张，免得前一块把下一张大图当小图吃掉
+    var BIG = [];
+    (C.coverShot ? [C.coverShot] : []).concat(C.highlights || []).forEach(function (h) {
+      var x = DAYS[h.day - 1], p = x && x.photos[h.shot - 1];
+      var i = sheetTiles.findIndex(function (t) { return t._p === p; });
+      if (i < 0 || BIG.some(function (b) { return Math.abs(b.i - i) < 20; })) return;
+      BIG.push({ i: i, p: p });
+    });
+    BIG = BIG.map(function (b) { return b.p; });
+    var MOSAIC = sheetTiles.filter(function (t) { return t._p.w < t._p.h; }).length / sheetTiles.length < 0.25;
+    function unMosaic() {
+      grid.classList.remove("mosaic"); grid.style.removeProperty("height");
+      sheetTiles.forEach(function (t) { ["left", "top", "width", "height"].forEach(function (k) { t.style.removeProperty(k); }); });
+    }
+    // 排一遍，返回总高度；place 为真时把位置写到格子上
+    function mosaic(W, h, place) {
+      var g = 4, Q = sheetTiles.slice(), y = 0, blk = 0, side = 0;
+      function ar(t) { return t._p.w / t._p.h; }
+      function put(t, x, yy, w, hh) { if (place) { var s = t.style; s.left = x + "px"; s.top = yy + "px"; s.width = w + "px"; s.height = hh + "px"; } }
+      // 从 list[start] 起取一行，排满 width：返回 [张数, 行高, 是否排满]
+      function takeRow(list, start, width, hh) {
+        var sum = 0, k = 0;
+        while (start + k < list.length) { sum += ar(list[start + k]); k++; if (sum * hh + (k - 1) * g >= width) break; }
+        if (sum * hh + (k - 1) * g < width) return [k, hh, false, sum];
+        var hk = (width - (k - 1) * g) / sum;              // k 张：行高被压低一点
+        if (k > 1) {                                        // k-1 张：行高被撑高一点，取离目标近的
+          var s1 = sum - ar(list[start + k - 1]), hk1 = (width - (k - 2) * g) / s1;
+          if (Math.abs(hk1 - hh) < Math.abs(hk - hh)) return [k - 1, hk1, true, s1];
+        }
+        return [k, hk, true, sum];
+      }
+      function layRow(list, start, k, x, yy, hh) { for (var j = 0; j < k; j++) { var t = list[start + j], w = ar(t) * hh; put(t, x, yy, w, hh); x += w + g; } }
+      while (Q.length) {
+        // 接下来八张里有选定的大图就来一块（同一天里前后挪几张，不打乱大顺序）；没有精选的章节每三块来一次
+        var bi = -1;
+        if (Q.length >= 10) {
+          for (var q = 0; q < 8 && q < Q.length; q++)
+            if (BIG.length ? BIG.indexOf(Q[q]._p) >= 0 : blk % 3 === 2 && q < 3 && ar(Q[q]) >= 1.25) { bi = q; break; }
+        }
+        if (bi >= 0) {
+          var big = Q[bi], a = ar(big), rest = Q.slice(0, bi).concat(Q.slice(bi + 1));
+          var Wr0 = W - a * (2 * h + g) - g, r1 = takeRow(rest, 0, Wr0, h), r2 = takeRow(rest, r1[0], Wr0, h);
+          if (r1[2] && r2[2]) {
+            // 精确解：大图高 H = 两行小图高 + 缝，两行都恰好排满大图旁边的宽度
+            var k1 = r1[0], k2 = r2[0], S1 = r1[3], S2 = r2[3];
+            var H = ((W - k1 * g) / S1 + (W - k2 * g) / S2 + g) / (1 + a / S1 + a / S2);
+            var bw = a * H, h1 = (W - bw - g - (k1 - 1) * g) / S1, h2 = H - g - h1;
+            if (h1 > 0.6 * h && h2 > 0.6 * h && H < 3 * h) {
+              var xr = side ? 0 : bw + g;
+              put(big, side ? W - bw : 0, y, bw, H);
+              layRow(rest, 0, k1, xr, y, h1);
+              layRow(rest, k1, k2, xr, y + h1 + g, h2);
+              Q = rest.slice(k1 + k2); y += H + g; blk++; side = 1 - side;
+              continue;
+            }
+          }
+        }
+        var r = takeRow(Q, 0, W, h), k = r[0], rh = r[1];
+        if (r[2] && Q.length - k <= 2 && Q.length > k) {
+          // 后面只剩一两张：并进这一行（行矮一点），不留孤零零的末行
+          var S = 0; k = Q.length; for (var j = 0; j < k; j++) S += ar(Q[j]);
+          rh = (W - (k - 1) * g) / S;
+        } else if (!r[2] && (r[3] * h + (k - 1) * g) / W >= 0.7) rh = (W - (k - 1) * g) / r[3];   // 末行七成以上满就撑齐，否则靠左
+        layRow(Q, 0, k, 0, y, rh);
+        Q = Q.slice(k); y += rh + g; blk++;
+      }
+      return y - g;
+    }
+    fitSheet();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSheet);   // 字体换上后标题高度会变
+    var fitTimer = 0;
+    addEventListener("resize", function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitSheet, 150); });
+
+    // ---------- 下一章 ----------
+    if (other) {
+      $("next-ch").innerHTML = '<div><p class="k"><span lang="zh-Hans">下一章</span> · Next chapter</p>' +
+        '<a class="go" href="?c=' + other.id + '"><span class="zh" lang="zh-Hans">' + esc(other.zh) + '</span><span class="en">' + esc(other.en) + " →</span></a>" +
+        '<p class="m">' + esc(other.metaEn || "") + (other.metaZh ? ' · <span lang="zh-Hans">' + esc(other.metaZh) + "</span>" : "") + "</p></div>" +
+        '<a class="home" href="index.html"><span lang="zh-Hans">回到首页</span> Home ↑</a>';
+    }
+
+    // 出现时淡入；滚到哪一天，地图就去哪一天
+    var revealIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px", threshold: 0.04 });
+    var steps = [].slice.call(daycol.querySelectorAll(".step"));
+    steps.forEach(function (s) { revealIO.observe(s); });
+    var activeDay = -1;
+    function activate(d) {
+      if (d === activeDay) return;
+      activeDay = d;
+      steps.forEach(function (s) { s.classList.toggle("on", +s.dataset.day === d); });
+      if (mapApi) mapApi.setDay(d);
+    }
+    var stepIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) activate(+e.target.dataset.day); });
+    }, { rootMargin: NARROW ? "-58% 0px -41% 0px" : "-46% 0px -53% 0px" });
+    steps.forEach(function (s) { stepIO.observe(s); });
+    $("sample-note").style.transition = "opacity 400ms";
+    function noteVis() { $("sample-note").style.opacity = scrollY < innerHeight * 0.5 ? 1 : 0; }
+    addEventListener("scroll", noteVis, { passive: true }); setTimeout(noteVis, 0);
+
+    // ================= 地图（Leaflet + 本章的本地矢量底图，深色配色） =================
+    var mapApi = null;
+    function smooth(pts, steps) {
+      if (pts.length < 3) return pts;
+      var out = [pts[0]];
+      for (var i = 0; i < pts.length - 1; i++) {
+        var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+        for (var t = 1; t <= steps; t++) {
+          var u = t / steps, u2 = u * u, u3 = u2 * u;
+          out.push([
+            0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * u + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * u2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * u3),
+            0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * u + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * u2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * u3)
+          ]);
+        }
+      }
+      return out;
+    }
+    (function initMap() {
+      var host = $("map");
+      if (!M || !window.L) { $("journey").classList.add("nomap"); return; }
+      var R = M.regions[Object.keys(M.regions)[0]];
+      var CREAM = "#ebe5d9", ACC = "#d6492f", SEA = "#0e0d0b";
+      var touch = matchMedia("(hover: none)").matches, b = R.bounds;
+      var map = L.map(host, {
+        zoomControl: false, attributionControl: true, scrollWheelZoom: false,
+        dragging: !touch, touchZoom: !touch, doubleClickZoom: !touch, boxZoom: false, keyboard: false,
+        zoomSnap: 0.1, zoomDelta: 0.5, minZoom: Math.min(R.minZoom || 6, 5), maxZoom: R.maxZoom || 12,
+        maxBounds: [[b[0][0] - 0.8, b[0][1] - 0.8], [b[1][0] + 0.8, b[1][1] + 0.8]], maxBoundsViscosity: 0.8
+      });
+      L.control.zoom({ position: "topright" }).addTo(map);
+      map.attributionControl.setPrefix(false);
+      map.attributionControl.addAttribution(M.attribution || "");
+      map.createPane("geo"); map.getPane("geo").style.zIndex = 440; map.getPane("geo").style.pointerEvents = "none";
+      map.createPane("route"); map.getPane("route").style.zIndex = 450;
+      map.createPane("routeHi"); map.getPane("routeHi").style.zIndex = 460;
+      map.createPane("stop"); map.getPane("stop").style.zIndex = 630;
+
+      // 底图：陆地 = 容器底色，水面 = 页面底色（日本像浮在页面上），河/路/铁路只是极淡的纹理
+      var BASE = [
+        ["water", { stroke: false, fillColor: SEA, fillOpacity: 1 }],
+        ["glacier", { color: CREAM, weight: 0.3, opacity: 0.12, fillColor: "#3a3630", fillOpacity: 0.7 }],
+        ["river", { color: "#7d8f95", weight: 0.45, opacity: 0.22, fill: false }],
+        ["road", { color: CREAM, weight: 0.3, opacity: 0.06, fill: false }],
+        ["rail", { color: CREAM, weight: 0.4, opacity: 0.1, fill: false }],
+        ["border", { color: CREAM, weight: 0.7, opacity: 0.25, dashArray: "4 4", fill: false }]
+      ];
+      var renderer = L.canvas({ padding: 0.5 });
+      var files = Array.isArray(R.data) ? R.data : [R.data];
+      Promise.all(files.map(function (f) { return fetch(f).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status + " " + f); return r.json(); }); }))
+        .then(function (parts) {
+          var json = {};
+          parts.forEach(function (p) { Object.keys(p).forEach(function (k) { json[k] = (json[k] || []).concat(p[k]); }); });
+          BASE.forEach(function (bs) {
+            if (!json[bs[0]]) return;
+            var st = Object.assign({}, bs[1], bs[0] === "water" ? {} : ((R.baseStyle || {})[bs[0]] || {}));
+            L.geoJSON(json[bs[0]], { renderer: renderer, interactive: false, style: st }).addTo(map);
+          });
+          plate(json);
+          host.classList.remove("loading");
+        })
+        .catch(function (err) { console.error(err); host.classList.remove("loading"); host.insertAdjacentHTML("beforeend", '<p class="map-err">底图载入失败：' + esc(err.message) + "</p>"); });
+
+      /* 图版：底图数据只覆盖一个矩形，矩形外铺成页面底色，四边渐隐——地图像一块嵌在页面里的图版，看不到数据的硬边。
+         用 svgOverlay（随地图平移缩放）；坐标按墨卡托投影算，四边用渐变条（不用模糊滤镜，大尺寸也不卡） */
+      map.createPane("plate"); map.getPane("plate").style.zIndex = 430; map.getPane("plate").style.pointerEvents = "none";
+      function plate(json) {
+        var s = 90, w = 180, n = -90, e = -180;
+        (function walk(c) {
+          if (typeof c[0] === "number") { if (c[0] < w) w = c[0]; if (c[0] > e) e = c[0]; if (c[1] < s) s = c[1]; if (c[1] > n) n = c[1]; return; }
+          for (var i = 0; i < c.length; i++) walk(c[i]);
+        })(Object.keys(json).map(function (k) {
+          return [].concat(json[k]).map(function (f) { var g = f.geometry || f; return g.coordinates || (f.features || []).map(function (q) { return q.geometry.coordinates; }); });
+        }));
+        if (!(e > w && n > s)) return;
+        var crs = map.options.crs, PADW = 12, PADH = 8;
+        var big = L.latLngBounds([Math.max(-80, s - PADH), w - PADW], [Math.min(80, n + PADH), e + PADW]);
+        var A = crs.project(big.getSouthWest()), B = crs.project(big.getNorthEast());
+        var a = crs.project(L.latLng(s, w)), z = crs.project(L.latLng(n, e)), K = 1000;
+        var W = (B.x - A.x) / K, H = (B.y - A.y) / K;
+        var hx = (a.x - A.x) / K, hy = (B.y - z.y) / K, hw = (z.x - a.x) / K, hh = (z.y - a.y) / K, f = Math.min(hw, hh) * 0.11;
+        var C0 = SEA, NS = "http://www.w3.org/2000/svg", el = document.createElementNS(NS, "svg");
+        el.setAttribute("viewBox", "0 0 " + W + " " + H); el.setAttribute("preserveAspectRatio", "none");
+        function grad(id, x2, y2) { return '<linearGradient id="' + id + '" x1="0" y1="0" x2="' + x2 + '" y2="' + y2 + '"><stop offset="0" stop-color="' + C0 + '"/><stop offset="1" stop-color="' + C0 + '" stop-opacity="0"/></linearGradient>'; }
+        el.innerHTML = "<defs>" + grad("pg-t", 0, 1) + grad("pg-l", 1, 0) +
+          '<linearGradient id="pg-b" href="#pg-t" x1="0" y1="1" x2="0" y2="0"/><linearGradient id="pg-r" href="#pg-l" x1="1" y1="0" x2="0" y2="0"/></defs>' +
+          '<path fill="' + C0 + '" fill-rule="evenodd" d="M0 0H' + W + "V" + H + "H0Z M" + hx + " " + hy + "h" + hw + "v" + hh + "h" + (-hw) + 'Z"/>' +
+          '<rect x="' + hx + '" y="' + hy + '" width="' + hw + '" height="' + f + '" fill="url(#pg-t)"/>' +
+          '<rect x="' + hx + '" y="' + (hy + hh - f) + '" width="' + hw + '" height="' + f + '" fill="url(#pg-b)"/>' +
+          '<rect x="' + hx + '" y="' + hy + '" width="' + f + '" height="' + hh + '" fill="url(#pg-l)"/>' +
+          '<rect x="' + (hx + hw - f) + '" y="' + hy + '" width="' + f + '" height="' + hh + '" fill="url(#pg-r)"/>';
+        L.svgOverlay(el, big, { pane: "plate", interactive: false }).addTo(map);
+      }
+
+      (R.labels || []).forEach(function (g) {
+        L.marker([g.lat, g.lon], { pane: "geo", interactive: false, keyboard: false,
+          icon: L.divIcon({ className: "geo-icon", html: '<span class="geo-label ' + (g.cls || "") + '"><b>' + g.zh + "</b>" + (g.en ? "<i>" + g.en + "</i>" : "") + "</span>", iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(map);
+      });
+
+      // 路线：底下一层奶白细线（全程），上面一层朱色（当天，选中时一段段"画"出来）
+      var segs = R.segments.map(function (s) {
+        var pts = smooth(s.path, 10), dash = s.transit ? "2 6" : s.bus ? "0.5 5" : null;
+        var base = L.polyline(pts, { pane: "route", interactive: false, color: CREAM, weight: s.transit ? 1 : 1.6, opacity: 0.8, dashArray: dash, lineCap: "round", lineJoin: "round" }).addTo(map);
+        var hi = L.polyline(pts, { pane: "routeHi", interactive: false, color: ACC, weight: s.transit ? 1.6 : 3.2, opacity: 0, dashArray: dash, lineCap: "round", lineJoin: "round" }).addTo(map);
+        // 看不见的粗线：方便鼠标指到细路线上，悬停显示是哪一天，点一下跳过去
+        var dd = s.days[0], capOf = function (d) { return String((R.captions || {})[d] || "").replace(/^D\d+\s*·\s*/, ""); };
+        var hit = L.polyline(pts, { pane: "route", color: "#000", opacity: 0, weight: 16, interactive: true, bubblingMouseEvents: false }).addTo(map);
+        hit.bindTooltip('<b>' + pad(dd) + '</b><span lang="zh-Hans">第' + zhNum(dd) + "日</span><span>" + esc(capOf(dd)) + "</span>", { sticky: true, direction: "top", offset: [0, -12], className: "route-tip", opacity: 1 });
+        var g = { s: s, base: base, hi: hi, dash: !!dash, on: false, hover: false };
+        hit.on("mouseover", function () { g.hover = true; paint(g); });
+        hit.on("mouseout", function () { g.hover = false; paint(g); });
+        hit.on("click", function () { jumpTo(dd); });
+        return g;
+      });
+      function paint(g) {
+        var all = !active;
+        if (g.hover && !g.on) { g.base.setStyle({ color: ACC, opacity: 0.9 }); return; }
+        g.base.setStyle({ color: CREAM, opacity: all ? 0.8 : g.on ? 0 : 0.14 });
+      }
+      map.createPane("badge"); map.getPane("badge").style.zIndex = 620;
+      var badges = R.segments.filter(function (s) { return s.badge; }).map(function (s) {
+        var d = s.days[0];
+        var m = L.marker([s.badge[1], s.badge[2]], { pane: "badge", keyboard: false, bubblingMouseEvents: false,
+          icon: L.divIcon({ className: "badge-icon", html: '<span class="badge">' + pad(d) + "</span>", iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(map);
+        m.on("click", function () { jumpTo(d); });
+        return { days: s.days, m: m };
+      });
+      // 标签互相压住时只留先出现的那个（全程视图里关西、关东两簇会挤成一团）；当天的标签本来就隐藏，不占位
+      function declutter() {
+        var kept = [];
+        badges.forEach(function (b) {
+          var el = b.m.getElement(), bx = el && el.querySelector(".badge");
+          if (!bx) return;
+          if (bx.classList.contains("cur")) { bx.classList.remove("hide"); return; }
+          var p = map.latLngToContainerPoint(b.m.getLatLng()), w = bx.offsetWidth || 26, h = bx.offsetHeight || 18;
+          var r = { l: p.x - w / 2 - 3, r: p.x + w / 2 + 3, t: p.y - h / 2 - 2, b: p.y + h / 2 + 2 };
+          var hit = kept.some(function (k) { return r.l < k.r && r.r > k.l && r.t < k.b && r.b > k.t; });
+          bx.classList.toggle("hide", hit);
+          if (!hit) kept.push(r);
+        });
+      }
+      map.on("zoomend", declutter);
+      var stops = R.stops.map(function (st) {
+        var parts = String(st.n).split(" "), zhN = parts[0], enN = st.e || parts.slice(1).join(" ");
+        var html = '<div class="stop pos-' + (st.pos || "r") + (st.minor ? " minor" : "") + '"><i class="dot"></i>' +
+          (st.noLabel ? "" : '<span class="lbl"><b>' + esc(zhN) + "</b>" + (enN ? "<em>" + esc(enN) + "</em>" : "") + "</span>") + "</div>";
+        var m = L.marker([st.lat, st.lon], { pane: "stop", keyboard: false, bubblingMouseEvents: false, icon: L.divIcon({ className: "stop-icon", html: html, iconSize: [1, 1], iconAnchor: [0, 0] }) }).addTo(map);
+        // 点地点：跳到去过这里的下一天（再点继续往后，循环）
+        m.on("click", function () {
+          var ds = (st.days || []).filter(function (d) { return DAYS[d - 1]; });
+          if (!ds.length) return;
+          var nx = ds.filter(function (d) { return d > (active || 0); })[0] || ds[0];
+          jumpTo(nx);
+        });
+        return { st: st, m: m };
+      });
+
+      function dayBounds(d) {
+        var pts = [];
+        segs.forEach(function (g) { if (g.s.days.indexOf(d) !== -1) pts = pts.concat(g.s.path); });
+        if (!pts.length) R.stops.forEach(function (st) { if (st.days && st.days.indexOf(d) !== -1) pts.push([st.lat, st.lon]); });
+        return pts.length ? L.latLngBounds(pts) : null;
+      }
+      function pads() {
+        return NARROW ? { paddingTopLeft: [56, 34], paddingBottomRight: [40, 104] }
+                      : { paddingTopLeft: [56, 150], paddingBottomRight: [64, 120] };
+      }
+
+      // 当天的路线：整天按同一个速度慢慢往前画，线头一个小圆点沿路走（往返的路，圆点会沿原路走回来）；
+      // 经过的地点到了才点亮。地图一缩放就停，直接显示完整的线。
+      map.createPane("trav"); map.getPane("trav").style.zIndex = 640; map.getPane("trav").style.pointerEvents = "none";
+      var trav = L.DomUtil.create("div", "trav", map.getPane("trav"));
+      var anim = 0, parts = [], drawnFor = null;
+      function lightStops(d) {   // d：圆点已经走过的长度；null = 全部点亮
+        stops.forEach(function (o) {
+          if (!o.lit || o.shown || (d != null && o.at > d)) return;
+          o.shown = true;
+          var el = o.m.getElement(), inner = el && el.querySelector(".stop"); if (inner) inner.classList.add("on");
+        });
+      }
+      function stopsAlong() {    // 每个要亮的地点：圆点第一次走到它附近（离线路最近处 + 14px 以内）时点亮，往返的起点不必等回程
+        stops.forEach(function (o) {
+          if (!o.lit) return;
+          var q = map.latLngToLayerPoint(o.m.getLatLng()), samples = [], best = 1e9;
+          parts.forEach(function (pp) {
+            for (var l = 0; l <= pp.len; l += 8) {
+              var pt = pp.p.getPointAtLength(l), dd = Math.hypot(pt.x - q.x, pt.y - q.y);
+              samples.push([pp.at + l, dd]); if (dd < best) best = dd;
+            }
+          });
+          o.at = 0;
+          for (var i = 0; i < samples.length; i++) if (samples[i][1] <= best + 14) { o.at = samples[i][0]; break; }
+        });
+      }
+      function stopDraw() {   // 换天时：停下，不补画（旧的那天马上要隐藏）
+        cancelAnimationFrame(anim); anim = 0;
+        parts.forEach(function (o) { o.p.style.strokeDasharray = ""; o.p.style.strokeDashoffset = ""; });
+        parts = []; trav.classList.remove("on");
+      }
+      function finishDraw() {  // 画完 / 被缩放打断：整条显示出来，地点全亮
+        cancelAnimationFrame(anim); anim = 0;
+        parts.forEach(function (o) { o.p.style.strokeDasharray = ""; o.p.style.strokeDashoffset = ""; o.g.hi.setStyle({ opacity: 1 }); });
+        parts = []; lightStops(null); trav.classList.remove("on");
+      }
+      function drawRoutes(noAnim) {
+        if (drawnFor === active) return;
+        drawnFor = active;
+        stopDraw();
+        segs.forEach(function (g) {
+          if (!g.on) return;
+          var p = g.hi._path;
+          if (p && p.getTotalLength) parts.push({ g: g, p: p, len: p.getTotalLength() });
+          else g.hi.setStyle({ opacity: 1 });
+        });
+        if (noAnim || REDUCED || !parts.length) { finishDraw(); return; }
+        var total = 0;
+        parts.forEach(function (o) {
+          o.at = total; total += o.len;
+          if (o.g.dash) o.g.hi.setStyle({ opacity: 0 });   // 虚线（巴士、夜巴）没法描边动画：圆点走到时淡入
+          else { o.p.style.strokeDasharray = o.len + " " + (o.len + 12); o.p.style.strokeDashoffset = o.len + 8; o.g.hi.setStyle({ opacity: 1 }); }
+        });
+        stopsAlong();
+        var dur = Math.max(4500, Math.min(9000, total / 0.24)), t0 = performance.now(), k = 0;
+        var pt0 = parts[0].p.getPointAtLength(0);
+        L.DomUtil.setPosition(trav, L.point(pt0.x, pt0.y));
+        trav.classList.add("on");
+        var frame = function (now) {
+          var t = Math.min(1, (now - t0) / dur), d = (0.5 - Math.cos(Math.PI * t) / 2) * total;
+          parts.forEach(function (o) {
+            var l = Math.max(0, Math.min(o.len, d - o.at));
+            if (o.g.dash) { if (l > 0 && !o.shown) { o.shown = true; o.g.hi.setStyle({ opacity: 1 }); } }
+            else o.p.style.strokeDashoffset = l > 0 ? o.len - l : o.len + 8;
+          });
+          while (k < parts.length - 1 && d > parts[k].at + parts[k].len) k++;
+          var o = parts[k], pt = o.p.getPointAtLength(Math.max(0, Math.min(o.len, d - o.at)));
+          L.DomUtil.setPosition(trav, L.point(pt.x, pt.y));
+          lightStops(d);
+          if (t < 1) anim = requestAnimationFrame(frame); else finishDraw();
+        };
+        anim = requestAnimationFrame(frame);
+      }
+      map.on("zoomstart", function () { if (anim) finishDraw(); });
+
+      // 右上：第几天 + 当天的路线概要；下面一排 01–15 可以直接跳
+      var daybar = $("daybar");
+      var allBtn = document.createElement("button"); allBtn.type = "button"; allBtn.className = "all"; allBtn.innerHTML = '<span lang="zh-Hans">全程</span>';
+      allBtn.onclick = function () { jumpTo(0); }; daybar.appendChild(allBtn);
+      DAYS.forEach(function (x) {
+        var bt = document.createElement("button"); bt.type = "button"; bt.textContent = pad(x.n); bt.dataset.day = x.n;
+        bt.setAttribute("aria-label", "Day " + x.n + " 第" + zhNum(x.n) + "日");
+        bt.onclick = function () { jumpTo(x.n); }; daybar.appendChild(bt);
+      });
+      function jumpTo(d) {
+        var el = d ? $("day-" + d) : $("journey");   // 全程：对齐整段的顶边，标题不钻到左上角的印章底下
+        if (el) el.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+      }
+      function hud(d) {
+        var n = $("hud-n"), t = $("hud-t");
+        if (!d) {
+          n.className = "n zh"; n.textContent = "全程";
+          t.innerHTML = '<span lang="zh-Hans">' + DAYS.length + " 天" + (stats[1] ? " · " + esc(stats[1][0]) + " 公里" : "") + "</span><span>" + esc(C.dates) + "</span>";
+        } else {
+          var cap = String((R.captions || {})[d] || "").replace(/^D\d+\s*·\s*/, ""), w = weekday(DAYS[d - 1].d.date);
+          n.className = "n"; n.textContent = pad(d);
+          t.innerHTML = '<span lang="zh-Hans" style="color:var(--ink);font-size:15px">' + esc(cap || DAYS[d - 1].d.zh) + "</span><span>" + esc(DAYS[d - 1].d.date) + " · " + w[0] + "</span>";
+        }
+        [n, t].forEach(function (el) { el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap"); });
+        [].forEach.call(daybar.children, function (bt) { bt.classList.toggle("on", (+bt.dataset.day || 0) === d); });
+      }
+
+      var active = null, camTimer = 0;
+      function setDay(d, instant) {
+        d = d || 0;
+        if (d === active) return;
+        active = d;
+        stopDraw();
+        var all = !d;
+        host.classList.toggle("overview", all);
+        var ends = [];
+        segs.forEach(function (g) {
+          g.on = !all && g.s.days.indexOf(d) !== -1;
+          if (g.on && !g.s.transit) ends.push(g.s.path[0], g.s.path[g.s.path.length - 1]);
+          g.hover = false; paint(g);
+          if (!g.on) g.hi.setStyle({ opacity: 0 });
+        });
+        if (!all) segs.forEach(function (g) { if (g.on && !g.dash) g.hi.setStyle({ opacity: 0 }); });
+        stops.forEach(function (o) {
+          var el = o.m.getElement(), inner = el && el.querySelector(".stop");
+          var on = !all && ((!!o.st.days && o.st.days.indexOf(d) !== -1) || ends.some(function (p) { return Math.abs(p[0] - o.st.lat) < 0.04 && Math.abs(p[1] - o.st.lon) < 0.05; }));
+          o.lit = on; o.shown = false;   // 亮不亮先记下，等画线的圆点走到再点亮
+          if (inner) inner.classList.remove("on");
+        });
+        badges.forEach(function (b) { var el = b.m.getElement(), bx = el && el.querySelector(".badge"); if (bx) bx.classList.toggle("cur", !all && b.days.indexOf(d) !== -1); });
+        declutter();
+        hud(d);
+        // 镜头：快速滚过好几天时只飞最后停下的那天
+        clearTimeout(camTimer);
+        var run = function () {
+          var bb = all ? L.latLngBounds(R.bounds) : dayBounds(d);
+          if (!bb) { drawRoutes(); return; }
+          var o = pads(); if (!all) o.maxZoom = Math.min(R.maxZoom || 12, 11.4);
+          if (instant || REDUCED) { map.fitBounds(bb, o); drawRoutes(true); return; }
+          var my = active, done = false;
+          var fin = function () { if (done || my !== active) return; done = true; drawRoutes(); };
+          map.once("moveend", fin); setTimeout(fin, 1700);
+          map.flyToBounds(bb, Object.assign(o, { duration: 1.05, easeLinearity: 0.2 }));
+        };
+        drawnFor = null;
+        if (instant) run(); else camTimer = setTimeout(run, 120);
+      }
+
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(function () {
+          if (!host.clientWidth || !host.clientHeight) return;
+          host.classList.toggle("compact", host.clientWidth < 560);
+          map.invalidateSize(false);
+          var d = active; active = null; setDay(d, true);
+        }).observe(host);
+      }
+      mapApi = { setDay: setDay, map: map };
+      setDay(activeDay > 0 ? activeDay : 0, true);
+    })();
+
+    // ================= 照片的悬停浮层（液态玻璃），每天的照片块和全部照片共用 =================
+    var CAN_HOVER = matchMedia("(hover: hover) and (min-width: 761px)").matches;
+    var dim = $("dim"), lenses = [].slice.call(document.querySelectorAll(".lens")), li = 0, curLens = null;
+    var REST = 130, GAP_AFTER_CLOSE = 280, JITTER = 7, RIM = 8;
+    var openTile = null, restTimer = 0, closedAt = 0;
+    lenses.forEach(function (el) {
+      el.addEventListener("transitionend", function (e) { if (e.target === el && e.propertyName === "transform" && !el.classList.contains("on")) el.classList.remove("show"); });
+      // 点开的浮层：再点一下 → 从浮层里飞进看图页
+      el.addEventListener("click", function () { var a = el._tile; if (a && openTile === a) enter(a); });
+      el.addEventListener("mousedown", function (e) { e.preventDefault(); });   // 不抢焦点
+    });
+    function enter(a) {
+      flyFrom = srcOf(a); originBox = a.parentNode;
+      closeLens(!!flyFrom.lens);
+      location.hash = a.hash;
+    }
+    function place(el, x, y, sc) { el.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) scale(" + sc.toFixed(5) + ")"; }
+    function onTile(el, a) {
+      var r = a.getBoundingClientRect(), pw = el._pw, ph = el._ph, sc = Math.max(r.width / pw, r.height / ph);
+      place(el, r.left + scrollX + (r.width - pw * sc) / 2 - RIM * sc, r.top + scrollY + (r.height - ph * sc) / 2 - RIM * sc, sc);
+    }
+    function openLens(a, tap) {
+      if (!CAN_HOVER || openTile === a) return;
+      clearTimeout(restTimer);
+      if (openTile) closeLens();
+      li = 1 - li; var el = lenses[li], band = el.querySelector(".band"), pic = el.querySelector(".pic"), img = pic.querySelector("img");
+      var p = a._p, r = a.getBoundingClientRect(), g = a.parentNode.getBoundingClientRect();
+      // 点出来的（地图那一段）：更大，可以盖到地图上，限制在整个窗口里；悬停的（全部照片）：限制在网格里
+      if (tap) g = { left: 24, right: innerWidth - 24, width: innerWidth - 48 };
+      var ph = tap ? Math.min(innerHeight * 0.74, 680) : Math.min(Math.max(r.height * 2.4, 280), innerHeight * 0.56, 460), pw = ph * p.w / p.h;
+      var maxW = tap ? Math.min(innerWidth * 0.62, 980) : Math.max(g.width * 0.8, 360);
+      if (pw > maxW) { pw = maxW; ph = pw * p.h / p.w; }
+      var w = pw + 2 * RIM;
+      band.querySelector(".l2").innerHTML = "<span lang=zh-Hans>" + esc(p.cap[1]) + "</span><span class=en>" + esc(p.cap[0]) + "</span><span class=go lang=zh-Hans>再点一下 · 翻看这一天 →</span>";
+      el.classList.toggle("tap", !!tap);
+      el.style.width = w + "px";
+      var h = RIM + ph + band.offsetHeight;
+      el._pw = pw; el._ph = ph; el._tile = a;
+      pic.style.left = RIM + "px"; pic.style.top = RIM + "px"; pic.style.width = pw + "px"; pic.style.height = ph + "px";
+      var cx = Math.max(g.left + w / 2, Math.min(g.right - w / 2, r.left + r.width / 2));
+      var cy = Math.max(16 + h / 2, Math.min(innerHeight - 16 - h / 2, r.top + r.height / 2));
+      el.style.height = h + "px";
+      img.src = p.src; el.querySelector(".rim").src = p.src;
+      openTile = a; curLens = el;
+      var go = function () {
+        if (openTile !== a || curLens !== el || flying) return;
+        lenses.forEach(function (o) { if (o !== el && !o.classList.contains("on")) o.classList.remove("show"); });
+        el.classList.add("snap"); el.classList.remove("on"); el.classList.add("show"); onTile(el, a);
+        void el.offsetWidth;
+        el.classList.remove("snap"); el.classList.add("on");
+        place(el, cx - w / 2 + scrollX, cy - h / 2 + scrollY, 1);
+        dim.classList.add("on");
+      };
+      if (img.decode) img.decode().then(go, go); else go();
+    }
+    function closeLens(instant) {
+      clearTimeout(restTimer);
+      if (!openTile) return;
+      var el = curLens;
+      if (el && instant) { el.classList.add("snap"); el.classList.remove("on"); el.classList.remove("show"); void el.offsetWidth; el.classList.remove("snap"); }
+      else if (el && el.classList.contains("on")) { el.classList.remove("on"); onTile(el, el._tile); }
+      dim.classList.remove("on");
+      openTile = null; curLens = null; closedAt = performance.now();
+    }
+    var flyFrom = null, flying = false;
+    function srcOf(a) {
+      var el = curLens, o = { key: a.hash, src: a._p.src, tile: a, t: performance.now(), lens: false, r: 0 };
+      if (openTile === a && el && el.classList.contains("on")) { o.rect = el.querySelector(".pic").getBoundingClientRect(); o.r = 10 * o.rect.width / el._pw; o.lens = true; }
+      else o.rect = a.getBoundingClientRect();
+      return o;
+    }
+    var restX = -99, restY = -99, restTile = null, originBox = null;
+    function bindTiles(box, tap) {
+      box.addEventListener("focusin", function (e) { var a = e.target.closest("a"); if (!tap && a && a.matches(":focus-visible")) openLens(a); });
+      box.addEventListener("mousemove", function (e) {
+        if (tap || !CAN_HOVER || flying) return;
+        var a = e.target.closest("a");
+        if (openTile) { if (a && a !== openTile) closeLens(); else return; }
+        if (!a) return;
+        if (a === restTile && Math.abs(e.clientX - restX) < JITTER && Math.abs(e.clientY - restY) < JITTER) return;
+        restTile = a; restX = e.clientX; restY = e.clientY;
+        clearTimeout(restTimer);
+        var wait = Math.max(REST, GAP_AFTER_CLOSE - (performance.now() - closedAt));
+        restTimer = setTimeout(function () { openLens(a); }, wait);
+      });
+      box.addEventListener("mouseleave", function () { if (!tap) { closeLens(); restTile = null; } });
+      box.addEventListener("click", function (e) {
+        var a = e.target.closest("a");
+        if (tap && a && CAN_HOVER && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+          e.preventDefault();
+          if (openTile === a && curLens && curLens.classList.contains("on")) enter(a);   // 浮层开着又点了这张
+          else { if (openTile) closeLens(); openLens(a, true); }
+          return;
+        }
+        flyFrom = a && !e.metaKey && !e.ctrlKey && !e.shiftKey ? srcOf(a) : null;
+        originBox = box;
+        closeLens(!!(flyFrom && flyFrom.lens));
+      });
+      // 失焦收起只管键盘：点开的浮层被鼠标点到时焦点会落空（relatedTarget 为 null），那次不能收
+      box.addEventListener("focusout", function (e) {
+        if (box.contains(e.relatedTarget)) return;
+        if (curLens && curLens.classList.contains("tap") && performance.now() - pointerAt < 600) return;   // 鼠标点的，交给下面的"点别处收起"
+        closeLens();
+      });
+    }
+    addEventListener("scroll", function () { if (openTile) closeLens(); else clearTimeout(restTimer); }, { passive: true });
+    // 点开的浮层：点别处 / Esc 收起
+    var pointerAt = -1e9;
+    addEventListener("pointerdown", function () { pointerAt = performance.now(); }, true);
+    // 捕获阶段拦下：蒙着暗层时点别处只负责收起，不顺带点到底下的地图 / 日期条
+    document.addEventListener("click", function (e) {
+      if (!openTile || !curLens || !curLens.classList.contains("tap")) return;
+      if (e.target.closest(".lens") || e.target.closest(".day-tiles a")) return;
+      e.preventDefault(); e.stopPropagation();
+      closeLens();
+    }, true);
+    addEventListener("keydown", function (e) { if (e.key === "Escape" && openTile && !viewer.classList.contains("open")) closeLens(); });
+
+    // ================= 看图页（引擎与浅色小样相同） =================
+    var viewer = $("viewer"), track = $("track"), strip = $("strip"), slides = [], thumbs = [], cur = 0, curDay = 0, openedDay = 0;
+    var rail = document.createElement("div"); rail.className = "rail"; track.appendChild(rail);
+    function glue(t) { return t.replace(/ · /g, "&nbsp;· "); }
+    (function () {
+      function svg(dir, size) {
+        var d = dir < 0 ? "M19 10.5 13.5 16l5.5 5.5" : "M13 10.5 18.5 16 13 21.5";
+        return 'url("data:image/svg+xml,' + encodeURIComponent(
+          "<svg xmlns='http://www.w3.org/2000/svg' width='" + size + "' height='" + size + "' viewBox='0 0 32 32'>" +
+          "<circle cx='16' cy='16' r='13.5' fill='rgba(28,26,23,0.74)' stroke='rgba(255,255,255,0.9)' stroke-width='1'/>" +
+          "<path d='" + d + "' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") + '")';
+      }
+      var hi = window.CSS && CSS.supports("cursor", "-webkit-image-set(url(x.png) 1x) 16 16, auto");
+      [[-1, "--cur-l", "w-resize"], [1, "--cur-r", "e-resize"]].forEach(function (c) {
+        viewer.style.setProperty(c[1], (hi ? "-webkit-image-set(" + svg(c[0], 32) + " 1x, " + svg(c[0], 64) + " 2x)" : svg(c[0], 32)) + " 16 16, " + c[2]);
+      });
+    })();
+
+    function buildDay(n) {
+      var x = DAYS[n - 1], nx = DAYS[n];
+      curDay = n; rail.innerHTML = "";
+      var t = document.createElement("div");
+      t.className = "slide text";
+      t.innerHTML =
+        '<p class="eyebrow"><span lang="zh-Hans">第' + zhNum(n) + '日</span> · Day ' + pad(n) + " · " + x.d.date + "</p>" +
+        '<h2><span lang="zh-Hans">' + glue(esc(x.d.zh)) + '</span><span class="en">' + glue(esc(x.d.en)) + "</span></h2>" +
+        '<p class="note"><span lang="zh-Hans">' + esc(x.d.noteZh) + '</span><span class="en">' + esc(x.d.noteEn) + "</span></p>" +
+        '<p class="hint"><span lang="zh-Hans">' + zhNum(x.photos.length) + "张照片</span> · " + x.photos.length + " photographs →</p>";
+      rail.appendChild(t);
+      x.photos.forEach(function (p) {
+        var f = document.createElement("figure");
+        f.className = "slide ph"; f.style.setProperty("--ar", p.w + "/" + p.h); f.style.setProperty("--arn", (p.w / p.h).toFixed(4));
+        var fr = document.createElement("div"); fr.className = "frame";
+        var img = new Image(); img.alt = p.cap[0]; img.decoding = "async"; img.loading = "eager"; img.draggable = false;
+        img.onload = function () { img.classList.add("ok"); };
+        img.src = p.src; fr.appendChild(img); f.appendChild(fr);
+        var fc = document.createElement("figcaption");
+        fc.innerHTML = '<span lang="zh-Hans">' + esc(p.cap[1]) + '</span><span class="en">' + esc(p.cap[0]) + "</span>";
+        f.appendChild(fc); rail.appendChild(f);
+      });
+      if (nx) {
+        var e = document.createElement("a");
+        e.className = "slide next"; e.href = "#d" + (n + 1);
+        e.innerHTML = '<p class="eyebrow"><span lang="zh-Hans">下一日</span> · Day ' + pad(n + 1) + '</p><p class="t"><span lang="zh-Hans">' + esc(nx.d.zh) + '</span><span class="en">' + esc(nx.d.en) + '</span></p><p class="go"><span lang="zh-Hans">继续</span> Continue →</p>';
+        rail.appendChild(e);
+      }
+      slides = [].slice.call(rail.querySelectorAll(".slide"));
+      slides.forEach(function (s, i) {
+        s.addEventListener("click", function (ev) {
+          if (moved) { ev.preventDefault(); return; }
+          if (s.classList.contains("next") && s.classList.contains("cur")) return;
+          ev.preventDefault();
+          if (i !== cur) go(i); else if (s.classList.contains("ph")) go(i + 1);
+        });
+      });
+      strip.innerHTML = ""; thumbs = [];
+      function add(el, i, label) { el.type = "button"; el.setAttribute("aria-label", label); el.addEventListener("click", function () { go(i); }); strip.appendChild(el); thumbs[i] = el; }
+      var lb = document.createElement("button"); lb.className = "lb"; lb.innerHTML = '<span lang="zh-Hans">小记</span>'; add(lb, 0, "小记 Notes");
+      x.photos.forEach(function (p, i) {
+        var bt = document.createElement("button"); bt.className = "th"; bt.title = p.cap[1];
+        bt.style.setProperty("--arn", (p.w / p.h).toFixed(4));
+        var im = new Image(); im.alt = ""; im.decoding = "async"; im.draggable = false; im.src = p.src; bt.appendChild(im);
+        add(bt, i + 1, p.cap[1] + " " + p.cap[0]);
+      });
+      if (nx) { var nb = document.createElement("button"); nb.className = "lb"; nb.innerHTML = '<span lang="zh-Hans">下一日</span>'; add(nb, slides.length - 1, "下一日 Next day"); }
+      var ind = document.createElement("i"); ind.className = "ind"; ind._fresh = true; strip.appendChild(ind);
+      $("v-run-a").innerHTML = '<span lang="zh-Hans">' + esc(chapterName) + "</span> " + esc(C.en) + ' · <span lang="zh-Hans">第' + zhNum(n) + "日</span> Day " + pad(n);
+    }
+    var TAU = 150;
+    var x = 0, tx = 0, rafId = 0, lastT = 0, dragging = false, moved = false, tw = null;
+    function bezier(x1, y1, x2, y2) {
+      function c(a1, a2, t) { return ((1 - 3 * a2 + 3 * a1) * t + (3 * a2 - 6 * a1)) * t * t + 3 * a1 * t; }
+      function d(a1, a2, t) { return 3 * (1 - 3 * a2 + 3 * a1) * t * t + 2 * (3 * a2 - 6 * a1) * t + 3 * a1; }
+      return function (p) {
+        if (p <= 0) return 0; if (p >= 1) return 1;
+        var t = p;
+        for (var k = 0; k < 8; k++) { var e = c(x1, x2, t) - p, s = d(x1, x2, t); if (Math.abs(e) < 1e-5 || !s) break; t -= e / s; }
+        return c(y1, y2, Math.max(0, Math.min(1, t)));
+      };
+    }
+    var EASE_JUMP = bezier(0.33, 0, 0.18, 1), EASE_RETARGET = bezier(0.2, 0.5, 0.18, 1);
+    function lim() { return Math.min(0, track.clientWidth - rail.offsetWidth); }
+    function posOf(i) { var s = slides[i], c = track.clientWidth / 2 - (s.offsetLeft + s.offsetWidth / 2); return Math.max(lim(), Math.min(0, c)); }
+    function render() { rail.style.transform = "translate3d(" + x.toFixed(2) + "px,0,0)"; }
+    function frame(t) {
+      var dt = lastT ? Math.min(50, t - lastT) : 16; lastT = t;
+      if (tw && !dragging) {
+        if (!tw.t0) tw.t0 = t;
+        var p = Math.min(1, (t - tw.t0) / tw.d);
+        x = tw.from + (tw.to - tw.from) * tw.e(p);
+        if (p >= 1) { tw = null; x = tx; }
+      } else if (!dragging) x += (tx - x) * (1 - Math.exp(-dt / TAU));
+      render();
+      if (dragging || tw || Math.abs(tx - x) > 0.25) rafId = requestAnimationFrame(frame);
+      else { x = tx; render(); rafId = 0; lastT = 0; }
+    }
+    function kick() { if (!rafId) { lastT = 0; rafId = requestAnimationFrame(frame); } }
+    function go(i, instant) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      var to = posOf(i), moving = !!rafId && Math.abs(tx - x) > 2;
+      var far = cur >= 0 && Math.abs(i - cur) > 1 && Math.abs(to - x) > 2;
+      tx = to;
+      if (instant || REDUCED) { tw = null; x = tx; render(); }
+      else if (far) { tw = { from: x, to: to, t0: 0, d: Math.min(1100, 620 + Math.abs(to - x) * 0.08), e: moving ? EASE_RETARGET : EASE_JUMP }; kick(); }
+      else { tw = null; kick(); }
+      mark(i);
+    }
+    function nearest(pos) { var best = 0, d = 1e9; slides.forEach(function (s, i) { var dd = Math.abs(posOf(i) - pos); if (dd < d) { d = dd; best = i; } }); return best; }
+    function moveInd(i) {
+      var ind = strip.querySelector(".ind"), bt = thumbs[i];
+      if (!ind) return;
+      if (!bt || !bt.offsetWidth) { ind.style.opacity = 0; return; }
+      if (ind._fresh) ind.style.transition = "none";
+      ind.style.opacity = 1;
+      ind.style.transform = "translateX(" + bt.offsetLeft + "px) scaleX(" + bt.offsetWidth + ")";
+      if (ind._fresh) { void ind.offsetWidth; ind.style.transition = ""; ind._fresh = false; }
+    }
+    function mark(i) {
+      if (i === cur && slides[i] && slides[i].classList.contains("cur")) return;
+      cur = i;
+      slides.forEach(function (s, j) { s.classList.toggle("cur", j === i); s.classList.toggle("bef", j < i); s.classList.toggle("aft", j > i); });
+      thumbs.forEach(function (bt, j) { if (bt) bt.classList.toggle("on", j === i); });
+      moveInd(i);
+      var nph = DAYS[curDay - 1].photos.length, s = slides[i];
+      $("v-run-b").textContent = s.classList.contains("ph") ? "" : s.classList.contains("next") ? "下一日 Next" : "小记 Notes";
+      $("count").textContent = s.classList.contains("ph") ? i + " / " + nph : s.classList.contains("text") ? "0 / " + nph : nph + " / " + nph;
+      $("prev").disabled = i === 0; $("next").disabled = i === slides.length - 1;
+      history.replaceState(null, "", location.pathname + location.search + "#d" + curDay + (i && s.classList.contains("ph") ? "-" + i : ""));
+    }
+    var startX = 0, startPos = 0, samples = [], pid = null;
+    track.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      dragging = true; moved = false; pid = e.pointerId; tw = null;
+      startX = e.clientX; startPos = x; tx = x; samples = [[performance.now(), e.clientX]];
+      kick();
+    });
+    addEventListener("pointermove", function (e) {
+      if (!dragging || e.pointerId !== pid) return;
+      var dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add("dragging"); try { track.setPointerCapture(pid); } catch (_) {} }
+      if (!moved) return;
+      var nx = startPos + dx, lo = lim();
+      if (nx > 0) nx = nx * 0.35; else if (nx < lo) nx = lo + (nx - lo) * 0.35;
+      x = tx = nx;
+      samples.push([performance.now(), e.clientX]); if (samples.length > 6) samples.shift();
+    });
+    function endDrag(e) {
+      if (!dragging || (e && e.pointerId !== pid)) return;
+      dragging = false; track.classList.remove("dragging");
+      if (!moved) { tx = posOf(cur); kick(); return; }
+      var a = samples[0], bb = samples[samples.length - 1];
+      var v = bb && a && bb[0] - a[0] > 0 ? (bb[1] - a[1]) / (bb[0] - a[0]) : 0;
+      var target = nearest(x + v * 220);
+      if (target === cur && Math.abs(x - posOf(cur)) > 40) target = cur + (x < posOf(cur) ? 1 : -1);
+      cur = -1; go(target);
+      setTimeout(function () { moved = false; }, 0);
+    }
+    addEventListener("pointerup", endDrag);
+    addEventListener("pointercancel", endDrag);
+    track.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    var wheelLocked = false, wheelTimer = 0, lastMag = 0;
+    track.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (e.deltaMode === 1) d *= 16;
+      var mag = Math.abs(d);
+      clearTimeout(wheelTimer); wheelTimer = setTimeout(function () { wheelLocked = false; lastMag = 0; }, 180);
+      if (wheelLocked && mag > lastMag * 2.2 && mag > 30) wheelLocked = false;
+      lastMag = mag;
+      if (wheelLocked || mag < 3) return;
+      wheelLocked = true; go(cur + (d > 0 ? 1 : -1));
+    }, { passive: false });
+    $("prev").onclick = function () { go(cur - 1); };
+    $("next").onclick = function () { go(cur + 1); };
+
+    function flyImg(o) {
+      var A = o.from, B = o.to, big = B.width * B.height >= A.width * A.height ? B : A;
+      var f = document.createElement("div"); f.className = "flyer" + (o.back ? " back" : "") + (o.lift ? " lift" : "");
+      f.innerHTML = '<div class="sh"></div><div class="clip"></div>';
+      var clip = f.lastChild, im = new Image(); im.alt = ""; im.src = o.src; clip.appendChild(im);
+      f.style.left = big.left + "px"; f.style.top = big.top + "px"; f.style.width = big.width + "px"; f.style.height = big.height + "px";
+      function at(r, rad) {
+        var sx = r.width / big.width, sy = r.height / big.height;
+        f.style.transform = "translate3d(" + (r.left - big.left).toFixed(2) + "px," + (r.top - big.top).toFixed(2) + "px,0) scale(" + sx.toFixed(5) + "," + sy.toFixed(5) + ")";
+        clip.style.borderRadius = (rad / sx).toFixed(2) + "px";
+      }
+      var done = false;
+      function end() { if (done) return; done = true; flying = false; if (o.onEnd) o.onEnd(); f.remove(); }
+      function start() {
+        at(A, o.r0 || 0); document.body.appendChild(f);
+        if (o.onStart) o.onStart();
+        void f.offsetWidth;
+        f.classList.add("go"); at(B, o.r1 || 0);
+        f.addEventListener("transitionend", function (e) { if (e.target === f && e.propertyName === "transform") end(); });
+        setTimeout(end, 1500);
+      }
+      flying = true;
+      if (im.decode) im.decode().then(start, start); else start();
+    }
+    function inView(r) { return r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; }
+
+    // 关闭：回到打开前的位置；看的过程中翻到了别的一天，就回到那一天（地图也跟过去）。看得见原照片就飞回去
+    var savedY = 0;
+    function closeHere() {
+      var s = slides[cur], back = null;
+      if (!REDUCED && s && s.classList.contains("ph") && viewer.classList.contains("open")) {
+        var fr = s.querySelector(".frame");
+        back = { fr: fr, rect: fr.getBoundingClientRect(), key: "#d" + curDay + "-" + cur, src: DAYS[curDay - 1].photos[cur - 1].src };
+      }
+      history.pushState(null, "", location.pathname + location.search);
+      viewer.classList.remove("open"); document.body.classList.remove("lock");
+      if (curDay === openedDay) scrollTo(0, savedY);
+      else { var dayEl = $("day-" + curDay); if (dayEl) { dayEl.scrollIntoView({ block: "start" }); originBox = dayEl.querySelector(".tiles"); } }
+      if (!back) return;
+      var sel = 'a[href="' + back.key + '"]', tile = originBox && originBox.querySelector(sel);
+      if (!tile || !inView(tile.getBoundingClientRect())) tile = [].slice.call(document.querySelectorAll(".tiles " + sel)).filter(function (t) { return inView(t.getBoundingClientRect()); })[0];
+      if (!tile) return;
+      var r = tile.getBoundingClientRect(), ti = tile.querySelector("img");
+      closeLens(true);
+      flyImg({ src: back.src, from: back.rect, to: r, back: true,
+        onStart: function () { back.fr.style.visibility = "hidden"; ti.style.visibility = "hidden"; },
+        onEnd: function () { ti.style.visibility = ""; back.fr.style.visibility = ""; } });
+    }
+    $("v-close").onclick = closeHere;
+
+    function openViewer(n, k) {
+      var wasOpen = viewer.classList.contains("open");
+      if (!wasOpen) { savedY = scrollY; openedDay = n; }
+      if (curDay !== n || !slides.length) buildDay(n);
+      k = k || 0;
+      var f = flyFrom; flyFrom = null;
+      var fly = !wasOpen && !REDUCED && f && f.key === "#d" + n + "-" + k && performance.now() - f.t < 2000 && slides[k] && slides[k].classList.contains("ph");
+      viewer.classList.toggle("fly", !!fly);
+      viewer.classList.add("open"); document.body.classList.add("lock");
+      cur = -1; go(k, true);
+      if (!fly) return;
+      var fr = slides[k].querySelector(".frame"), im = fr.querySelector("img"), ti = f.tile.querySelector("img");
+      fr.style.visibility = "hidden";
+      flyImg({ src: f.src, from: f.rect, to: fr.getBoundingClientRect(), r0: f.r, lift: f.lens,
+        onStart: function () { ti.style.visibility = "hidden"; },
+        onEnd: function () {
+          im.style.transition = "none"; im.classList.add("ok"); fr.style.visibility = "";
+          void im.offsetWidth; im.style.transition = "";
+          ti.style.visibility = ""; viewer.classList.remove("fly");
+        } });
+    }
+
+    function route() {
+      var h = location.hash, m = h.match(/^#d(\d+)(?:-(\d+))?$/);
+      if (m && DAYS[+m[1] - 1]) { openViewer(+m[1], m[2] ? +m[2] : 0); return; }
+      viewer.classList.remove("open"); document.body.classList.remove("lock");
+      var target = h && document.querySelector(h);
+      if (target) target.scrollIntoView({ behavior: "auto" });
+    }
+    addEventListener("hashchange", route);
+    addEventListener("keydown", function (e) {
+      if (!viewer.classList.contains("open")) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
+      else if (e.key === "Home") { e.preventDefault(); go(0); }
+      else if (e.key === "End") { e.preventDefault(); go(slides.length - 1); }
+      else if (e.key === "Escape") closeHere();
+    });
+    addEventListener("resize", function () { if (viewer.classList.contains("open")) { var c = cur; cur = -1; go(c, true); } });
+    route();
+  }
+
+  // 按网址里的 ?c= 载入哪一章（默认日本）：章节目录 → 照片尺寸 → 章节内容 → 地图配置，按顺序
+  (function () {
+    var c = (new URLSearchParams(location.search).get("c") || "japan").replace(/[^a-z]/g, "");
+    var files = ["data/chapters.js", "data/" + c + "-photos.js", "data/" + c + ".js", "data/" + c + "-map.js"];
+    (function next(i) {
+      if (i === files.length) { boot(); return; }
+      var s = document.createElement("script"); s.src = files[i];
+      s.onload = s.onerror = function () { next(i + 1); };
+      document.body.appendChild(s);
+    })(0);
+  })();
+  </script>
+</body>
+</html>

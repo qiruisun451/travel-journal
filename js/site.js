@@ -138,16 +138,29 @@
     if (fit.length >= 2) pool = fit;
 
     var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var SECONDS = 6, cur = -1, timer = null;
+    var SECONDS = 6, cur = -1, timer = null, want = -1;
+    var n = pool.length;
 
+    // 从随机的一张开始，之后按顺序往后放；左右箭头、方向键、左右滑动都能手动切换
     var imgs = pool.map(function (p, i) {
       var img = h("img", { class: "hero-slide", alt: "", decoding: "async" });
       stage.appendChild(img);
-      var b = h("button", { class: "hero-dot", type: "button", "aria-label": (i + 1) + " / " + pool.length + " · " + p.zh, "aria-pressed": "false" }, h("span"));
-      b.addEventListener("click", function () { show(i); restart(); });
+      var b = h("button", { class: "hero-dot", type: "button", "aria-label": (i + 1) + " / " + n + " · " + p.zh, "aria-pressed": "false" }, h("span"));
+      b.addEventListener("click", function () { go(i); });
       dots.appendChild(b);
       return img;
     });
+
+    // 左右箭头放在首屏两侧、垂直居中
+    if (n > 1) {
+      var heroBox = stage.closest(".hero") || stage.parentNode;
+      var prevBtn = h("button", { class: "hero-arrow prev", type: "button", "aria-label": "Previous photo 上一张", text: "←" });
+      var nextBtn = h("button", { class: "hero-arrow next", type: "button", "aria-label": "Next photo 下一张", text: "→" });
+      prevBtn.addEventListener("click", function () { step(-1); });
+      nextBtn.addEventListener("click", function () { step(1); });
+      heroBox.appendChild(prevBtn);
+      heroBox.appendChild(nextBtn);
+    }
 
     function load(i, then) {
       var img = imgs[i];
@@ -160,7 +173,9 @@
       if (!img.getAttribute("src")) img.src = heroSrc(pool[i].src);
     }
     function show(i) {
+      want = i;  // 连点时只显示最后点到的那张
       load(i, function () {
+        if (want !== i) return;
         if (cur >= 0) imgs[cur].classList.remove("on");
         imgs[i].classList.add("on");
         Array.prototype.forEach.call(dots.children, function (b, j) {
@@ -171,30 +186,56 @@
         cap.href = p.href;
         cap.textContent = "";
         cap.appendChild(h("span", { class: "hero-kicker", text: p.kicker }));
-        cap.appendChild(h("span", { class: "hero-en", text: p.en }));
         cap.appendChild(h("span", { class: "hero-zh", lang: "zh-Hans", text: p.zh }));
+        cap.appendChild(h("span", { class: "hero-en", text: p.en }));
         cur = i;
-        load(pick()); // 预先加载下一张候选，切换时不闪
+        // 预先加载前后两张，手动切换时不闪
+        load((i + 1) % n);
+        load((i - 1 + n) % n);
       });
     }
-    var upcoming = null;
-    function pick() {
-      if (pool.length < 2) return 0;
-      var j = cur;
-      while (j === cur) j = Math.floor(Math.random() * pool.length);
-      upcoming = j;
-      return j;
-    }
-    function next() {
-      if (document.hidden) return;
-      show(upcoming != null && upcoming !== cur ? upcoming : pick());
-    }
+    function go(i) { show(i); restart(); }
+    function step(d) { go((((want < 0 ? cur : want) + d) % n + n) % n); }
     function restart() {
       clearInterval(timer);
-      if (!still && pool.length > 1) timer = setInterval(next, SECONDS * 1000);
+      if (!still && n > 1) timer = setInterval(function () { if (!document.hidden) step(1); }, SECONDS * 1000);
     }
 
-    show(Math.floor(Math.random() * pool.length));
+    if (n > 1) {
+      var heroEl = stage.closest(".hero") || stage.parentNode;
+      // 键盘：首屏还在视线里时，← → 切换
+      document.addEventListener("keydown", function (e) {
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || "")) return;
+        if (heroEl.getBoundingClientRect().bottom < window.innerHeight * 0.5) return;
+        e.preventDefault();
+        step(e.key === "ArrowLeft" ? -1 : 1);
+      });
+      // 手机：左右滑动（明显偏水平才算，不影响上下滚动）
+      var sx = 0, sy = 0, touching = false;
+      heroEl.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) { touching = false; return; }
+        touching = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      }, { passive: true });
+      heroEl.addEventListener("touchend", function (e) {
+        if (!touching) return;
+        touching = false;
+        var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+      }, { passive: true });
+      // 触控板：两指左右划（每次手势只切一张）
+      var wheelLock = 0;
+      heroEl.addEventListener("wheel", function (e) {
+        if (Math.abs(e.deltaX) < 30 || Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.5) return;
+        var now = Date.now();
+        if (now < wheelLock) { wheelLock = now + 400; return; }
+        wheelLock = now + 400;
+        step(e.deltaX > 0 ? 1 : -1);
+      }, { passive: true });
+    }
+
+    show(Math.floor(Math.random() * n));
     restart();
   }
 
@@ -240,7 +281,8 @@
       var head = h("header", { class: "day-head" },
         h("p", { class: "label day-meta" }, h("span", { text: dayLabel }),
           count ? h("span", { class: "day-count", text: "01 / " + pad(count) }) : null),
-        h("h3", null, d.en, zh(d.zh)));
+        // 中文在上、是主标题；英文地名在下、做小字
+        h("h3", null, h("span", { class: "t-zh", lang: "zh-Hans", text: d.zh }), h("span", { class: "t-en", text: d.en })));
       var panel = h("div", { class: "day-panel" }, head);
       if (count) {
         var strip = h("div", { class: "strip" });
@@ -254,8 +296,8 @@
           strip.appendChild(h("figure", { class: "pf " + (land ? "land" : "port") }, frame,
             h("figcaption", null,
               h("span", { class: "pday", text: dayLabel }),
-              cap ? h("span", { class: "pen", text: cap[0] }) : null,
-              cap ? h("span", { class: "pzh", lang: "zh-Hans", text: cap[1] }) : null)));
+              cap ? h("span", { class: "pzh", lang: "zh-Hans", text: cap[1] }) : null,
+              cap ? h("span", { class: "pen", text: cap[0] }) : null)));
         }
         panel.appendChild(h("div", { class: "strip-view" }, strip));
         panel.appendChild(h("div", { class: "strip-bar", "aria-hidden": "true" }, h("i")));
@@ -277,7 +319,14 @@
   // 用 Lenis（和动效练习场同一个库）。手机触屏、减少动态效果时保持原生滚动 + CSS 吸附。
   var smooth = null;
   function smoothScroll() {
-    if (!document.body.classList.contains("chapter-page") || !window.Lenis) return;
+    if (!document.body.classList.contains("chapter-page")) return;
+    // Lenis 从外网 CDN 异步加载（<script async>），网络慢时不挡住页面；还没到就等它到了再开
+    if (!window.Lenis) {
+      var tag = document.querySelector('script[src*="lenis"]');
+      if (tag && !tag.dataset.waiting) { tag.dataset.waiting = "1"; tag.addEventListener("load", smoothScroll); }
+      return;
+    }
+    if (smooth) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(pointer: fine)").matches) return;
     smooth = new Lenis({ lerp: 0.08, wheelMultiplier: 0.9, gestureOrientation: "both" });
     document.documentElement.classList.add("smooth");
@@ -321,7 +370,7 @@
     var K = 0.7;
     function damp(p) { return p - K * Math.sin(2 * Math.PI * p) / (2 * Math.PI); }
     // 有惯性滚动（电脑）时页面本身已经平滑，照片条只需轻微跟随；手机原生滚动时多跟随一些
-    var EASE = smooth ? 0.3 : 0.14;
+    // （Lenis 是异步加载的，可能比这里晚到，所以每帧再判断）
     var raf = 0, vh = window.innerHeight;
     var items = stages.map(function (st) {
       return { stage: st, panel: st.querySelector(".day-panel"), view: st.querySelector(".strip-view"),
@@ -355,7 +404,7 @@
       items.forEach(function (it) {
         if (!it.near && it.cur === it.target) return;
         var d = it.target - it.cur;
-        if (Math.abs(d) > 0.4) { it.cur += d * EASE; moving = true; } else it.cur = it.target;
+        if (Math.abs(d) > 0.4) { it.cur += d * (smooth ? 0.3 : 0.14); moving = true; } else it.cur = it.target;
         if (it.near) {
           var a = Math.min(it.enter, it.exit), ease = a * a * (3 - 2 * a);
           var lag = (1 - it.enter) * 0.18 * vh - (1 - it.exit) * 0.12 * vh;
@@ -395,6 +444,38 @@
     measure();
   }
 
+  /* ---------- 回到顶部：右下角，滚过首屏后出现 ---------- */
+  function toTop() {
+    var btn = document.querySelector(".to-top");
+    if (!btn) return;
+    // 花押没有底框：正压在照片上（封面或逐日照片）时换亮朱红，回到纸面再变回叠印的朱红
+    var seal = document.querySelector(".corner.seal");
+    var queued = false;
+    function overPhoto() {
+      var r = seal.getBoundingClientRect();
+      return document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).some(function (el) {
+        return !seal.contains(el) && el.closest(".cover-photo, .pf");
+      });
+    }
+    function check() {
+      queued = false;
+      btn.classList.toggle("show", window.scrollY > window.innerHeight * 0.8);
+      if (seal) seal.classList.toggle("on-photo", overPhoto());
+    }
+    // 首次定好颜色之后再打开过渡，免得一进页面就看到颜色渐变
+    if (seal) setTimeout(function () { check(); seal.classList.add("ready"); }, 120);
+    window.addEventListener("scroll", function () {
+      if (!queued) { queued = true; requestAnimationFrame(check); }
+    }, { passive: true });
+    check();
+    // 没有惯性滚动时（手机）也平滑回顶，并且不在地址栏留下 #top
+    btn.addEventListener("click", function (e) {
+      if (smooth) return;
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
   /* ---------- reveal on scroll ---------- */
   function reveal() {
     var pending = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
@@ -420,6 +501,7 @@
   renderChapter();
   smoothScroll();
   pinStrips();
+  toTop();
   reveal();
 
   // 带 #day-N 进入章节页时，内容是脚本生成的，需要手动滚动到位

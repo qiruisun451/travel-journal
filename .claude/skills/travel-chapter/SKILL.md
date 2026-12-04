@@ -23,7 +23,11 @@ description: 为这个中英双语旅行手记网站新增或完善一个旅行�
 | `references/inspiration.md` | 大改版前的参考调研记录（参考资料，不是规范） |
 | `js/map.js` + `css/map.css` + `data/<id>-map.js` + `data/map/*.json` | 路线图（Leaflet + 本地矢量底图）；路线备份在 `data/routes/<id>.geojson` |
 | `tools/import_photos.py` + `tools/picks/<id>.json` | 选片清单 → 压缩（日本 JPEG，第二章起 AVIF）→ 写清单 |
-| `tools/serve.py` | 本地预览服务器（不缓存），`.claude/launch.json` 里名为 `travel-site`，端口 8765 |
+| `打开旅行网站.command` | 用户双击打开本地网站（不用开 Claude）：调用 `serve.py --open`，上次双击起的还在就直接打开，否则新起一个并避开会话预览占着的端口 |
+| `打开旅行网站（手机）.command` | 同上，但 `serve.py --open --lan`：同一 Wi-Fi 的手机也能看；电脑上打开 `/__phone` 地址页（大字地址 + 二维码，二维码由 `tools/qr.swift` 用系统自带 CoreImage 生成）。电脑版和手机版的服务器靠 `X-Travel-Launcher: local / lan` 分开认 |
+| `tools/make_og.py` | 生成分享卡片大图 `assets/og/<章节>.jpg`（1200×630，取 `coverShot`）和首页的拼图 `index.jpg`；换封面或加新章节后跑一次（用 `/usr/local/bin/python3`，它装了 Pillow），新章节页 `<head>` 里照抄 og 标签 |
+| `tools/day_colors.py` | 从每天的照片提取主色（如实比例 `palette` 和突出鲜艳色 `vivid` 两套）；小样在 `_sample-colors.html`，正式放哪还没定 |
+| `tools/serve.py` | 本地预览服务器（不缓存），`.claude/launch.json` 里名为 `travel-site`，默认端口 8765，被别的会话占着时自动换 8766、8767…… |
 | `Timeline.json` | 用户的定位记录，已 gitignore，只在本地读，绝不发布 |
 
 ## 开工前要问清楚的
@@ -80,7 +84,7 @@ description: 为这个中英双语旅行手记网站新增或完善一个旅行�
 
 这些是在日本篇里用户明确表达过的偏好：
 
-- **先出小样再改**：涉及审美的决定（字体、版式、插画风格），先做一个测试页或几个方案让用户比较，问清楚再动网站。测试页用完就删。
+- **先出小样再改**：涉及审美的决定（字体、版式、插画风格），先做一个测试页或几个方案让用户比较，问清楚再动网站。测试页用完就删。做好后**自己在浏览器面板里打开**给用户看（`preview_start` travel-site → 导航到那一页），不要让用户自己拼网址或去本地找文件，也不要用文件卡片发依赖本地服务器的 html（照片会显示不出来）。经常有几个会话同时开着：预览端口自动避让，哪个服务器都服务同一个文件夹，开不了就查端口重试，别把问题交给用户。
 - **说人话**：用户读中文，回复用中文，少用术语；需要用户做的事要写清楚在哪里点、点什么。
 - **删除要谨慎**：删东西前先说清楚删什么、为什么、能不能找回，等用户确认。优先移到废纸篓（`mv` 到 `~/.Trash/`）。桌面开了 iCloud 同步，用"访达"删除可能失败，这时用 `mv`。清理「下载」时只认按日期能确定属于这次的文件，不按文件名批量删。
 - **隐私**：住处（民宿门口、庭院、室内）、门牌、自拍、截图（签证、付款）、陌生人正脸近景都不上网站；照片的 GPS 和设备信息在导入时去掉；Timeline 只用到"区域"级别。

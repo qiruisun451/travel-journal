@@ -4,3 +4,4 @@ preview/
 .claude/*
 !.claude/skills/
 *.log
+版本截图/
