@@ -1,4 +1,4 @@
-/* 西藏篇路线图配置：由 js/map.js 读取。路线：手机照片定位（tools/route_from_photos.py --raw）
+/* 西藏篇路线图配置：由 js/chapter.js 读取。路线：手机照片定位（tools/route_from_photos.py --raw）
    → 沿 OpenStreetMap 公路连接（tools/snap_routes.py），km 为沿路里程。导出 GeoJSON 备份：node tools/export_routes.mjs tibet */
 window.CHAPTER_MAP = {
  "credit": "地图数据 © Natural Earth · 道路 © OpenStreetMap · 路线按手机照片定位沿公路重绘",
@@ -31,6 +31,7 @@ window.CHAPTER_MAP = {
      91.4
     ]
    ],
+   "cover": [[27.6, 78.8], [33.4, 92.4]],
    "minZoom": 4,
    "maxZoom": 9,
    "days": [

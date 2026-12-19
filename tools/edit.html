@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>编辑网站 · 旅行手记</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<!-- 编辑页。由 tools/edit.py 打开（双击"编辑网站.command"），只在这台 Mac 上能用；不会发布到网上的页面里。 -->
+<style>
+:root {
+  --paper: #0e0d0b; --raise: #171613; --field: #1d1b18; --ink: #ebe5d9; --soft: #b9b1a3; --mute: #8f877b;
+  --rule: rgba(235,229,217,.13); --seal: #d6492f; --ok: #9db38a;
+  --ui: "PingFang SC", -apple-system, system-ui, sans-serif; --text: "Songti SC", "STSong", serif; --en: "EB Garamond", "Iowan Old Style", Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { scrollbar-color: #4a453e transparent; }
+body { background: var(--paper); color: var(--ink); font: 14px/1.6 var(--ui); min-height: 100vh; }
+button, input, textarea, select { font: inherit; color: inherit; }
+a { color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+
+/* 顶栏 */
+.bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 6px; height: 58px; padding: 0 22px; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.bar .kao { width: 34px; height: 34px; margin-right: 12px; background: #c4392d; -webkit-mask: url(/assets/logo-kao.png) center/contain no-repeat; mask: url(/assets/logo-kao.png) center/contain no-repeat; }
+.tab { padding: 7px 14px; font: 18px/1.4 var(--text); color: var(--soft); border-bottom: 2px solid transparent; white-space: nowrap; }
+.tab:hover { color: var(--ink); } .tab.on { color: var(--ink); border-color: var(--seal); }
+.tab.add { font: 14px/1.4 var(--ui); color: var(--mute); }
+.bar .sp { flex: 1; }
+#status { color: var(--mute); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#status.ok { color: var(--ok); } #status.bad { color: #ef8a76; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid var(--rule); color: var(--ink); text-decoration: none; white-space: nowrap; transition: border-color .15s, background .15s; }
+.btn:hover { border-color: var(--mute); } .btn:disabled { opacity: .4; cursor: default; border-color: var(--rule); }
+.btn.main { background: var(--seal); border-color: var(--seal); color: #fff; } .btn.main:hover { background: #e25a40; }
+.link { color: var(--soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); } .link:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+/* 左边目录 */
+.wrap { display: grid; grid-template-columns: 268px minmax(0, 1fr); align-items: start; }
+.wrap.solo { grid-template-columns: minmax(0, 1fr); } .wrap.solo .side { display: none; } .wrap.solo main { margin: 0 auto; width: 100%; }
+.side { position: sticky; top: 58px; height: calc(100vh - 58px); overflow: auto; padding: 18px 0 40px; border-right: 1px solid var(--rule); }
+.side button { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; width: 100%; padding: 7px 18px 7px 22px; text-align: left; color: var(--soft); border-left: 2px solid transparent; }
+.side button:hover { background: var(--raise); color: var(--ink); } .side button.on { background: var(--raise); color: var(--ink); border-left-color: var(--seal); }
+.side .n { font: 15px/1 var(--en); color: var(--mute); } .side .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .side .c { font-size: 12px; color: var(--mute); }
+.side button.drop { background: rgba(214,73,47,.22); color: var(--ink); }
+.side hr { border: 0; border-top: 1px solid var(--rule); margin: 12px 22px; }
+.side .wide { grid-template-columns: minmax(0, 1fr) auto; }
+
+/* 右边 */
+main { padding: 34px clamp(22px, 3.4vw, 56px) 120px; max-width: 1500px; min-width: 0; }
+.head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
+.head h1 { font: 400 27px/1.35 var(--text); letter-spacing: .02em; } .head .sub { color: var(--mute); } .head .sp { flex: 1; }
+h2 { font: 400 19px/1.4 var(--text); margin: 40px 0 6px; } h2 + .tip { margin-bottom: 14px; }
+.tip { color: var(--mute); font-size: 13px; max-width: 68em; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 22px; max-width: 1080px; } .fields .all { grid-column: 1 / -1; }
+label.f { display: block; } label.f > span, .lab { display: block; font-size: 12.5px; color: var(--mute); margin-bottom: 5px; }
+input[type=text], input[type=date], input[type=number], textarea, select { width: 100%; background: var(--field); border: 1px solid transparent; border-radius: 0; padding: 8px 11px; line-height: 1.55; transition: border-color .15s; }
+input:hover, textarea:hover, select:hover { border-color: var(--rule); } input:focus, textarea:focus, select:focus { border-color: var(--seal); outline: none; }
+textarea { display: block; resize: none; overflow: hidden; } .zh { font: 17px/1.6 var(--text); } .eng { font: 16px/1.7 var(--en); }
+select { appearance: none; -webkit-appearance: none; padding-right: 28px; background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238f877b' stroke-width='1.4'/%3E%3C/svg%3E") right 11px center no-repeat; text-overflow: ellipsis; }
+::placeholder { color: #6d665c; }
+
+/* 照片 */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 22px 18px; margin-top: 16px; }
+.card { position: relative; min-width: 0; } .card.drag { opacity: .35; }
+.card.before::before, .card.after::after { content: ""; position: absolute; top: 0; bottom: 0; width: 3px; background: var(--seal); } .card.before::before { left: -11px; } .card.after::after { right: -11px; }
+.pic { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; background: #1b1916; cursor: grab; }
+.pic img { width: 100%; height: 100%; object-fit: contain; display: block; -webkit-user-drag: none; pointer-events: none; }
+.pic .no { position: absolute; left: 0; top: 0; min-width: 28px; padding: 3px 8px; background: rgba(14,13,11,.8); font: 15px/1.4 var(--en); text-align: center; }
+.pic .tags { position: absolute; right: 0; top: 0; display: flex; gap: 1px; } .pic .tags i { font: normal 12px/1 var(--ui); padding: 6px 8px; background: var(--seal); color: #fff; } .pic .tags i.h { background: rgba(14,13,11,.8); color: var(--ink); }
+.card textarea, .card input, .card select { margin-top: 1px; } .card .zh { font-size: 15.5px; padding: 8px 10px; } .card .eng { font-size: 15px; line-height: 1.5; padding: 6px 10px; } .card select { padding: 6px 26px 6px 10px; font-size: 13px; color: var(--soft); } .card select.none { color: #ef8a76; }
+.acts { display: flex; justify-content: space-between; margin: 5px -5px 0; } .acts button { padding: 3px 5px; font-size: 12.5px; color: var(--mute); white-space: nowrap; } .acts button:disabled { opacity: .35; cursor: default; } .acts button:hover { color: var(--ink); } .acts button.on { color: var(--seal); } .acts .x:hover { color: #ef8a76; }
+.drop-here { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; aspect-ratio: 4 / 3; width: 100%; border: 1px dashed #4a453e; color: var(--soft); text-align: center; padding: 12px; } .drop-here:hover, .drop-here.over { border-color: var(--seal); color: var(--ink); background: rgba(214,73,47,.07); } .drop-here small { color: var(--mute); font-size: 12.5px; }
+.busy { display: flex; align-items: center; justify-content: center; aspect-ratio: 4/3; background: #1b1916; color: var(--mute); font-size: 13px; text-align: center; padding: 10px; word-break: break-all; } .busy::before { content: ""; width: 12px; height: 12px; margin-right: 8px; flex: none; border: 1.5px solid var(--mute); border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; } @keyframes spin { to { transform: rotate(1turn); } }
+
+/* 封面、版式、数字、地点 */
+.coverrow { display: grid; grid-template-columns: minmax(260px, 440px) 1fr; gap: 28px; align-items: start; max-width: 1080px; } .coverrow img { width: 100%; display: block; background: #1b1916; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 760px; margin-top: 12px; }
+.opt { padding: 12px 14px; border: 1px solid var(--rule); text-align: left; } .opt b { display: block; font: 400 16px/1.5 var(--text); } .opt small { color: var(--mute); font-size: 12.5px; display: block; } .opt.on { border-color: var(--seal); } .opt.on b::after { content: "现在用这个"; margin-left: 10px; font: 12px/1 var(--ui); color: var(--seal); } .opt:not(.on):hover { border-color: var(--mute); }
+.stats { display: grid; grid-template-columns: 120px 180px 260px; gap: 8px; margin-top: 12px; }
+table { border-collapse: collapse; width: 100%; max-width: 1080px; margin-top: 14px; } th { text-align: left; font-weight: 400; font-size: 12.5px; color: var(--mute); padding: 0 8px 6px 0; } td { padding: 3px 8px 3px 0; vertical-align: middle; } td.num { color: var(--mute); white-space: nowrap; }
+.pool { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px 18px; margin-top: 16px; }
+
+/* 弹窗、提示 */
+dialog { margin: auto; width: min(560px, calc(100vw - 40px)); max-height: calc(100vh - 60px); overflow: auto; background: var(--raise); color: var(--ink); border: 1px solid #3a362f; padding: 28px 30px 24px; } dialog::backdrop { background: rgba(0,0,0,.62); }
+dialog h3 { font: 400 22px/1.4 var(--text); margin-bottom: 8px; } dialog .fields { margin-top: 18px; } dialog .row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; align-items: center; } dialog ul { margin: 10px 0 0 1.2em; color: var(--soft); } dialog .err { color: #ef8a76; margin-top: 12px; } dialog details { margin-top: 12px; color: var(--mute); font-size: 13px; } dialog details div { max-height: 180px; overflow: auto; margin-top: 6px; white-space: pre-wrap; word-break: break-all; }
+#toast { position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%); z-index: 50; display: flex; gap: 16px; align-items: center; max-width: min(720px, calc(100vw - 40px)); padding: 12px 18px; background: #2a2722; border: 1px solid #47423a; box-shadow: 0 8px 30px rgba(0,0,0,.5); } #toast.bad { border-color: var(--seal); } #toast button { color: #f0a08e; white-space: nowrap; }
+#lost { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; background: rgba(14,13,11,.92); text-align: center; padding: 30px; font: 19px/1.8 var(--text); }
+@media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } .side { position: static; height: auto; max-height: 260px; border-right: 0; border-bottom: 1px solid var(--rule); } .fields, .coverrow, .opts { grid-template-columns: 1fr; } .bar { overflow-x: auto; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="kao" aria-hidden="true"></span>
+  <nav id="tabs" style="display:flex"></nav>
+  <span class="sp"></span>
+  <span id="status" role="status"></span>
+  <button class="btn" id="undo" type="button" disabled>撤销</button>
+  <a class="btn" id="view" target="travel-view" href="/index.html">看网站 ↗</a>
+  <button class="btn main" id="publish" type="button">发布到网上</button>
+</header>
+<div class="wrap"><nav class="side" id="side" aria-label="目录"></nav><main id="main"></main></div>
+<input type="file" id="file" multiple hidden accept=".jpg,.jpeg,.png,.heic,.heif,.nef,.webp,.tif,.tiff,.avif,image/*">
+<dialog id="dlg"></dialog>
+<div id="toast" hidden role="alert"></div>
+<div id="lost" hidden><p>和编辑程序的连接断了（终端窗口关掉了？）<br>重新双击“编辑网站”，然后关掉这一页。<br>之前显示“已保存”的改动都在。</p></div>
+
+<script>
+(function () {
+  "use strict";
+  var TOKEN = "__TOKEN__", S = null, at = { ch: null, view: "cover" }, busy = [];
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function ch() { return S.chapters.find(function (c) { return c.id === at.ch; }); }
+  function short(c) { return c.zh.split(" · ")[0]; }
+  function week(d) { var m = d.split("."); return "周" + "日一二三四五六"[new Date(+m[0], m[1] - 1, +m[2]).getDay()]; }
+
+  // ---------- 和后台说话：一件一件来，前一件做完再做下一件 ----------
+  var line = Promise.resolve(), waiting = 0, dirty = false, sending = false;
+  function status(t, cls) { var s = $("status"); s.textContent = t; s.className = cls || ""; s.title = t; }
+  async function post(name, q) {
+    var r;
+    try { r = await fetch("/__api/" + name, { method: "POST", headers: { "X-Edit": TOKEN, "Content-Type": "application/json" }, body: JSON.stringify(q || {}) }); }
+    catch (e) { $("lost").hidden = false; throw new Error("连接断了"); }
+    if (r.status === 403) { $("lost").hidden = false; throw new Error("连接断了"); }
+    var j = await r.json();
+    if (j.state) S = j.state;
+    if (j.error) { var err = new Error(j.error); err.shown = true; throw err; }
+    return j;
+  }
+  // opt.quiet：只是存文字，不重画页面（不然正在打字的那一格会被换掉）
+  function act(name, q, opt) {
+    opt = opt || {}; waiting++; status("正在保存…");
+    var p = line.then(function () { return post(name, typeof q === "function" ? q() : q); }).then(function (j) {
+      status("已保存 " + new Date().toTimeString().slice(0, 5), "ok");
+      if (opt.quiet) light(); else render();
+      return j;
+    }, function (e) { status("没有保存", "bad"); toast(e.message, "bad"); if (S && e.shown) render(); throw e; }).finally(function () { waiting--; dirty = false; });
+    line = p.catch(function () {});
+    return p;
+  }
+  function photoQ(q) { return function () { return Object.assign({ chapter: at.ch, rev: ch().rev }, q); }; }
+  var tt;
+  function toast(t, cls, label, fn) {
+    var b = $("toast"); b.className = cls || ""; b.innerHTML = "<span>" + esc(t) + "</span>"; b.hidden = false; clearTimeout(tt);
+    if (label) { var x = document.createElement("button"); x.textContent = label; x.onclick = function () { b.hidden = true; fn(); }; b.appendChild(x); }
+    tt = setTimeout(function () { b.hidden = true; }, cls === "bad" ? 9000 : 6000);
+  }
+  function undo() { act("undo").then(function (j) { toast("撤销了：" + j.done); }, function () {}); }
+  function did(t) { toast(t, "", "撤销", undo); }
+
+  // ---------- 画页面 ----------
+  function tabs() {
+    $("tabs").innerHTML = S.chapters.map(function (c) { return '<button class="tab' + (at.ch === c.id ? " on" : "") + '" data-ch="' + esc(c.id) + '">' + esc(short(c)) + "</button>"; }).join("") +
+      '<button class="tab' + (at.ch === "" ? " on" : "") + '" data-ch="">首页</button><button class="tab add" id="newch">＋ 新的一章</button>';
+  }
+  function side() {
+    var el = $("side"), top = el.scrollTop;
+    el.parentNode.classList.toggle("solo", !at.ch);
+    if (!at.ch) { el.innerHTML = ""; return; }
+    var c = ch();
+    el.innerHTML = '<button class="wide' + (at.view === "cover" ? " on" : "") + '" data-view="cover"><span class="t">封面、导语、版式</span></button><hr>' +
+      c.days.map(function (d, i) { return '<button data-view="' + (i + 1) + '"' + (at.view === i + 1 ? ' class="on"' : "") + '><span class="n">' + pad(i + 1) + '</span><span class="t">' + esc(d.zh) + '</span><span class="c">' + (d.photos.length || "") + "</span></button>"; }).join("") +
+      '<hr><button class="wide' + (at.view === "places" ? " on" : "") + '" data-view="places"><span class="t">地图上的地点</span><span class="c">' + c.places.length + "</span></button>";
+    el.scrollTop = top;
+  }
+  function field(label, path, value, cls, kind, ph, all) {
+    var attrs = ' data-path="' + path + '" data-key="' + path + '" class="' + cls + '" placeholder="' + esc(ph || "") + '"';
+    return '<label class="f' + (all ? " all" : "") + '"><span>' + label + "</span>" + (kind === "area" ? "<textarea rows=1" + attrs + ">" + esc(value) + "</textarea>" : '<input type="text"' + attrs + ' value="' + esc(value) + '">') + "</label>";
+  }
+  function placeSel(c, p, id) {
+    var by = {}; c.places.forEach(function (x) { (by[x.area] = by[x.area] || []).push(x); });
+    return '<select data-place="' + id + '" data-key="place:' + p.stem + '"' + (p.place ? "" : ' class="none"') + ' aria-label="拍摄地"><option value=""' + (p.place ? "" : " selected") + ">" + (p.place ? "不放到地图上" : "没有对上地点，地图上看不到这张") + "</option>" +
+      Object.keys(by).map(function (a) { return '<optgroup label="' + esc(a) + '">' + by[a].map(function (x) { return '<option value="' + esc(x.en) + '"' + (x.en === p.place ? " selected" : "") + ">" + esc(x.zh) + "</option>"; }).join("") + "</optgroup>"; }).join("") + '<option value="+">＋ 新地点…</option></select>';
+  }
+  function card(c, d, p, k) {
+    return '<div class="card" data-day="' + d + '" data-k="' + k + '"><div class="pic" draggable="true" title="拖动可以换顺序；双击看大图"><img src="' + esc(p.src) + '" alt="" loading="lazy"><span class="no">' + k + '</span><span class="tags">' + (p.cover ? "<i>封面</i>" : "") + (p.home ? '<i class="h">首页</i>' : "") + "</span></div>" +
+      '<textarea rows=1 class="zh" data-cap="zh" data-key="zh:' + p.stem + '" placeholder="说明，例如：夕阳里吃草的鹿。若草山" aria-label="说明">' + esc(p.zh) + '</textarea><input type="text" class="eng" data-cap="en" data-key="en:' + p.stem + '" value="' + esc(p.en) + '" placeholder="英文地名" aria-label="英文">' + (c.places.length || c.hasMap ? placeSel(c, p, k) : "") +
+      '<div class="acts"><button data-do="left" title="往前挪"' + (k === 1 ? " disabled" : "") + '>←</button><button data-do="right" title="往后挪"' + (k === c.days[d - 1].photos.length ? " disabled" : "") + '>→</button><button data-do="swap" title="换成另一张照片，说明不变">换一张</button><button data-do="cover" title="这一章的封面用这张"' + (p.cover ? ' class="on"' : "") + ">" + (p.cover ? "是封面" : "设封面") + '</button><button data-do="home" title="' + (p.home ? "从首页的轮换里拿下来" : "放进首页首屏轮换的照片") + '"' + (p.home ? ' class="on"' : "") + ">" + (p.home ? "在首页" : "放首页") + '</button><button data-do="del" class="x">删掉</button></div></div>';
+  }
+  function dayView(c, n) {
+    var d = c.days[n - 1], last = n === c.days.length && !c.hasMap;
+    return '<div class="head"><h1>第 ' + n + ' 天</h1><span class="sub">' + esc(d.date) + " " + week(d.date) + '</span><span class="sp"></span><a class="link" target="travel-view" href="/' + c.id + ".html#day-" + n + '">看网站上的这一天 ↗</a></div>' +
+      '<div class="fields">' + field("标题", "days." + (n - 1) + ".zh", d.zh, "zh") + field("英文标题", "days." + (n - 1) + ".en", d.en, "eng") + field("小记：这一天的一两句话", "days." + (n - 1) + ".noteZh", d.noteZh, "zh", "area", "这一天做了什么、看到什么", 1) + "</div>" +
+      "<h2>照片 " + (d.photos.length ? d.photos.length + " 张" : "") + '</h2><p class="tip">拖动照片换顺序，拖到左边某一天就挪过去。第 1 张是这一天的首图。' + (c.hasMap ? "照片靠“英文地名”归到大地图上的地点，选下面的地点会自动填好。" : "") + "</p>" +
+      '<div class="cards">' + d.photos.map(function (p, i) { return card(c, n, p, i + 1); }).join("") + busy.filter(function (b) { return b.ch === c.id && b.day === n; }).map(function (b) { return '<div class="busy">' + esc(b.name) + "</div>"; }).join("") +
+      '<div><button class="drop-here" data-add="' + n + '"><span>＋ 加照片</span><small>点这里选，或把照片拖进来<br>横的裁成 3:2，竖的裁成 3:4，和其他照片一致</small></button></div></div>' +
+      (last ? '<h2>天数</h2><p class="tip" style="margin-bottom:12px">现在一共 ' + c.days.length + ' 天。</p><button class="btn" data-days="1">在后面加一天</button> ' + (c.days.length > 1 && !d.photos.length ? '<button class="btn" data-days="0">去掉这最后一天</button>' : "") : "");
+  }
+  function coverView(c) {
+    var cov = null; c.days.forEach(function (d) { d.photos.forEach(function (p) { if (p.cover) cov = p; }); });
+    var n = c.days.reduce(function (s, d) { return s + d.photos.length; }, 0), st = c.stats.concat([["", "", ""]]).slice(0, 4);
+    return '<div class="head"><h1>' + esc(short(c)) + '</h1><span class="sub">' + esc(c.dates) + " · " + n + ' 张照片</span><span class="sp"></span><a class="link" target="travel-view" href="/' + c.id + '.html">看这一章 ↗</a></div>' +
+      '<div class="coverrow"><div>' + (cov ? '<img src="' + esc(cov.src.replace("-480.", "-1000.")) + '" alt="">' : '<div class="busy" style="animation:none">还没有照片</div>') + '<p class="tip" style="margin-top:8px">封面照片。想换：在某一天的照片下面点“设封面”。</p></div>' +
+      '<div class="fields" style="grid-template-columns:1fr">' + field("导语", "introZh", c.introZh, "zh", "area", "一句话介绍这趟旅行") + field("英文导语", "introEn", c.introEn, "eng", "area") + "</div></div>" +
+      '<h2>一次加很多张</h2><p class="tip">把这趟的照片一起选进来，会按拍摄日期自动放进每一天，日期对不上的会告诉你。</p><button class="btn" data-add="0" style="margin-top:4px">＋ 选照片…</button>' +
+      '<h2>版式</h2><p class="tip">随时可以换，内容不变。</p><div class="opts">' + [["cover", "plate", "图版封面", "照片像挂在墙上的一幅，下面是标题、导语和小路线图"], ["cover", "full", "整屏照片封面", "一张照片铺满，字压在照片上"]].concat(c.hasMap ? [["layout", "map", "大地图", "按地点看照片，也可以按天看路线"], ["layout", "days", "一天一天往下滚", "旧版：左边文字和照片，右边地图跟着走"]] : []).map(function (o) { return '<button class="opt' + (c.body[o[0]] === o[1] ? " on" : "") + '" data-body="' + o[0] + '" data-v="' + o[1] + '"><b>' + o[2] + "</b><small>" + o[3] + "</small></button>"; }).join("") + "</div>" +
+      (c.hasMap ? "" : '<p class="tip" style="margin-top:12px">这一章还没有路线图，所以用的是“一天一天往下滚”的版式。路线图要另外做，见“使用说明”。</p>') +
+      '<h2>封面上的数字</h2><p class="tip">数字、中文单位、英文单位。数字空着的那一行不显示。</p>' + st.map(function (r, i) { return '<div class="stats"><input type="text" class="eng" data-stat="' + i + '.0" value="' + esc(r[0]) + '" placeholder="15" aria-label="数字"><input type="text" class="zh" data-stat="' + i + '.2" value="' + esc(r[2]) + '" placeholder="天" aria-label="中文单位"><input type="text" class="eng" data-stat="' + i + '.1" value="' + esc(r[1]) + '" placeholder="days" aria-label="英文单位"></div>'; }).join("") +
+      '<h2>路线</h2><p class="tip">一行地名，中间用“ — ”隔开，显示在首页卡片和这一章里。</p><div class="fields" style="margin-top:12px">' + field("中文", "routeZh", c.routeZh, "zh", "area", "大阪 — 奈良 — 京都") + field("英文", "routeEn", c.routeEn, "eng", "area", "Osaka — Nara — Kyoto") + "</div>" +
+      (c.onHome ? (S.chapters.filter(function (x) { return x.onHome; }).length > 1 && !c.hasMap ? '<h2>首页</h2><p class="tip" style="margin-bottom:12px">这一章已经在首页上了。</p><button class="btn" data-onhome="0">从首页拿下来</button>' : "") : '<h2>首页</h2><p class="tip" style="margin-bottom:12px">这一章还没有放到首页，别人从首页看不到它。照片和封面弄好以后再放。</p><button class="btn main" data-onhome="1"' + (n ? "" : " disabled") + ">放到首页</button>");
+  }
+  function placesView(c) {
+    var areas = []; c.places.forEach(function (p) { if (areas.indexOf(p.area) < 0) areas.push(p.area); });
+    return '<div class="head"><h1>地图上的地点</h1><span class="sub">' + c.places.length + ' 处</span><span class="sp"></span><button class="btn" id="newplace">＋ 新地点</button></div><p class="tip">照片的英文说明和这里的英文名对上，就会出现在地图的这个点上。几处离得近时会合成一个圆圈，旁边显示“片区”的名字。<br>坐标写大概位置就行：在“地图”App 里右键点那个地方，选“拷贝坐标”，再粘贴过来。不要写住处的位置。</p>' +
+      "<table><tr><th>中文名</th><th>英文名</th><th>片区</th><th>坐标（纬度, 经度）</th><th>照片</th></tr>" + c.places.map(function (p) {
+        return '<tr data-en="' + esc(p.en) + '"><td><input type="text" class="zh" data-pl="zh" value="' + esc(p.zh) + '" aria-label="中文名"></td><td class="eng">' + esc(p.en) + '</td><td><input type="text" data-pl="area" value="' + esc(p.area) + '" list="areas" aria-label="片区"></td><td><input type="text" data-pl="at" value="' + p.at.join(", ") + '" aria-label="坐标"></td><td class="num">' + (p.n ? p.n + " 张" : "没有") + "</td></tr>";
+      }).join("") + '</table><datalist id="areas">' + areas.map(function (a) { return '<option value="' + esc(a) + '">'; }).join("") + "</datalist>";
+  }
+  function homeView() {
+    var all = []; S.chapters.forEach(function (c) { if (c.onHome) c.highlights.forEach(function (h, i) { var d = c.days[h.day - 1], p = d && d.photos[h.shot - 1]; if (p) all.push({ c: c, h: h, i: i, p: p }); }); });
+    return '<div class="head"><h1>首页</h1><span class="sp"></span><a class="link" target="travel-view" href="/index.html">看首页 ↗</a></div><div class="fields"><label class="f"><span>关于（中文）</span><textarea rows=1 class="zh" id="aboutZh" data-key="aboutZh">' + esc(S.home.aboutZh) + '</textarea></label><label class="f"><span>关于（英文）</span><textarea rows=1 class="eng" id="aboutEn" data-key="aboutEn">' + esc(S.home.aboutEn) + "</textarea></label></div>" +
+      "<h2>首屏轮换的照片 " + all.length + ' 张</h2><p class="tip">想加一张：去某一天，在照片下面点“放首页”。电脑上只轮换横的照片，手机上只轮换竖的，所以两种都留几张。</p><div class="pool">' + all.map(function (x) {
+        return '<div class="card" data-hch="' + x.c.id + '" data-hday="' + x.h.day + '" data-hk="' + x.h.shot + '"><div class="pic" style="cursor:default"><img src="' + esc(x.p.src) + '" alt="" loading="lazy"><span class="tags"><i class="h">' + esc(short(x.c)) + " 第 " + x.h.day + ' 天</i></span></div><input type="text" class="zh" data-hch="' + x.c.id + '" data-path="highlights.' + x.i + '.zh" data-key="h' + x.c.id + x.i + 'zh" value="' + esc(x.h.zh) + '" aria-label="中文"><input type="text" class="eng" data-hch="' + x.c.id + '" data-path="highlights.' + x.i + '.en" data-key="h' + x.c.id + x.i + 'en" value="' + esc(x.h.en) + '" aria-label="英文"><div class="acts"><button data-do="unhome" class="x">拿下来</button></div></div>';
+      }).join("") + "</div>";
+  }
+  function grow(t) { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; }
+  function light() { tabs(); side(); undoBtn(); }
+  function undoBtn() { var u = $("undo"); u.disabled = !S.undo; u.title = S.undo ? "撤销：" + S.undo : "没有可以撤销的"; }
+  function render() {
+    if (at.ch && !ch()) at = { ch: S.chapters[0].id, view: "cover" };
+    if (at.ch && typeof at.view === "number" && at.view > ch().days.length) at.view = ch().days.length;
+    // 正在打字的那一格：重画后把字和光标放回去
+    var a = document.activeElement, keep = a && a.dataset && a.dataset.key && "value" in a ? { k: a.dataset.key, v: a.value, d: a.value !== a.defaultValue, s: a.selectionStart } : null;
+    light();
+    var m = $("main"), c = at.ch && ch();
+    m.innerHTML = !c ? homeView() : at.view === "cover" ? coverView(c) : at.view === "places" ? placesView(c) : dayView(c, at.view);
+    m.querySelectorAll("textarea").forEach(grow);
+    $("view").href = c ? "/" + c.id + ".html" + (typeof at.view === "number" ? "#day-" + at.view : "") : "/index.html";
+    if (keep) { var b = m.querySelector('[data-key="' + CSS.escape(keep.k) + '"]'); if (b) { if (keep.d) b.value = keep.v; b.focus({ preventScroll: true }); try { b.setSelectionRange(keep.s, keep.s); } catch (e) {} if (b.tagName === "TEXTAREA") grow(b); } }
+    history.replaceState(null, "", "#" + (at.ch || "home") + "/" + at.view);
+  }
+  function open(c, view) { at = { ch: c, view: view }; render(); scrollTo(0, 0); }
+
+  // ---------- 改文字 ----------
+  document.addEventListener("input", function (e) { dirty = true; if (e.target.tagName === "TEXTAREA") grow(e.target); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229 && /^(TEXTAREA|INPUT)$/.test(e.target.tagName) && !e.target.closest("dialog")) { e.preventDefault(); e.target.blur(); } });
+  $("main").addEventListener("change", function (e) {
+    var t = e.target, c = at.ch && ch(), cardEl = t.closest(".card");
+    var done = function () { t.defaultValue = t.value; };
+    if (t.dataset.path) act("text", { chapter: t.dataset.hch || at.ch, path: t.dataset.path, value: t.value }, { quiet: true }).then(done, function () {});
+    else if (t.id === "aboutZh" || t.id === "aboutEn") act("about", { aboutZh: $("aboutZh").value, aboutEn: $("aboutEn").value }, { quiet: true }).then(done, function () {});
+    else if (t.dataset.stat) {
+      var rows = []; document.querySelectorAll("[data-stat]").forEach(function (x) { var k = x.dataset.stat.split("."); (rows[k[0]] = rows[k[0]] || ["", "", ""])[k[1]] = x.value; });
+      act("stats", { chapter: at.ch, value: rows }, { quiet: true }).catch(function () {});
+    } else if (t.dataset.cap) saveCap(cardEl).then(done, function () {});
+    else if (t.dataset.place) {
+      var en = cardEl.querySelector("[data-cap=en]"), p = c.days[cardEl.dataset.day - 1].photos[cardEl.dataset.k - 1];
+      if (t.value === "+") { t.value = p.place; newPlace(function (name) { en.value = name; saveCap(cardEl, true).catch(function () {}); }); return; }
+      en.value = t.value; saveCap(cardEl, true).catch(function () {});
+    } else if (t.dataset.pl) {
+      var tr = t.closest("tr"), v = function (k) { return tr.querySelector('[data-pl="' + k + '"]').value; };
+      act("place/edit", { chapter: at.ch, en: tr.dataset.en, zh: v("zh"), area: v("area"), at: v("at") }, { quiet: true }).then(function () { var p = ch().places.find(function (x) { return x.en === tr.dataset.en; }); tr.querySelector('[data-pl="at"]').value = p.at.join(", "); }, function () {});
+    }
+  });
+  function saveCap(el, redraw) {
+    var day = +el.dataset.day, k = +el.dataset.k, q = { day: day, k: k, zh: el.querySelector("[data-cap=zh]").value, en: el.querySelector("[data-cap=en]").value };
+    return act("caption", photoQ(q), { quiet: !redraw }).then(function () {
+      var p = ch().days[day - 1].photos[k - 1], s = el.querySelector("[data-place]");
+      if (s && s.isConnected) { s.outerHTML = placeSel(ch(), p, k); }
+    });
+  }
+
+  // ---------- 照片按钮 ----------
+  $("main").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var el = b.closest(".card"), d = el && +el.dataset.day, k = el && +el.dataset.k, c = at.ch && ch(), no = function () {};
+    var what = b.dataset.do;
+    if (what === "left" || what === "right") { var to = k + (what === "left" ? -1 : 1); if (to >= 1 && to <= c.days[d - 1].photos.length) act("move", photoQ({ day: d, k: k, toDay: d, toK: to })).catch(no); }
+    else if (what === "del") act("remove", photoQ({ day: d, k: k })).then(function () { did("删掉了第 " + d + " 天第 " + k + " 张"); }, no);
+    else if (what === "cover") { if (!c.days[d - 1].photos[k - 1].cover) act("cover", photoQ({ day: d, k: k })).then(function () { did("换了封面"); }, no); }
+    else if (what === "home") act("home", photoQ({ day: d, k: k, on: !c.days[d - 1].photos[k - 1].home })).catch(no);
+    else if (what === "unhome") { var h = b.closest("[data-hday]"); act("home", function () { return { chapter: h.dataset.hch, rev: S.chapters.find(function (x) { return x.id === h.dataset.hch; }).rev, day: +h.dataset.hday, k: +h.dataset.hk, on: false }; }).then(function () { did("从首页轮换里拿下来了"); }, no); }
+    else if (what === "swap") choose(false, function (files) { upload(files, d, k); });
+    else if (b.dataset.add) choose(true, function (files) { upload(files, +b.dataset.add); });
+    else if (b.dataset.body) { if (!b.classList.contains("on")) act("body", { chapter: at.ch, key: b.dataset.body, value: b.dataset.v }).catch(no); }
+    else if (b.dataset.days) act("chapter/days", photoQ({ add: b.dataset.days === "1" })).catch(no);
+    else if (b.dataset.onhome) act("chapter/home", { chapter: at.ch, on: b.dataset.onhome === "1" }).then(function () { did(b.dataset.onhome === "1" ? "放到首页了" : "从首页拿下来了"); }, no);
+    else if (b.id === "newplace") newPlace();
+  });
+  $("main").addEventListener("dblclick", function (e) { var el = e.target.closest(".card[data-day]"); if (el && e.target.closest(".pic")) window.open("/" + at.ch + ".html#d" + el.dataset.day + "-" + el.dataset.k, "travel-view"); });
+  $("side").addEventListener("click", function (e) { var b = e.target.closest("[data-view]"); if (b) open(at.ch, /^\d+$/.test(b.dataset.view) ? +b.dataset.view : b.dataset.view); });
+  $("tabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; if (b.id === "newch") newChapter(); else open(b.dataset.ch, b.dataset.ch ? "cover" : "home"); });
+  $("undo").addEventListener("click", undo);
+  // 看网站之前，等正在保存的做完
+  document.addEventListener("click", function (e) { var a = e.target.closest("a[target=travel-view]"); if (!a || !waiting) return; e.preventDefault(); var w = window.open("", "travel-view"); line.then(function () { w.location = a.href; }); });
+
+  // ---------- 拖动：照片换位置、拖到别的天；从访达拖照片进来 ----------
+  var drag = null;
+  function clearMarks() { document.querySelectorAll(".before,.after,.drop,.over").forEach(function (x) { x.classList.remove("before", "after", "drop", "over"); }); }
+  document.addEventListener("dragstart", function (e) { var p = e.target.closest && e.target.closest(".pic[draggable]"); if (!p) return; var el = p.closest(".card"); drag = { day: +el.dataset.day, k: +el.dataset.k }; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", "photo"); e.dataTransfer.setDragImage(p, 40, 40); setTimeout(function () { el.classList.add("drag"); }); });
+  document.addEventListener("dragend", function () { drag = null; clearMarks(); document.querySelectorAll(".card.drag").forEach(function (x) { x.classList.remove("drag"); }); });
+  function target(e) {
+    var dayBtn = e.target.closest("#side [data-view]"), el = e.target.closest(".card[data-day]"), box = e.target.closest(".drop-here");
+    if (dayBtn && /^\d+$/.test(dayBtn.dataset.view)) return { el: dayBtn, cls: "drop", day: +dayBtn.dataset.view };
+    if (drag && el) { var r = el.getBoundingClientRect(), after = e.clientX > r.left + r.width / 2; return { el: el, cls: after ? "after" : "before", day: +el.dataset.day, k: +el.dataset.k + (after ? 1 : 0) }; }
+    if (!drag && at.ch && typeof at.view === "number") return { el: document.querySelector(".drop-here"), cls: "over", day: at.view };
+    if (!drag && at.ch && at.view === "cover") return { el: document.querySelector('[data-add="0"]'), cls: "over", day: 0 };
+    return drag && box ? { el: box, cls: "over", day: at.view } : null;
+  }
+  document.addEventListener("dragover", function (e) { var files = !drag && Array.prototype.indexOf.call(e.dataTransfer.types, "Files") >= 0; if (!drag && !files) return; e.preventDefault(); clearMarks(); var t = target(e); if (t && t.el) t.el.classList.add(t.cls); e.dataTransfer.dropEffect = t ? (drag ? "move" : "copy") : "none"; });
+  document.addEventListener("drop", function (e) {
+    var t = target(e), files = e.dataTransfer.files, d = drag; if (!d && !files.length) return; e.preventDefault(); clearMarks(); drag = null; if (!t) return;
+    if (!d) { upload(Array.prototype.slice.call(files), t.day); return; }
+    var k = t.k || 99; if (t.day === d.day && k > d.k) k--;
+    if (t.day === d.day && k === d.k) return;
+    act("move", photoQ({ day: d.day, k: d.k, toDay: t.day, toK: k })).then(function () { if (t.day !== d.day) did("挪到了第 " + t.day + " 天"); }, function () {});
+  });
+
+  // ---------- 加照片：先一张张处理（裁切、缩小、去掉定位），都好了再一起放进去 ----------
+  function choose(many, then) { var f = $("file"); f.multiple = many; f.value = ""; f.onchange = function () { if (f.files.length) then(Array.prototype.slice.call(f.files)); }; f.click(); }
+  async function upload(files, day, replaceK) {
+    if (!S.canPhoto) { toast("这台 Mac 上的 python 还不能处理照片。关掉终端窗口，重新双击“编辑网站”，按提示装一下。", "bad"); return; }
+    var cid = at.ch, marks = files.map(function (f) { return { ch: cid, day: day, name: f.name }; }), got = [], wrong = [], n = 0, left = files.slice();
+    busy = busy.concat(marks); render(); dirty = true;
+    async function worker() {
+      while (left.length) {
+        var i = files.length - left.length, f = left.shift();
+        status("正在处理照片 " + (++n) + " / " + files.length + "…");
+        try {
+          var r = await fetch("/__api/stage?chapter=" + encodeURIComponent(cid) + "&name=" + encodeURIComponent(f.name), { method: "POST", headers: { "X-Edit": TOKEN }, body: f }), j = await r.json();
+          if (j.error) wrong.push(j.error); else got[i] = j.token;
+        } catch (e) { wrong.push(f.name + " 没有传成功"); }
+      }
+    }
+    await Promise.all([worker(), worker()]);
+    busy = busy.filter(function (b) { return marks.indexOf(b) < 0; }); got = got.filter(Boolean); dirty = false;
+    var q = function (more) { return function () { return Object.assign({ chapter: cid, rev: S.chapters.find(function (c) { return c.id === cid; }).rev }, more); }; };
+    if (!got.length) { render(); status(""); toast(wrong.join("；") || "没有加成", "bad"); return; }
+    try {
+      var j = await act(replaceK ? "replace" : "add", q(replaceK ? { day: day, k: replaceK, token: got[0] } : { day: day || null, tokens: got }));
+      if (wrong.length || (j.left || []).length) report(j, wrong); else did(replaceK ? "换好了" : (j.put ? "加了 " + j.put + " 张照片" : "没有新的照片") + (j.again ? "，" + j.again + " 张已经有了" : ""));
+    } catch (e) {}
+  }
+
+  // 有没放进去的：列清楚，并说怎么办
+  function report(j, wrong) {
+    var by = {}; (j.left || []).forEach(function (x) { (by[x[1]] = by[x[1]] || []).push(x[0]); });
+    var n = (j.left || []).length, names = function (l) { return esc(l.slice(0, 4).join("、")) + (l.length > 4 ? " 等 " + l.length + " 张" : ""); };
+    dialog("<h3>" + (j.put ? "加了 " + j.put + " 张，还有 " : "有 ") + (n + wrong.length) + " 张没放进去</h3>" + (j.again ? '<p class="tip">另外 ' + j.again + " 张已经有了，没有重复加。</p>" : "") +
+      (n ? "<ul>" + Object.keys(by).sort().map(function (d) { return "<li>" + (d ? d.replace(/-/g, ".") + " 拍的，不在这趟的日期里：" : "没有拍摄日期：") + names(by[d]) + "</li>"; }).join("") + '</ul><p class="tip" style="margin-top:12px">' + (ch() && !ch().hasMap ? "如果这几天也属于这趟旅行：到左边最后一天，点最下面的“在后面加一天”，再选一次照片（已经有的不会重复加）。<br>" : "") + "想直接放进某一天：打开那一天，把照片拖进去，不看拍摄日期。</p>" : "") +
+      (wrong.length ? "<ul>" + wrong.slice(0, 12).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") + '<div class="row"><button class="btn main" data-close>知道了</button></div>');
+  }
+
+  // ---------- 弹窗 ----------
+  function dialog(html, onok) {
+    var d = $("dlg"); d.innerHTML = html; if (!d.open) d.showModal();
+    d.querySelectorAll("[data-close]").forEach(function (b) { b.onclick = function () { d.close(); }; });
+    var ok = d.querySelector("[data-ok]");
+    if (ok && onok) { var go = async function () { if (ok.disabled) return; var v = {}; d.querySelectorAll("[name]").forEach(function (x) { v[x.name] = x.value; }); ok.disabled = true; d.querySelector(".err").textContent = ""; try { await onok(v, d); } catch (e) { var er = d.querySelector(".err"); if (er) er.textContent = e.message; $("toast").hidden = true; ok.disabled = false; } }; ok.onclick = go; d.onkeydown = function (e) { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229 && e.target.tagName === "INPUT") { e.preventDefault(); go(); } }; }
+    return d;
+  }
+  function inp(label, name, ph, cls, type, v, more) { return '<label class="f' + (cls || "") + '"><span>' + label + '</span><input type="' + (type || "text") + '" name="' + name + '" placeholder="' + esc(ph || "") + '" value="' + esc(v || "") + '"' + (more || "") + "></label>"; }
+  var foot = '<p class="err"></p><div class="row"><button class="btn" data-close>取消</button><button class="btn main" data-ok>OK</button></div>';
+  function newPlace(then) {
+    var areas = ch().places.map(function (p) { return p.area; }).filter(function (a, i, l) { return l.indexOf(a) === i; });
+    dialog('<h3>新地点</h3><p class="tip">坐标写大概位置就行：在“地图”App 里右键点那个地方，选“拷贝坐标”，粘贴过来。不要写住处的位置。</p><div class="fields">' + inp("中文名", "zh", "常寂光寺") + inp("英文名", "en", "Jojakko-ji") + inp("片区（几处挤在一起时显示它）", "area", "岚山/京都", "", "text", "", ' list="areas2"') + inp("坐标（纬度, 经度）", "at", "35.019, 135.672") + '</div><datalist id="areas2">' + areas.map(function (a) { return '<option value="' + esc(a) + '">'; }).join("") + "</datalist>" + foot.replace("OK", "加上"),
+      async function (v, d) { await act("place/add", Object.assign({ chapter: at.ch }, v)); d.close(); if (then) then(v.en.trim()); else did("加了新地点：" + v.zh); });
+  }
+  function newChapter() {
+    dialog('<h3>新的一章</h3><p class="tip">建好以后往里加照片、写标题和小记就行。路线图要另外做，没有地图也能正常看。<br>英文名会用在网址里，例如 Iceland 的网址是 …/iceland.html。</p><div class="fields">' + inp("中文名", "zh", "冰岛") + inp("英文名", "en", "Iceland") + inp("出发日期", "start", "", "", "date") + inp("一共几天", "days", "10", "", "number", "", ' min="1" max="60"') + "</div>" + foot.replace("OK", "建好"),
+      async function (v, d) { if (!v.start) throw new Error("还没有填出发日期"); if (!v.days) throw new Error("还没有填天数"); var j = await act("chapter/new", { zh: v.zh, en: v.en, start: v.start, days: +v.days }); d.close(); open(j.id, "cover"); did("建好了“" + v.zh + "”"); });
+  }
+  $("publish").onclick = async function () {
+    if (document.activeElement) document.activeElement.blur();
+    dialog('<h3>发布到网上</h3><p class="tip">正在检查…</p>');
+    var c; await line;
+    try { c = await post("publish/check"); } catch (e) { dialog('<h3>发布到网上</h3><p class="err">' + esc(e.message) + '</p><div class="row"><button class="btn" data-close>知道了</button></div>'); return; }
+    var pics = {}, rest = []; c.files.forEach(function (f) { var m = f[1].match(/^photos\/([^/]+\/\d\d-\d+)\./); if (m) pics[m[1]] = f[0]; else if (!/^photos\//.test(f[1])) rest.push(f[0] + " " + f[1]); });
+    var cnt = { 新: 0, 改: 0, 删: 0 }; Object.keys(pics).forEach(function (k) { cnt[pics[k]]++; });
+    var li = [cnt["新"] && "新加 " + cnt["新"] + " 张照片", cnt["改"] && "改了 " + cnt["改"] + " 张照片", cnt["删"] && "删掉 " + cnt["删"] + " 张照片", rest.length && "改了 " + rest.length + " 个其他文件", c.ahead && "还有 " + c.ahead + " 次以前的改动没传上去", c.pull && !c.bad.length && "GitHub 上有 " + c.pull + " 次别处做的更新，会先拿到这台 Mac 上"].filter(Boolean), none = !c.files.length && !c.ahead;
+    dialog("<h3>发布到网上</h3>" + (none ? '<p class="tip">没有新的改动，网上已经是最新的。</p>' : '<p class="tip">下面这些会传到 GitHub，所有人都能看到。</p><ul>' + li.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>") + (rest.length ? "<details><summary>看看是哪些文件</summary><div>" + esc(rest.join("\n")) + "</div></details>" : "") + (c.skip.length ? "<details><summary>这 " + c.skip.length + " 个文件不属于网站，不会传</summary><div>" + esc(c.skip.join("\n")) + "</div></details>" : "") +
+      (c.bad.length ? '<p class="err">先处理好这些才能发布：<br>' + c.bad.slice(0, 8).map(esc).join("<br>") + "</p>" : '<p class="err">' + esc(c.note) + "</p>") + '<div class="row"><button class="btn" data-close>' + (none || c.bad.length ? "关掉" : "先不发布") + "</button>" + (none || c.bad.length ? "" : '<button class="btn main" data-ok>确定发布</button>') + "</div>",
+      async function (v, d) { d.querySelector("[data-ok]").textContent = "正在上传…"; d.querySelector("[data-close]").hidden = true; try { var j = await send(d), now = await post("state"); if (now.chapters) { S = now; render(); } dialog("<h3>" + (j.done ? "发布好了" : "不用发布") + '</h3><p class="tip">' + esc(j.text) + '</p><div class="row"><a class="btn" target="_blank" href="' + esc(c.site) + '">打开网站 ↗</a><button class="btn main" data-close>好</button></div>'); } catch (e) { d.querySelector("[data-ok]").textContent = "再试一次"; d.querySelector("[data-close]").hidden = false; throw e; } });
+  };
+  // 开始上传，然后每秒问一次进度
+  async function send(d) {
+    var t0 = Date.now(), j;
+    sending = true;
+    try {
+      await post("publish/go");
+      for (;;) {
+        j = await post("publish/status");
+        if (!j.running) break;
+        d.querySelector(".tip").textContent = j.say + (Date.now() - t0 > 15000 ? " 照片多、网慢的时候要几分钟，先别关窗口。" : "");
+        await new Promise(function (r) { setTimeout(r, 800); });
+      }
+    } finally { sending = false; }
+    return j;
+  }
+  addEventListener("beforeunload", function (e) { if (waiting || sending || busy.length || (dirty && document.activeElement && document.activeElement.value !== document.activeElement.defaultValue)) e.preventDefault(); });
+
+  post("state").then(function (j) {
+    S = j.chapters ? j : S;
+    var m = decodeURIComponent(location.hash.slice(1)).split("/");
+    at = m[0] === "home" ? { ch: "", view: "home" } : S.chapters.some(function (c) { return c.id === m[0]; }) ? { ch: m[0], view: /^\d+$/.test(m[1]) ? +m[1] : m[1] || "cover" } : { ch: S.chapters[0].id, view: "cover" };
+    render();
+    if (!S.canPhoto) toast("这台 Mac 上的 python 还不能处理照片：文字能改、顺序能换，但加不了照片。重新双击“编辑网站”会问你要不要装。", "bad");
+  });
+})();
+</script>
+</body>
+</html>

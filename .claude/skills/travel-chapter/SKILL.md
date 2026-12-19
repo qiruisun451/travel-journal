@@ -5,6 +5,11 @@ description: 为这个中英双语旅行手记网站新增或完善一个旅行�
 
 # 旅行章节（Travel chapter）
 
+## 2026-12-17 维护记录
+
+当前入口为「编辑网站.command」及 tools/edit.py、edit.html。先读使用说明.md。首页用 site.js，章节默认 plate + map，先看 js/chapter.js、js/atlas.js，再看对应 CSS。旧版 full / days 仍保留。新版封面之后是地图、印样、下一章。照片和地图流程见 references。发布只在明确要求时进行，tools/publish.py 会核对 main 和可发布文件。不要全量暂存。以下历史流程与实文件冲突时按最新代码复核。
+
+
 这个网站是一本中英双语的旅行手记：首页是章节目录，每段旅程一个章节页。第一章「日本 · 十五日」已经完成，它就是所有后续章节的样板。做新章节时，先读一遍日本篇的实际文件，照着它的结构做，而不是凭记忆重造。用户有时会在两次会话之间用别的工具（如 DeepSeek）改代码，所以动手前先重新读文件。
 
 ## 项目结构
@@ -18,10 +23,11 @@ description: 为这个中英双语旅行手记网站新增或完善一个旅行�
 | `data/<id>-photos.js` | 由导入脚本生成的照片清单（文件 → 宽高），不要手改 |
 | `photos/<id>/DD-K.jpg` | 第 DD 天第 K 张，长边 1800px，无 EXIF |
 | `assets/chapters/<id>.jpg` | 章节插画，显示在首页章节列表那一行 |
-| `js/site.js` | 渲染首页与章节页 |
+| `js/site.js` + `css/style.css` | 渲染首页（章节页 2026.12.04 起不再用它们） |
+| `js/chapter.js` + `css/chapter.css` | 章节页（深色框架）：封面 → 01 全部照片（印样）→ 02 路线与每一天（右边地图钉住、按天飞过去慢慢画路线）→ 下一章；点照片进看图页（`#d<天>-<张>`）。地图也在这里画，读 `data/<id>-map.js` |
 | `references/ideas.md` | 已认可、待以后实施的想法（如首页真实世界地图） |
 | `references/inspiration.md` | 大改版前的参考调研记录（参考资料，不是规范） |
-| `js/map.js` + `css/map.css` + `data/<id>-map.js` + `data/map/*.json` | 路线图（Leaflet + 本地矢量底图）；路线备份在 `data/routes/<id>.geojson` |
+| `data/<id>-map.js` + `data/map/*.json` | 路线图数据（Leaflet + 本地矢量底图），由 `js/chapter.js` 画；路线备份在 `data/routes/<id>.geojson`。旧的 `js/map.js` + `css/map.css` 2026.12.04 已删除（在 git 历史里） |
 | `tools/import_photos.py` + `tools/picks/<id>.json` | 选片清单 → 压缩（日本 JPEG，第二章起 AVIF）→ 写清单 |
 | `打开旅行网站.command` | 用户双击打开本地网站（不用开 Claude）：调用 `serve.py --open`，上次双击起的还在就直接打开，否则新起一个并避开会话预览占着的端口 |
 | `打开旅行网站（手机）.command` | 同上，但 `serve.py --open --lan`：同一 Wi-Fi 的手机也能看；电脑上打开 `/__phone` 地址页（大字地址 + 二维码，二维码由 `tools/qr.swift` 用系统自带 CoreImage 生成）。电脑版和手机版的服务器靠 `X-Travel-Launcher: local / lan` 分开认 |
@@ -65,14 +71,14 @@ description: 为这个中英双语旅行手记网站新增或完善一个旅行�
 ## 新章节要碰的文件（第二章西藏时已全部改成按章节读取）
 
 - `tools/picks/<id>.json`：选片清单（来源文件夹 + 每天的照片），`python3 tools/import_photos.py <id>` 导入；已导入的默认跳过，换图或全部重做加 `--force`。第二章起 `format: "avif"`。
-- `data/<id>-map.js`：`window.CHAPTER_MAP`（面板、地名、每天路线、说明、图例、版权、可选的连接条）；`js/map.js` 只负责画。地名可加 `minor: true`，窄屏时只在选中当天才显示。
+- `data/<id>-map.js`：`window.CHAPTER_MAP`（面板、地名、每天路线、说明、图例、版权、可选的连接条）；`js/chapter.js` 只负责画。地名可加 `minor: true`，窄屏时只在选中当天才显示。
 - `data/routes/<id>.geojson`：每章路线的通用格式备份（`node tools/export_routes.mjs <id>` 从 `<id>-map.js` 导出），以后做"所有旅程的大地图"直接读它。改了路线就重新导出。
 - 底图：日本用国土地理院数据（`data/map/kansai.json`、`kanto.json`）；其他地区用 Natural Earth，`python3 tools/build_basemap_ne.py <下载文件夹> data/map/<名>.json 西 南 东 北`。
 - 没有 Timeline 时，路线从手机照片的定位生成：`python3 tools/route_from_photos.py <元数据.tsv> <首日> <末日> [终点坐标]`（坐标取整到约 2 km）。
 - 首页：`index.html` 每章加载 `data/<id>-photos.js`、`data/<id>.js`，再一行 `ALL_CHAPTERS.push`；`data/chapters.js` 加一项。首屏轮播汇总各章 `highlights`（宽屏只轮换横图、手机只轮换竖图，所以每章横竖都要有）；章节页顶部拼贴只用前 8 张。
 - 章节首屏（2026-12 定）：一张代表照片铺满一屏，标题、日期、一句导语、三个数字压在左下，右下"路线 ↓"。在 `data/<id>.js` 填 `coverShot: {day, shot}`、`introEn/introZh`（一句话概括这趟旅行，先写草稿请用户改）、`stats: [["13", "days", "天"], ...]`（天数、路线总里程可从 `<id>-map.js` 各段 `km` 相加、再加一个这趟特有的数字）。首屏不再放照片拼贴和路线地名串（与逐日、路线图重复）。
-- 章节页：复制 `japan.html` 为 `<id>.html`，换 title、description 和三个 `data/` 脚本（`-photos.js`、`.js`、`-map.js`）。
-- `js/site.js` 用 `"一二三四五六七八九十"[c.number - 1]` 生成"第几章"，超过十章时要改。
+- 章节页：复制 `japan.html` 为 `<id>.html`，换 title、description、og 标签和三个 `data/` 脚本（`-photos.js`、`.js`、`-map.js`）；`data/chapters.js` 的顺序决定“下一章”（最后一章接回第一章）。
+- 首页 `js/site.js` 用 `"一二三四五六七八九十"[c.number - 1]` 生成"第几章"，超过十章时要改（章节页的 `js/chapter.js` 用 `zhNum`，不受限）。
 
 ## 读 iPhone 照片的经验（西藏篇）
 

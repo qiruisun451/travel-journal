@@ -1,4 +1,4 @@
-// 由 tools/import_photos.py 生成，请勿手改。格式：文件 -> [宽, 高(, 格式)]
+// 由 tools/import_photos.py 或“编辑网站”生成，请勿手改。格式：文件 -> [宽, 高(, 格式)]
 window.PHOTOS = Object.assign(window.PHOTOS || {}, {"tibet/01-1.jpg":[1350,1800,"avif"],
 "tibet/01-2.jpg":[1800,1200,"avif"],
 "tibet/02-1.jpg":[1350,1800,"avif"],
@@ -104,6 +104,7 @@ window.PHOTOS = Object.assign(window.PHOTOS || {}, {"tibet/01-1.jpg":[1350,1800,
 "tibet/12-8.jpg":[1350,1800,"avif"],
 "tibet/13-1.jpg":[1350,1800,"avif"],
 "tibet/13-2.jpg":[1800,1200,"avif"]});
+window.PHOTO_SMALL = Object.assign(window.PHOTO_SMALL || {}, {"tibet": [480, 1000]});
 window.CAPTIONS = Object.assign(window.CAPTIONS || {}, {
  "tibet/01-1.jpg": ["Lhasa", "赛马场看台上的人群。拉萨"],
  "tibet/01-2.jpg": ["Lhasa", "赛前列队的骑手。拉萨"],

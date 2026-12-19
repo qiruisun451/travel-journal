@@ -17,3 +17,13 @@ vector tiles:
 Attribution: 地図データ © 国土地理院 (Geospatial Information Authority of Japan).
 The route lines and distances are drawn from the author's Timeline records and
 are illustrative, not navigation-grade tracks.
+
+## japan-fill-lines.json（两块之外的道路 / 铁路 / 河流）
+
+From OpenStreetMap via `tools/build_fill_osm.py`. 2026.12.05 thinned to match the
+GSI rectangles, so the two boxes no longer stand out ("像两个方框，割裂"):
+lines with a straight segment longer than 0.09° dropped (fan-shaped bad data near
+Lake Biwa), then only roads ≥ 0.05°, rail ≥ 0.03°, rivers ≥ 0.16° long kept,
+simplified 0.0008°. Density (line length per square degree, land windows) is now
+road ~20 / rail ~25 / river ~2, against GSI Kansai road 27 / rail 30 / river 1.
+1.57 MB → 0.38 MB. Attribution: © OpenStreetMap contributors.

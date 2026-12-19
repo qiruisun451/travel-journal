@@ -8,6 +8,7 @@ window.CHAPTERS = [
     metaEn: "15 days · 2026.10.05 – 2026.10.19",
     metaZh: "十五日",
     cover: "assets/chapters/japan.jpg",  // 章节插画，显示在首页章节列表里
+    paper: "#f9e9d3",                    // 手绘插画才写：画的纸色，插画完整显示、四周用这个颜色补齐。照片类封面不写，直接铺满
   },
   {
     id: "tibet",

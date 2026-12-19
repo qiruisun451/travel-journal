@@ -1,4 +1,4 @@
-// 由 tools/import_photos.py 生成，请勿手改。格式：文件 -> [宽, 高(, 格式)]
+// 由 tools/import_photos.py 或“编辑网站”生成，请勿手改。格式：文件 -> [宽, 高(, 格式)]
 window.PHOTOS = Object.assign(window.PHOTOS || {}, {"japan/01-1.jpg":[1350,1800],
 "japan/01-2.jpg":[1350,1800],
 "japan/01-3.jpg":[1350,1800],
@@ -87,6 +87,7 @@ window.PHOTOS = Object.assign(window.PHOTOS || {}, {"japan/01-1.jpg":[1350,1800]
 "japan/15-2.jpg":[1800,1200],
 "japan/15-3.jpg":[1800,1200],
 "japan/15-4.jpg":[1800,1200]});
+window.PHOTO_SMALL = Object.assign(window.PHOTO_SMALL || {}, {"japan": [480, 1000]});
 window.CAPTIONS = Object.assign(window.CAPTIONS || {}, {
  "japan/01-1.jpg": ["Tsutenkaku · Shinsekai", "商店街尽头的通天阁。新世界"],
  "japan/01-2.jpg": ["Shinsekai", "雨后湿漉漉的街。新世界"],

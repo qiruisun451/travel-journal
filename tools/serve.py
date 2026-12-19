@@ -16,16 +16,24 @@
 
 --lan 时，定位记录、git 仓库、工具脚本等内部文件一律返回 404，也不列目录。
 """
-import functools, html, io, http.server, os, socket, subprocess, sys, tempfile, threading, urllib.request, webbrowser
+import functools, html, io, http.server, os, socket, subprocess, sys, tempfile, threading, unicodedata, urllib.parse, urllib.request, webbrowser
 
 want_open = "--open" in sys.argv
 lan = "--lan" in sys.argv
 # 双击起的服务器带上这个标记；电脑版和手机版分开认，免得手机版误用了只听本机的那个
 LAUNCHER = ("lan" if lan else "local") if want_open else None
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# 网站用不到、也不该被别人看到的东西
-PRIVATE_NAMES = {"Timeline.json"}
-PRIVATE_DIRS = {"tools", "preview"}
+# 网站用不到、也不该被别人看到的东西（一律写小写：Mac 的文件名不分大小写，比对前都转成小写）
+PRIVATE_NAMES = {"timeline.json"}
+PRIVATE_DIRS = {"tools", "preview", "备份", "版本截图", "照片原图"}
+
+
+def clean_parts(url_path):
+    """把网址里的路径还原成文件名再比对：先解开 %2E 这类编码，再统一大小写，
+    不然 /timeline.json、/%2Egit 这样的写法能绕过检查。"""
+    path = url_path.split("?", 1)[0].split("#", 1)[0]
+    path = unicodedata.normalize("NFC", urllib.parse.unquote(path)).casefold()
+    return [p for p in path.replace("\\", "/").split("/") if p and p != "."]
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -36,13 +44,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
     def _is_private(self):
-        path = self.path.split("?", 1)[0].split("#", 1)[0]
-        parts = [p for p in path.split("/") if p]
-        if not parts:
-            return False
+        parts = clean_parts(self.path)
         return (any(p.startswith(".") for p in parts)  # .git .claude .gitignore 等
-                or parts[0] in PRIVATE_DIRS
-                or parts[-1] in PRIVATE_NAMES)
+                or any(p in PRIVATE_DIRS for p in parts[:1])
+                or any(p in PRIVATE_NAMES for p in parts))
 
     def send_head(self):
         if LAUNCHER == "lan" and self.path.split("?")[0] in ("/__phone", "/__phone.png"):
@@ -102,14 +107,8 @@ def lan_ip():
         s.close()
 
 
-args = [a for a in sys.argv[1:] if not a.startswith("--")]
-fixed = args[0] if args else os.environ.get("PORT")
-host = "0.0.0.0" if lan else "127.0.0.1"
-handler = functools.partial(Handler, directory=ROOT)
-
-
-def bind(port):
-    return http.server.ThreadingHTTPServer((host, port), handler)
+def bind(port, host="127.0.0.1", handler=Handler):
+    return http.server.ThreadingHTTPServer((host, port), functools.partial(handler, directory=ROOT))
 
 
 def running_here():
@@ -137,19 +136,9 @@ def open_pages(port):
         webbrowser.open("http://localhost:%d/" % port)
 
 
-if want_open and not fixed:
-    p = running_here()
-    if p:
-        print("网站已经在运行，直接打开：http://localhost:%d" % p)
-        if lan and lan_ip():
-            print("手机（连同一个 Wi-Fi）打开：http://%s:%d" % (lan_ip(), p))
-        open_pages(p)
-        sys.exit(0)
-
-if fixed:
-    httpd = bind(int(fixed))  # 指定了端口就只用它，被占用时照常报错
-else:
-    for port in range(8765, 8785):
+def free_port(first=8765, host="127.0.0.1", handler=Handler):
+    """从 first 起找一个空端口，返回起好的服务器。"""
+    for port in range(first, first + 20):
         try:
             # macOS 允许 127.0.0.1:端口 和别人的 0.0.0.0:端口 同时绑定，所以先试着连一下，
             # 有人在应答就当它被占了
@@ -158,22 +147,40 @@ else:
         except ConnectionRefusedError:
             pass
         except OSError:
-            print("Port %d is busy (another session's preview?), trying %d" % (port, port + 1), flush=True)
+            print("端口 %d 有别的程序在用，换 %d。" % (port, port + 1), flush=True)
             continue
         try:
-            httpd = bind(port)
-            break
+            return bind(port, host, handler)
         except OSError:
-            print("Port %d is busy (another session's preview?), trying %d" % (port, port + 1), flush=True)
-    else:
-        sys.exit("No free port between 8765 and 8784")
+            print("端口 %d 有别的程序在用，换 %d。" % (port, port + 1), flush=True)
+    sys.exit("从 %d 到 %d 的端口都被占着，重启一下电脑再试。" % (first, first + 19))
 
-port = httpd.server_address[1]
-with httpd:
-    print("Serving %s at http://localhost:%d" % (ROOT, port), flush=True)
-    if want_open:
-        threading.Timer(0.3, open_pages, [port]).start()
-        print("\n网站已打开。关掉这个窗口（或按 Ctrl+C）网站就停了。\n", flush=True)
-    if lan and lan_ip():
-        print("On your phone (same network): http://%s:%d" % (lan_ip(), port), flush=True)
-    httpd.serve_forever()
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    fixed = args[0] if args else os.environ.get("PORT")
+    host = "0.0.0.0" if lan else "127.0.0.1"
+    if want_open and not fixed:
+        p = running_here()
+        if p:
+            print("网站已经在运行，直接打开：http://localhost:%d" % p)
+            if lan and lan_ip():
+                print("手机（连同一个 Wi-Fi）打开：http://%s:%d" % (lan_ip(), p))
+            open_pages(p)
+            sys.exit(0)
+
+    # 指定了端口就只用它，被占用时照常报错
+    httpd = bind(int(fixed), host) if fixed else free_port(8765, host)
+    port = httpd.server_address[1]
+    with httpd:
+        print("Serving %s at http://localhost:%d" % (ROOT, port), flush=True)
+        if want_open:
+            threading.Timer(0.3, open_pages, [port]).start()
+            print("\n网站已打开。关掉这个窗口（或按 Ctrl+C）网站就停了。\n", flush=True)
+        if lan and lan_ip():
+            print("On your phone (same network): http://%s:%d" % (lan_ip(), port), flush=True)
+        httpd.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

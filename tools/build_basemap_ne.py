@@ -8,7 +8,7 @@ into a folder, then:
   python3 tools/build_basemap_ne.py <ne-folder> <out.json> <west> <south> <east> <north>
 
 Output layers: water (lakes), glacier, river, road, border — the same
-{layer: [Feature, ...]} shape map.js reads.
+{layer: [Feature, ...]} shape js/chapter.js reads.
 """
 import json, sys
 from shapely.geometry import box, mapping, shape

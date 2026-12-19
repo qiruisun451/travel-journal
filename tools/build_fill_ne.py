@@ -3,7 +3,7 @@
 The Japan base maps (data/map/kansai.json, kanto.json, from GSI) cover only two
 rectangles; a map spanning both needs sea and lakes in between. This writes the
 sea (map box minus land) and lakes, clipped to the map box minus the detailed
-rectangles, as a small extra layer file that map.js loads alongside the others.
+rectangles, as a small extra layer file that js/chapter.js loads alongside the others.
 
   python3 tools/build_fill_ne.py <ne-folder> <out.json> W,S,E,N  [W,S,E,N ...detailed boxes to leave out] [--tol 0.02]
 

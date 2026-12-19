@@ -1,4 +1,4 @@
-/* 日本篇路线图配置：由 js/map.js 读取。一张大图（关西 + 关东）。
+/* 日本篇路线图配置：由 js/chapter.js 读取。一张大图（关西 + 关东）。
    路线：Timeline 的每段交通（tools/legs_from_timeline.py）→ 铁路段沿 OSM 铁路、巴士/汽车段沿 OSM 公路
    （tools/snap_routes.py），km 为沿线里程。导出 GeoJSON 备份：node tools/export_routes.mjs japan */
 window.CHAPTER_MAP = {
@@ -41,6 +41,7 @@ window.CHAPTER_MAP = {
      139.95
     ]
    ],
+   "cover": [[33.9, 134.6], [36.2, 140.4]],
    "minZoom": 6,
    "maxZoom": 12,
    "days": [

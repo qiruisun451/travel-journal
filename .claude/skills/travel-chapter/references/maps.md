@@ -1,5 +1,12 @@
 # 路线图
 
+## 2026-12-17 维护记录
+
+大地图的拍摄点、照片条和分组在 js/atlas.js，地图绘制在 js/chapter.js 的 makeMap。新增章节别漏掉 data/<id>-places.js。先按英文名和 also 精确匹配，再从右到左按「 · 」分段匹配。底图请求等待封面或首次滚动，直达链接跳过等待。检查日本第 8、15 日、西藏第 9 日和窗口窄宽往返，核对遮罩、数字、走一遍按钮及返回原位。
+
+
+> 2026.12.04 起章节页的地图由 `js/chapter.js` 画（深色配色、按天飞过去、路线带小圆点慢慢画出），数据仍读 `data/<id>-map.js` 的 `window.CHAPTER_MAP`。下文提到的 `js/map.js` / `css/map.css` 是旧版，2026.12.04 已删除（要看可以从 git 历史取）；其中关于数据格式、找路、核对直线的部分仍然有效。
+
 ## 现在的做法（日本篇）
 
 - Leaflet（本地 vendor 在 `js/vendor/leaflet/`），不用在线瓦片；底图是本地 GeoJSON（水系、海岸线、铁路、主干道、河流），用 canvas 渲染。
@@ -23,7 +30,12 @@
 
 ## 修过的坑（改地图样式或加图层时要重新确认）
 
-- `css/style.css` 里全局的 `img, svg { max-width: 100% }` 会把 Leaflet 自定义 pane 里的 SVG 压成 0 宽，路线全部消失。`css/map.css` 里有覆盖规则 `.chapter-maps .leaflet-pane svg, canvas { max-width: none !important }`，别删。
+- `css/style.css` 里全局的 `img, svg { max-width: 100% }` 会把 Leaflet 自定义 pane 里的 SVG 压成 0 宽，路线全部消失。旧版 `css/map.css` 里有覆盖规则；新的 `css/chapter.css` 只给 `img` 加了 `max-width`，不碰 `svg`，以后也别给 `svg` 加。
 - 站点坐标要核对，日本篇的强罗一度被放在了箱根汤本的位置。
 - 地图容器尺寸变化（字体加载、窗口缩放）后，`ResizeObserver` 会重新 `fitBounds`，直到用户自己拖动或缩放为止（`userMoved` 标记）。
 - 底图 JSON 先瘦身再提交：日本篇从 5.3 MB 降到 2.3 MB，缩放到 12 级也看不出差别。
+- 底图两种数据拼在一起时，疏密要一致（2026.12.05 用户："关西关东像两个方框，画面割裂"）：日本篇两块是国土地理院（只有主干道和大河），外面是 OSM，原来河流密了几十倍、道路约三倍。量法：在陆地上取几个经纬度窗口，比"每平方度的线长"，按图层调到差不多；坏数据（一条线里有很长的直段，画出来呈扇形）先删掉。具体阈值见 `data/map/README.md`。
+- 飞行中变糊、一格一格跳（2026.12.05 用户："放大到一半非常糊"；2026.12.07："细节一帧一帧跳出来，不丝滑"）：Leaflet 的 canvas / svg 渲染器飞行时不重画，只把旧画面用 CSS 拉大，飞完才重画。先试过每 0.6 级 `_reset()` 一次——每次 30–50ms（要重新投影所有点），看起来就是一格一格跳，已废弃。现在底图和全程的奶白细线不用 Leaflet 的图层，`makeMap` 里自己画两块 canvas（`cvBase` 在图版下面、`cvRoute` 在图版和地名上面）：载入时每个要素投影一次存成 Path2D（参考比例 Z0=10 的像素坐标、原点取区域中心，坐标小、float32 够准），每个 `move/zoom` 事件用 microtask 合并后只换 `setTransform` 和线宽（线宽 ÷ 比例），按要素外框裁掉画面外的。实测一帧（含 Leaflet 自己的移动 + GPU 提交）日本约 5ms、西藏约 2ms。当天朱线和悬停用的隐形粗线仍是 svg。只有一份底图，没有大小两份。
+- 因为底图是自己按事件画的，Leaflet 自带的 CSS 缩放动画（`zoomanim`）它跟不上：两张地图都设了 `zoomAnimation: false`，右边地图的加减号、双击改成 0.4 秒的 `flyTo`（`map.zoomIn/zoomOut/setZoomAround` 被替换）。以后加新的底图图层，要加进 `baseLayers`，不要再用 `L.geoJSON` 加到地图上，否则飞行中又会被拉大。
+- 天与天之间的平移（`glide()`）：逐帧挪 `map._mapPane` 并发 `move`，结束发 `moveend`，跟 Leaflet 自己的 panBy 一样；底图每帧自己重画（见上一条），不会露白；挪过 0.35 屏时 `redrawAll()` 只重画路线的 svg。路线的 svg 渲染器显式建成 padding 0.6（`rr(pane)`），默认 0.1 平移一点就把线截掉。
+- 镜头会"冲出去再弹回来"：主图设了 `maxBounds`，Leaflet 在每次 `moveend` 后自动 `panInsideBounds`（0.25 秒的小平移）。所以自己算的镜头目标都要先过 `map._limitCenter(c, z, maxBounds)`（`clampC()`）。测法：换天时数 `moveend`，出现两次就是被弹回了。

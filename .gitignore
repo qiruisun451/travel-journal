@@ -5,3 +5,9 @@ preview/
 !.claude/skills/
 *.log
 版本截图/
+备份/
+照片原图/
+_sample-atlas.*
+_sample-cover.*
+assets/花押logo.png
+__pycache__/

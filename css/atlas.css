@@ -1,0 +1,227 @@
+/* 图版封面 + 大地图（2026.12.16）。只在 <body data-cover="plate"> / <body data-layout="map"> 时起作用，
+   改回 "full" / "days" 就是旧版，css/chapter.css 不受影响。颜色、字号都用 chapter.css 开头的变量。 */
+
+/* ===== 图版封面：照片像画廊墙上的一幅，标题压在下沿；下面一排 标题 | 导语 | 数字 | 小路线图，一屏之内 ===== */
+[data-cover="plate"] .cover { --t: clamp(64px, 8.6vw, 140px); height: auto; min-height: 0; overflow: visible; padding: clamp(60px, 8.4vh, 92px) var(--edge) clamp(20px, 3.4vh, 36px) var(--gut); }
+[data-cover="plate"] .cover::after { display: none; }
+[data-cover="plate"] .cv-plate { position: relative; height: min(62svh, 47vw); min-height: 300px; overflow: hidden; background: var(--ph); }
+[data-cover="plate"] .cv-plate::before { content: ""; position: absolute; inset: -20px; background: var(--low) center / cover no-repeat; filter: blur(14px); }
+[data-cover="plate"] .cv-plate::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(44% 34% at 100% 100%, rgba(14, 13, 11, 0.6), rgba(14, 13, 11, 0)), linear-gradient(to top, rgba(14, 13, 11, 0.42), rgba(14, 13, 11, 0) 34%); }
+[data-cover="plate"] .cv-cap { position: absolute; z-index: 1; right: 18px; bottom: 13px; font-size: var(--fs-s); letter-spacing: 0.04em; color: var(--ink); text-shadow: 0 0 3px rgba(0, 0, 0, 0.6), 0 1px 10px rgba(0, 0, 0, 0.8); }
+[data-cover="plate"] .cover-text { position: relative; left: auto; right: auto; bottom: auto; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(220px, 23vw); gap: 0 clamp(28px, 3.3vw, 60px); align-items: start; padding-left: clamp(16px, 2.2vw, 36px); }
+[data-cover="plate"] .cover-text > div:first-child { display: flex; flex-direction: column; margin-top: calc(var(--t) * -0.6); }
+[data-cover="plate"] .cover h1 { margin-top: 0; }
+[data-cover="plate"] .cover h1 .zh { font-size: var(--t); text-shadow: 0 2px 26px rgba(0, 0, 0, 0.4); white-space: nowrap; }
+[data-cover="plate"] .cover h1 .en { font-size: clamp(22px, 2vw, 30px); margin-top: 12px; padding-left: 0.12em; }
+[data-cover="plate"] .cv-eyebrow { order: 1; margin-top: 12px; padding-left: 0.2em; font-size: var(--fs-s); color: var(--mute); }
+[data-cover="plate"] .cv-dates { order: 2; margin-top: 2px; padding-left: 0.2em; font-size: var(--fs-s); color: var(--mute); }
+[data-cover="plate"] .cv-side { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 clamp(24px, 2.8vw, 48px); max-width: none; padding-top: clamp(20px, 3vh, 30px); }
+[data-cover="plate"] .cv-intro { max-width: 25em; font-size: 16px; text-wrap: pretty; }
+[data-cover="plate"] .cv-intro .en { font-size: var(--fs-s); line-height: 1.5; color: var(--mute); }
+[data-cover="plate"] .stats { flex-direction: column; gap: 10px; margin: 4px 0 0; padding: 0; border: 0; }
+[data-cover="plate"] .stats li { display: flex; align-items: baseline; gap: 8px; }
+[data-cover="plate"] .stats b { font-size: clamp(22px, 1.9vw, 28px); min-width: 2.4em; text-align: right; }
+[data-cover="plate"] .stats li > span { margin: 0; font-size: var(--fs-xs); white-space: nowrap; }
+/* 小路线图：载入时从头画一遍，点一下去大地图 */
+.cv-mini { display: block; margin-top: clamp(16px, 2.6vh, 26px); color: var(--mute); }
+.cv-mini svg { display: block; width: 100%; max-height: 23svh; overflow: visible; }
+.cv-mini .ln path { fill: none; stroke: var(--seal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1 1.2; stroke-dashoffset: 1.1; animation: cvDraw linear both; }
+.cv-mini .ln path.tr { stroke-width: 1.5; stroke-dasharray: 0.5 4; stroke-dashoffset: 0; animation-name: cvFade; }
+@keyframes cvDraw { from { stroke-dashoffset: 1.1; } to { stroke-dashoffset: 0; } }
+@keyframes cvFade { from { opacity: 0; } to { opacity: 1; } }
+.cv-mini .mk circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.cv-mini .mk text { font-family: var(--zh); font-size: 40px; fill: var(--soft); letter-spacing: 0.04em; paint-order: stroke; stroke: var(--paper); stroke-width: 12px; stroke-linejoin: round; transition: fill 250ms; }
+.cv-mini .go { display: block; margin-top: 8px; font-size: var(--fs-s); text-align: right; transition: color 250ms; }
+.cv-mini:hover .go { color: var(--seal); } .cv-mini:hover .mk text { fill: var(--ink); }
+.cv-mini:focus-visible { outline: 1px solid var(--seal); outline-offset: 6px; }
+
+/* ===== 大地图 ===== */
+.atlas { padding-top: clamp(56px, 9vh, 92px); }
+.atlas > .sec-head { margin: 0 var(--edge) 0 var(--gut); }
+.atl { --foot: 180px; position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: var(--paper); }
+.atl-map { position: absolute; inset: 0; z-index: 0; }
+.atl-map #map { background: var(--land); }
+/* 上下两道渐变：标题、目录、照片条垫在深色上，地图往页面里融。放在地图里面、加减号和署名（1000）下面 */
+.atl-veil { position: absolute; inset: 0; z-index: 700; pointer-events: none; background: linear-gradient(var(--paper), rgba(14, 13, 11, 0.62) 42%, rgba(14, 13, 11, 0)) top / 100% 240px no-repeat, linear-gradient(to top, var(--paper) 30%, rgba(14, 13, 11, 0.66) 62%, rgba(14, 13, 11, 0.2) 82%, rgba(14, 13, 11, 0)) bottom / 100% calc(var(--foot) + 80px) no-repeat; transition: background-size 600ms var(--ease); }
+.atl.roamed.is-all .atl-veil { background-size: 100% 200px, 100% 110px; }
+
+/* 左上：第几天 · 标题 · 日期 · 小记；全程时是路线和一句提示 */
+.atl-hud { position: absolute; z-index: 3; left: var(--gut); top: clamp(20px, 3.4vh, 34px); display: flex; align-items: flex-start; gap: clamp(14px, 1.5vw, 24px); max-width: min(64vw, 900px); pointer-events: none; }
+.atl-hud .n { min-width: 1.02em; font-size: clamp(50px, 4.6vw, 68px); line-height: 0.86; color: var(--seal); font-variant-numeric: lining-nums tabular-nums; }
+.atl-hud .n.zh { font-family: var(--zh); font-size: clamp(26px, 2.3vw, 34px); line-height: 1.12; color: var(--ink); letter-spacing: 0.08em; white-space: nowrap; }
+.atl-hud h3 { font-weight: 400; font-family: var(--zh); font-size: clamp(20px, 1.75vw, 26px); line-height: 1.3; letter-spacing: 0.03em; word-break: keep-all; text-wrap: balance; }
+.atl-hud h3 .en { display: block; margin-top: 3px; font-family: var(--font); font-size: var(--fs-m); letter-spacing: 0; color: var(--soft); }
+.atl-hud .m { margin-top: 6px; font-size: var(--fs-s); color: var(--mute); font-variant-numeric: lining-nums; }
+.atl-hud .note { margin-top: 8px; max-width: 36em; font-size: 16px; line-height: 1.7; color: var(--ink); }
+.atl-hud .zh + .t .m { margin-top: 4px; font-size: var(--fs-m); color: var(--soft); }
+.atl-hud .line { margin-top: 5px; font-size: var(--fs-m); line-height: 1.6; letter-spacing: 0.03em; color: var(--ink); word-break: keep-all; }
+.atl-hud .line .dash { color: var(--faint); }
+.atl-hud .hint { margin-top: 5px; font-size: var(--fs-s); color: var(--mute); }
+.atl-hud .hint i { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--seal); vertical-align: 0.05em; }
+.atl-hud .line, .atl-hud .hint { transition: opacity 300ms; }
+.roamed .atl-hud .line, .roamed .atl-hud .hint { opacity: 0; }   /* 放大到某一处时，全程的文字让开 */
+.atl-hud .swap, .atl-strip.swap { animation: hudIn 700ms var(--ease) both; }
+
+/* 右上：走一遍 · 回到全程 · 加减号 */
+.atl-tools { position: absolute; z-index: 4; right: calc(var(--edge) + 42px); top: clamp(20px, 3.4vh, 34px); display: flex; gap: 10px; }
+.atl-tools button { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 13px; font-size: var(--fs-s); line-height: 1; color: var(--soft); background: rgba(14, 13, 11, 0.8); border: 1px solid var(--rule); transition: color 250ms, border-color 250ms; }
+.atl-tools button[hidden] { display: none; }
+.atl-tools button:hover { color: var(--ink); border-color: rgba(235, 229, 217, 0.3); }
+.atl-play i { width: 0; height: 0; border: 4.5px solid transparent; border-left: 8px solid var(--seal); border-right: 0; }
+.playing .atl-play i { width: 8px; height: 9px; border: solid var(--seal); border-width: 0 2.5px; }
+.atl .leaflet-control-zoom { margin: clamp(20px, 3.4vh, 34px) var(--edge) 0 0 !important; }
+.atl .leaflet-control-attribution { margin: 0 var(--edge) calc(var(--foot) + 8px) 0 !important; padding: 0 !important; }
+
+/* 底下（全程）：行程目录，四栏；指一下亮出那天的路线，点一下飞过去 */
+.atl-index { position: absolute; z-index: 3; left: var(--gut); right: var(--edge); bottom: clamp(16px, 2.6vh, 26px); transition: opacity 450ms ease, transform 700ms var(--ease), visibility 0s; }
+.atl-index .itin { margin: 0; columns: auto; display: grid; grid-template-columns: repeat(4, minmax(0, auto)); justify-content: space-between; column-gap: clamp(20px, 2.4vw, 40px); border-top: 1px solid var(--rule); padding-top: 10px; }
+.atl-index .itin li { grid-column: var(--c4); grid-row: var(--r4); min-width: 0; }
+.atl-index .itin a { grid-template-columns: 1.9em minmax(0, 1fr); gap: 8px; padding: 5px 0; border: 0; font-size: var(--fs-s); }
+.atl-index .itin .t { color: var(--soft); }
+.atl-index .itin a:hover .t, .atl-index .itin a:hover .n { color: var(--ink); }
+.atl-index .itin a:hover .n { color: var(--seal); }
+.is-day .atl-index, .roamed .atl-index { opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity 300ms ease, transform 500ms var(--ease), visibility 0s 500ms; }
+
+/* 底下（某一天）：一行说明 + 当天的照片 + 日期条 */
+.atl-day { position: absolute; z-index: 3; left: var(--gut); right: var(--edge); bottom: 66px; opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity 250ms ease, transform 400ms var(--ease), visibility 0s 400ms; }
+.is-day .atl-day { opacity: 1; visibility: visible; transform: none; transition: opacity 600ms ease 120ms, transform 900ms var(--ease) 120ms, visibility 0s; }
+.atl-row { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 9px; font-size: var(--fs-m); }
+.atl-cap { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+.atl-cap .en { margin-left: 0.7em; font-size: var(--fs-s); color: var(--mute); }
+.atl-cap .dim { font-size: var(--fs-s); color: var(--mute); }
+.atl-cap b { margin-right: 0.6em; font-weight: 400; color: var(--seal); font-variant-numeric: lining-nums; }
+.atl-next { flex: none; font-size: var(--fs-s); color: var(--soft); transition: color 250ms; }
+.atl-next em { font-style: normal; color: var(--mute); margin-right: 0.3em; }
+.atl-next:hover, .atl-next:hover em { color: var(--seal); }
+.atl-strip.tiles { flex-wrap: nowrap; gap: 6px; }
+.atl-strip.tiles::after { content: none; }
+.atl-strip a { cursor: zoom-in; }
+.atl-strip a img { transition: opacity 700ms var(--ease), filter 300ms ease; }
+@media (hover: hover) { .atl-strip a:hover img.ok { filter: brightness(1.1); } .atl-strip a:hover { box-shadow: 0 0 0 1.5px var(--seal); } }
+.atl .daybar { left: var(--gut); right: var(--edge); bottom: clamp(12px, 2vh, 20px); opacity: 0; visibility: hidden; transition: opacity 300ms ease, visibility 0s 300ms; }
+.atl.is-day .daybar { opacity: 1; visibility: visible; transition: opacity 600ms ease 120ms, visibility 0s; }
+
+/* 拍照的点 */
+.sp-icon { background: none; border: 0; }
+.sp { position: relative; width: 0; height: 0; cursor: pointer; opacity: 0; transform: scale(0.3); transition: opacity 320ms ease, transform 420ms var(--ease); }
+.sp.on { opacity: 1; transform: none; transition: opacity 420ms ease calc(var(--i) * 14ms), transform 620ms cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--i) * 14ms); }
+.sp i { position: absolute; border-radius: 50%; font-style: normal; transition: transform 300ms var(--ease), box-shadow 300ms ease; }
+.sp .pin { left: -6px; top: -6px; width: 12px; height: 12px; background: var(--seal); box-shadow: 0 0 0 2px var(--land), 0 0 0 3px rgba(235, 229, 217, 0.72); }
+.sp.road .pin { left: -4px; top: -4px; width: 8px; height: 8px; box-shadow: 0 0 0 1.5px var(--land), 0 0 0 2.2px rgba(235, 229, 217, 0.45); }
+.sp .pin::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; }   /* 好点中一点 */
+.sp .ring { left: -15px; top: -15px; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-size: 13px; line-height: 1; color: #fff8ee; background: var(--seal); box-shadow: 0 0 0 2px var(--land), 0 0 0 3px rgba(235, 229, 217, 0.72); font-variant-numeric: lining-nums tabular-nums; }
+.sp .nm { position: absolute; white-space: nowrap; font-family: var(--zh); font-weight: 400; font-size: var(--fs-s); line-height: 20px; letter-spacing: 0.04em; color: var(--ink); text-shadow: 0 0 3px var(--land), 0 0 6px var(--land), 0 0 12px var(--land), 0 1px 2px var(--land); transition: opacity 250ms, color 250ms; }
+.sp.many .nm { font-size: var(--fs-m); }
+.sp { --d: 13px; } .sp.many { --d: 22px; }
+.sp.nr .nm { left: var(--d); top: -10px; } .sp.nl .nm { right: var(--d); top: -10px; }
+.sp.nt .nm { left: 0; bottom: calc(var(--d) - 3px); transform: translateX(-50%); } .sp.nb .nm { left: 0; top: calc(var(--d) - 3px); transform: translateX(-50%); }
+.sp.nrt .nm, .sp.nrb .nm { left: calc(var(--d) * 0.62); } .sp.nlt .nm, .sp.nlb .nm { right: calc(var(--d) * 0.62); }
+.sp.nrt .nm, .sp.nlt .nm { bottom: calc(var(--d) * 0.3); } .sp.nrb .nm, .sp.nlb .nm { top: calc(var(--d) * 0.3); }
+.sp.off .nm, .zooming .sp .nm { opacity: 0; }
+.sp-icon:hover .sp i, .sp-icon.cur .sp i, .sp-icon.hot .sp i { transform: scale(1.3); box-shadow: 0 0 0 2px var(--land), 0 0 0 3.4px #fff8ee, 0 0 18px 4px rgba(214, 73, 47, 0.55); }
+.sp-icon:hover .sp .nm, .sp-icon.cur .sp .nm, .sp-icon.hot .sp .nm { opacity: 1; color: #fff8ee; }
+.sp-icon.cur, .sp-icon.hot { z-index: 9999 !important; }
+
+/* 大地图上原有的站点和日号：站点让位给红点，日号只在指着目录 / 路线时才需要，平时收起来 */
+.atl .stop-icon.atl-off { display: none; }
+.atl .stop-icon.atl-nolbl .lbl { display: none; }
+.atl .lmap.overview .stop:not(.minor) .lbl { opacity: 0.5; }
+.atl .lmap.overview .stop .dot { opacity: 0.5; }
+.atl .stop .lbl b { font-size: 13px; color: var(--soft); }
+.atl .stop .lbl em { display: none; }
+.atl .stop.on .lbl { opacity: 1; }
+.atl .badge { display: none; }
+.geo-label { transition: opacity 300ms; } .geo-label.atl-hid { opacity: 0; }
+.atl button:focus-visible, .atl a:focus-visible { outline: 1px solid var(--seal); outline-offset: 3px; }
+
+/* 浮出来的照片卡片 */
+.atl-card { position: absolute; z-index: 8; left: 0; top: 0; max-width: calc(100% - 28px); max-height: calc(100% - 28px); overflow: auto; overscroll-behavior: contain; padding: 15px 18px 11px; background: rgba(18, 17, 15, 0.95); border: 1px solid rgba(235, 229, 217, 0.14); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55); opacity: 0; visibility: hidden; transform: scale(0.95); transition: opacity 200ms ease, transform 300ms var(--ease), visibility 0s 300ms; scrollbar-width: none; }
+.atl-card::-webkit-scrollbar { display: none; }
+.atl-card.on { opacity: 1; visibility: visible; transform: none; transition: opacity 200ms ease, transform 340ms var(--ease), visibility 0s; }
+.atl-card.snap { transition: none; }
+.ac-h { display: flex; align-items: baseline; gap: 0.6em; }
+.ac-h b { font-family: var(--zh); font-weight: 400; font-size: 21px; line-height: 1.3; letter-spacing: 0.05em; color: var(--ink); white-space: nowrap; }
+.ac-h em { min-width: 0; font-size: var(--fs-s); color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ac-x { display: none; margin-left: auto; padding: 0 4px 0 16px; font-size: 24px; line-height: 1; color: var(--soft); }
+.ac-k { margin-top: 1px; font-size: var(--fs-xs); color: var(--mute); letter-spacing: 0.03em; }
+.ac-n { margin-top: 5px; font-size: 13px; line-height: 1.55; color: var(--soft); }
+.ac-ps { margin-top: 11px; }
+.ac-row { display: flex; gap: 4px; } .ac-row + .ac-row { margin-top: 4px; }
+.ac-row a { flex: none; display: block; overflow: hidden; background: var(--ph); cursor: zoom-in; }
+.ac-row img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 400ms ease, filter 300ms ease; }
+.ac-row img.ok { opacity: 1; }
+@media (hover: hover) { .ac-row a:hover img { filter: brightness(1.12); } }
+.ac-foot { margin-top: 9px; min-height: 1.5em; font-size: var(--fs-xs); color: var(--mute); }
+
+/* 印样松一点：缝加宽、上下留白加大（"下面的照片墙和地图版信息又太密集"） */
+[data-layout="map"] .sheet { padding-top: clamp(96px, 14vh, 150px); padding-bottom: clamp(72px, 11vh, 120px); }
+[data-layout="map"] .sheet-grid { gap: 8px; margin-top: 30px; }
+
+@media (max-width: 1180px) and (min-width: 901px) {
+  .atl-index .itin { grid-template-columns: repeat(3, minmax(0, auto)); }
+  .atl-index .itin li { grid-column: var(--c3); grid-row: var(--r3); }
+  [data-cover="plate"] .cover-text { grid-template-columns: auto minmax(0, 1fr); }
+  [data-cover="plate"] .cv-mini { display: none; }
+}
+
+/* ===== 窄屏：地图在上（固定高），下面依次是日期条、标题和小记、照片或目录 ===== */
+@media (max-width: 900px) {
+  [data-cover="plate"] .cover { --t: clamp(68px, 21vw, 130px); padding: 92px var(--edge) 8px; }
+  [data-cover="plate"] .cv-plate { height: 50svh; min-height: 260px; margin: 0 calc(var(--edge) * -1); }
+  [data-cover="plate"] .cv-cap { right: var(--edge); bottom: 10px; font-size: var(--fs-xs); }
+  [data-cover="plate"] .cover-text { grid-template-columns: 1fr; padding-left: 0; }
+  [data-cover="plate"] .cv-side { grid-template-columns: 1fr; padding-top: 22px; }
+  [data-cover="plate"] .cv-intro { max-width: none; font-size: var(--fs-b); }
+  [data-cover="plate"] .stats { flex-direction: row; justify-content: space-between; gap: 14px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--rule); }
+  [data-cover="plate"] .stats li { display: block; }
+  [data-cover="plate"] .stats b { min-width: 0; text-align: left; font-size: 28px; }
+  [data-cover="plate"] .stats li > span { margin-top: 5px; white-space: normal; }
+  [data-cover="plate"] .cv-mini { display: none; }   /* 紧接着就是大地图 */
+
+  [data-layout="map"] .top { position: absolute; }   /* 花押跟着封面滚走，不压在下面的文字上；看图页里另有一枚 */
+  .atlas { padding-top: 64px; }
+  .atlas > .sec-head { margin: 0 var(--edge); border-bottom: 0; }
+  .atl { height: auto; min-height: 0; overflow: visible; display: flex; flex-direction: column; }
+  .atl-veil { display: none; }
+  .atl-map { position: relative; inset: auto; order: 1; height: clamp(280px, 39svh, 380px); overflow: hidden; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .atl .daybar { order: 2; position: static; display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; opacity: 1; visibility: visible; border-bottom: 1px solid var(--rule); scroll-snap-type: x proximity; }
+  .atl .daybar::-webkit-scrollbar { display: none; }
+  .atl .daybar button { flex: 0 0 auto; min-width: 46px; padding: 13px 0 12px; border-top: 0; box-shadow: none; font-size: var(--fs-m); }
+  .atl .daybar .all { min-width: 68px; }
+  .atl .daybar button.on { color: var(--ink); border: 0; box-shadow: inset 0 -2px 0 var(--seal); }
+  .atl-hud { order: 3; position: static; max-width: none; margin: 22px var(--edge) 0; gap: 14px; pointer-events: auto; }
+  .atl-hud .n { font-size: 46px; } .atl-hud .n.zh { display: none; }
+  .atl-hud .zh + .t .m { margin-top: 0; }
+  .atl-hud h3 { font-size: 21px; }
+  .atl-hud .line { font-family: var(--zh); font-size: var(--fs-b); line-height: 1.85; }
+  .atl-hud .note { font-size: var(--fs-b); line-height: 1.75; }
+  .atl-index, .atl-day { order: 4; position: static; margin: 18px var(--edge) 0; transform: none !important; }
+  .is-day .atl-index, .is-all .atl-day { display: none; }
+  .roamed.is-all .atl-index { opacity: 1; visibility: visible; }
+  .atl-index .itin { display: block; padding-top: 0; }
+  .atl-index .itin a { padding: 11px 0 10px; border-bottom: 1px solid var(--rule); font-size: var(--fs-m); }
+  .atl-index .itin .t { color: var(--ink); }
+  .atl-row { flex-direction: column-reverse; gap: 16px; margin: 0; }
+  .atl-day { display: flex; flex-direction: column; }
+  .atl-strip { order: 1; margin-top: 0; } .atl-row { order: 2; margin-top: 18px; }
+  .atl-strip.tiles.day-tiles { margin-top: 0; gap: 4px; }
+  .atl-cap { display: none; }
+  .atl-next { align-self: stretch; padding: 15px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: var(--fs-m); text-align: left; color: var(--ink); }
+  .atl-tools { order: 0; top: auto; right: 10px; z-index: 4; position: absolute; margin-top: 10px; }
+  .atl-tools button { height: 34px; }
+  .atl .leaflet-control-attribution { margin: 0 8px 4px 0 !important; }
+  .sp .nm { font-size: 13px; } .sp.many .nm { font-size: var(--fs-s); }
+  .sp .ring { left: -13px; top: -13px; width: 26px; height: 26px; font-size: 12px; } .sp.many { --d: 19px; }
+  .sp .pin::after { inset: -12px; }
+  /* 点一个地方：从屏幕底下推上来一张 */
+  .atl-card.bottom { position: fixed; z-index: 25; left: 0; right: 0; top: auto; bottom: 0; max-width: none; max-height: 74svh; padding: 16px 16px calc(14px + env(safe-area-inset-bottom)); border-width: 1px 0 0; transform: translateY(102%); opacity: 1; transition: transform 420ms var(--ease), visibility 0s 420ms; }
+  .atl-card.bottom.on { transform: none; transition: transform 520ms var(--ease), visibility 0s; }
+  .atl-card.bottom .ac-x { display: block; }
+  [data-layout="map"] .sheet { padding-top: 84px; padding-bottom: 64px; }
+  [data-layout="map"] .sheet-grid { gap: 4px; margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-mini .ln path { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+  .sp, .sp.on, .atl-card, .atl-day, .atl-index { transition: none; }
+  .atl-hud .swap, .atl-strip.swap { animation: none; }
+}
