@@ -1014,13 +1014,13 @@
           // 要缩放的（全程 ↔ 某一天、跨度特别大的那天）：时长跟着缩放跨度走（2026.12.05 用户："转得太快，看不清"）
           var dz = Math.abs(z - map.getZoom());
           var dur = Math.min(3.2, Math.max(1.4, 1.3 + dz * 0.38));
-          if (was === 0 && !all) dur = Math.max(dur, 3.6);   // 从全程飞进某一天：最慢的一段，看得清从哪里落下去
+          if (atlas && was === 0 && !all) dur = Math.min(1.55, 0.95 + dz * 0.14);   // 全程进入单日：近处快落，远处多留一点辨认方向的时间
           map.once("moveend", fin); setTimeout(fin, dur * 1000 + 700);
           if (all) map.flyToBounds(bb, Object.assign(o, { duration: dur, easeLinearity: 0.15 }));
           else map.flyTo(c, z, { duration: dur, easeLinearity: 0.15 });
         };
         drawnFor = null;
-        if (instant) run(); else camTimer = setTimeout(run, 120);
+        if (instant || REDUCED) run(); else camTimer = setTimeout(run, atlas && was === 0 && !all ? 50 : 120);
       }
 
       if ("ResizeObserver" in window) {

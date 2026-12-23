@@ -178,7 +178,7 @@ body.lock { overflow: hidden; }
 .stop { position: relative; width: 0; height: 0; }
 /* 画线时线头的小圆点：沿当天的路慢慢走 */
 .trav { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; transition: opacity 700ms ease; }
-.trav::before { content: ""; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--seal); box-shadow: 0 0 0 4px rgba(214, 73, 47, 0.22), 0 0 16px 3px rgba(214, 73, 47, 0.5); }
+.trav::before { content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--seal); box-shadow: 0 0 0 2px rgba(214, 73, 47, 0.20), 0 0 8px 1px rgba(214, 73, 47, 0.35); }
 .trav.on { opacity: 1; transition: opacity 250ms ease; }
 .stop .dot { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); opacity: 0.55; transition: opacity 500ms, background 500ms, transform 500ms var(--ease); }
 .stop .lbl { position: absolute; white-space: nowrap; line-height: 1.15; opacity: 0; transition: opacity 500ms; pointer-events: none; text-shadow: 0 0 4px var(--land), 0 0 10px var(--land); }

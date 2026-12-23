@@ -338,21 +338,41 @@
       });
       var names = groups.map(function (g) { return g.name; });
       var items = groups.map(function (g) {
-        var p = map.latLngToContainerPoint(g.m.getLatLng()), e = g.m.getElement(), nm = e.querySelector(".nm"), r = g.many ? 17 : g.road ? 6 : 9;
+        var p = map.latLngToContainerPoint(g.m.getLatLng()), e = g.m.getElement(), nm = e.querySelector(".nm"), r = e.querySelector("i").offsetWidth / 2 + 2;
+        // 短途可能整段藏在照片数下面。只移开数字圈，地点坐标保持不变。
+        if (day && g.many) {
+          var dx = 0;
+          if (onLine({ l: p.x - r, r: p.x + r, t: p.y - r, b: p.y + r })) {
+            [28, -28].some(function (shift) {
+              var x = p.x + shift, b = { l: x - r, r: x + r, t: p.y - r, b: p.y + r };
+              if (b.l < 6 || b.r > W - 6 || onLine(b) || clash(b, taken) || clash(b, kept)) return false;
+              if (groups.some(function (other) { return other !== g && map.latLngToContainerPoint(other.m.getLatLng()).distanceTo(L.point(x, p.y)) < 30; })) return false;
+              dx = shift; return true;
+            });
+          }
+          g.dx = dx;
+          p.x += dx;
+        }
         kept.push({ l: p.x - r, r: p.x + r, t: p.y - r, b: p.y + r });
-        return { g: g, p: p, nm: nm, sp: e.firstChild, w: nm.offsetWidth, h: nm.offsetHeight, d: g.many ? (narrow() ? 19 : 22) : 13 };
+        return { g: g, p: p, nm: nm, sp: e.firstChild, w: nm.offsetWidth, h: nm.offsetHeight, d: parseFloat(getComputedStyle(e.firstChild).getPropertyValue("--d")) };
       });
       var POS = ["r", "l", "t", "b", "rt", "rb", "lt", "lb"];
       items.forEach(function (q) {
         var p = q.p, w = q.w, h = q.h, d = q.d, c = d * 0.62, v = d * 0.3, best = null;
         if (!q.g.road) [[p.x + d, p.y - h / 2], [p.x - d - w, p.y - h / 2], [p.x - w / 2, p.y - d - h + 3], [p.x - w / 2, p.y + d - 3],
           [p.x + c, p.y - v - h], [p.x + c, p.y + v], [p.x - c - w, p.y - v - h], [p.x - c - w, p.y + v]].forEach(function (a, i) {
+          if ((q.g.dx > 0 && (i === 1 || i === 6 || i === 7)) || (q.g.dx < 0 && (i === 0 || i === 4 || i === 5))) return;
           var bx = { l: a[0] - 2, r: a[0] + w + 2, t: a[1] + 1, b: a[1] + h - 1 };
           if (bx.l < 6 || bx.r > W - 6 || bx.t < 6 || bx.b > H - 6 || clash(bx, kept) || clash(bx, taken)) return;
           var bad = onLine({ l: bx.l + 2, r: bx.r - 2, t: bx.t + 2, b: bx.b - 2 }) + i * 0.35;
           if (!best || bad < best.bad) best = { bad: bad, bx: bx, k: POS[i] };
         });
         if (best) kept.push(best.bx);
+        if (q.g.many && day) {
+          q.sp.style.left = q.g.dx + "px";
+          q.sp.classList.toggle("lead-left", q.g.dx > 0);
+          q.sp.classList.toggle("lead-right", q.g.dx < 0);
+        }
         POS.forEach(function (k) { q.sp.classList.remove("n" + k); });
         q.sp.classList.add("n" + (best ? best.k : "r")); q.sp.classList.toggle("off", !best);
       });
@@ -435,6 +455,7 @@
         card.classList.add("snap"); card.classList.remove("on"); card.classList.toggle("bottom", sm); fillCard(g, sm);
         if (!sm) {
           var p = map.latLngToContainerPoint(g.m.getLatLng()), cw = card.offsetWidth, ch = card.offsetHeight, fw = box.clientWidth, fh = box.clientHeight, off = g.many ? 26 : 20;
+          p.x += g.dx || 0;
           var left = p.x + off + cw > fw - 14, x = left ? Math.max(14, p.x - off - cw) : p.x + off, y = Math.max(14, Math.min(fh - ch - 14, p.y - ch * 0.4));
           card.style.left = x + "px"; card.style.top = y + "px"; card.style.transformOrigin = (left ? "100% " : "0 ") + (p.y - y) + "px";
         } else { card.style.left = card.style.top = card.style.transformOrigin = ""; }
@@ -449,16 +470,15 @@
       box.classList.toggle("roamed", on);
       backBtn.hidden = !on; backBtn.innerHTML = '<span lang="zh-Hans">← ' + (day ? "回到这一天" : "回到全程") + "</span>";
     }
-    function toFrame(instant) { var y = (narrow() ? mapBox : box).getBoundingClientRect().top; if (Math.abs(y) < 4) return false; scrollTo({ top: scrollY + y, behavior: instant || REDUCED ? "auto" : "smooth" }); return Math.abs(y) > 60; }
-    var goT = 0;
+    function toFrame(instant) { var y = (narrow() ? mapBox : box).getBoundingClientRect().top; if (Math.abs(y) < 4) return; scrollTo({ top: scrollY + y, behavior: instant || REDUCED ? "auto" : "smooth" }); }
     function select(d, o) {
       o = o || {};
       if (!o.play) stopPlay();
       endIntro();
       hideCard(0);
-      var moved = toFrame(o.instant);
-      clearTimeout(goT);
-      goT = setTimeout(function () { if (d === day) { roam(false); api.refit(); } else api.setDay(d); }, moved && !o.instant ? 380 : 0);   // 先把地图对齐到整屏，再起飞
+      toFrame(o.instant);
+      // 日期立即响应，页面对齐与镜头起步并行。
+      if (d === day) { roam(false); api.refit(); } else api.setDay(d);
       try { history.replaceState(null, "", location.pathname + location.search + (d ? "#day-" + d : "")); } catch (_) {}
     }
     backBtn.onclick = function () { select(day); };
