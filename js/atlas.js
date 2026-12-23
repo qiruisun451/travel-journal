@@ -256,7 +256,7 @@
     }
     function cluster(fresh) {
       // 隔多近算"挤在一起"：全程时 32 像素，按天看时点少、分细一点，放到最大时只合并叠住的；手机上圆圈小一号，手指也要点得准
-      var maxed = map.getZoom() >= map.getMaxZoom() - 0.05, th = maxed ? 12 : narrow() ? 27 : day ? 20 : 32, on = api.drawn();
+      var maxed = map.getZoom() >= map.getMaxZoom() - 0.05, th = maxed ? 12 : narrow() ? 27 : day ? 20 : 32, on = api.drawn() && !introIO;
       var old = layer; layer = L.layerGroup().addTo(map); groups = [];
       if (old) {   // 换天：旧的点淡出去；只是缩放：直接换掉
         if (fresh && !REDUCED) { old.eachLayer(function (m) { var e = m.getElement(); if (e) e.firstChild.classList.remove("on"); }); setTimeout(function () { map.removeLayer(old); }, 420); }
@@ -293,6 +293,7 @@
           (many ? '<i class="ring">' + g.photos.length + "</i>" : '<i class="pin"></i>') + '<b class="nm" lang="zh-Hans">' + esc(g.name) + "</b></div>";
         var m = g.m = L.marker([s.lat, s.lon], { pane: "spot", keyboard: false, riseOnHover: true, bubblingMouseEvents: false,
           icon: L.divIcon({ className: "sp-icon", html: html, iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(layer);
+        if (introIO) g.passed = api.passedAt(m.getLatLng());
         m.on("mouseover", function () { if (!TOUCH) showCard(g, 70); });
         m.on("mouseout", function () { if (!TOUCH) hideCard(240); });
         m.on("click", function () { pick(g, maxed); });
@@ -499,11 +500,31 @@
     }
     box.addEventListener("pointerdown", function (e) { if (!e.target.closest(".atl-play")) stopPlay(); });
 
-    // 总览从首帧就有完整轨迹。只改变图层透明度，交互时立即恢复正常。
-    var introIO;
+    // 一个时钟走完全程。离屏暂停，回到视野不补跳。
+    var introIO, raf = 0, visible = false, prepared = false, elapsed = 0, last = null;
+    function syncIntro() {
+      var run = introIO && prepared && visible && !document.hidden;
+      if (run && !raf) raf = requestAnimationFrame(stepIntro);
+      if (!run) { cancelAnimationFrame(raf); raf = 0; last = null; }
+    }
     function endIntro() {
-      if (introIO) { introIO.disconnect(); introIO = null; }
-      box.classList.remove("pre", "revealing");
+      if (!introIO) return;
+      introIO.disconnect(); introIO = null;
+      document.removeEventListener("visibilitychange", syncIntro);
+      syncIntro();
+      api.intro(null);
+      groups.forEach(function (g) { g.m.getElement().firstChild.classList.add("on"); });
+    }
+    function stepIntro(now) {
+      if (last != null) elapsed += Math.min(50, now - last);
+      last = now;
+      var progress = elapsed / 4500;
+      if (progress >= 1) return endIntro();
+      api.intro(progress);
+      groups.forEach(function (g) {
+        if (g.passed <= progress) g.m.getElement().firstChild.classList.add("on");
+      });
+      raf = requestAnimationFrame(stepIntro);
     }
 
     // ---------- 地图建好以后（chapter.js 调用） ----------
@@ -512,16 +533,13 @@
       map.createPane("spot"); map.getPane("spot").style.zIndex = 660;
       var hashDay = /^#d/.test(location.hash);
       if (!REDUCED && !hashDay && "IntersectionObserver" in window) {
-        box.classList.add("pre");
+        api.intro(0);
+        api.baseReady.then(function () { prepared = true; syncIntro(); });
+        document.addEventListener("visibilitychange", syncIntro);
         introIO = new IntersectionObserver(function (entries) {
-          if (!introIO || entries[entries.length - 1].intersectionRatio < 0.18) return;
-          introIO.disconnect();
-          api.baseReady.then(function () {
-            if (!introIO) return;
-            box.classList.replace("pre", "revealing");
-            introIO = null;
-          });
-        }, { threshold: 0.18 });
+          visible = entries[entries.length - 1].intersectionRatio >= 0.45;
+          syncIntro();
+        }, { threshold: 0.45 });
         introIO.observe(mapBox);
       }
       foot(); api.refit(true); cluster();
@@ -566,7 +584,7 @@
     return {
       ready: ready, onDay: onDay, onDrawn: onDrawn, pads: pads, select: select, strip: strip,
       // 初次定位和窗口重排也会触发 finishDraw。开场期间圆点只由 stepIntro 点亮。
-      marks: function () { return groups.map(function (g) { return { m: g.m, lit: true, shown: !g.m.getElement() || g.m.getElement().firstChild.classList.contains("on"), at: 0 }; }); },
+      marks: function () { return introIO ? [] : groups.map(function (g) { return { m: g.m, lit: true, shown: !g.m.getElement() || g.m.getElement().firstChild.classList.contains("on"), at: 0 }; }); },
       day: function () { return day; },
       show: function (d) { select(d, { instant: true }); }
     };
