@@ -24,8 +24,8 @@ lan = "--lan" in sys.argv
 LAUNCHER = ("lan" if lan else "local") if want_open else None
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # 网站用不到、也不该被别人看到的东西（一律写小写：Mac 的文件名不分大小写，比对前都转成小写）
-PRIVATE_NAMES = {"timeline.json"}
-PRIVATE_DIRS = {"tools", "preview", "备份", "版本截图", "照片原图"}
+PRIVATE_NAMES = {"timeline.json", "agents.md", "claude.md"}
+PRIVATE_DIRS = {"docs", "tools", "preview", "备份", "版本截图", "照片原图"}
 
 
 def clean_parts(url_path):

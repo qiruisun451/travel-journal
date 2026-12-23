@@ -5,12 +5,16 @@
 首页和章节均用 js/fonts.js，京华老宋先取样式表，等首图完成、报错或超时再启用。首页按首图实际显示时间计算轮播，新增页面保留 song-font 和 defer 脚本。新版次序看本文末尾，旧版式开关仍要回测。编辑器根据 japan.html 生成无地图章节，改模板要测新建和撤销。
 
 
-这些都是和用户逐条确认过的决定，新章节照做，不要"顺手改进"。想改的话先出小样让用户选。
+## 2026-12-16 起的章节页版式
+- 顺序：图版封面 → 01 地图（大地图，按地点看照片、按天看路线）→ 02 全部照片 → 下一章。
+- `<body data-cover="plate|full" data-layout="map|days">` 两个开关；`full` / `days` 是旧版，保留可切回。
+- 大地图在 js/atlas.js + css/atlas.css；拍摄地在 data/<id>-places.js，按照片说明的英文地名归类；封面小路线图的范围是 data/<id>-map.js 的 `cover`。
+- 首页只用 js/site.js + css/style.css，旧章节页代码已清掉。
 
 ## 文字与双语
 
 - **每段文字都是英文在前、中文在后**；中文用 `zh()`（`<span class="zh" lang="zh-Hans">`）包起来。
-## 章节页：深色框架（2026.12.04 起，用户把 `_sample-dark.html` 定为正式版）
+## 历史版式 full / days，仅回测旧布局时使用。深色框架（2026.12.04 起，用户把 `_sample-dark.html` 定为正式版）
 
 - 以后改章节页就改 `css/chapter.css` + `js/chapter.js`，深色小样 `_sample-dark.html` 定稿后已删除（在 git 历史里）。
 - 文件：`css/chapter.css` + `js/chapter.js`；首页仍是 `css/style.css` + `js/site.js`，下面"字体""花押""照片两张一行"等旧条目现在只管首页。
@@ -68,35 +72,12 @@
 - 每天的照片两张一行，按宽高比分配宽度（`flex: <宽/高> 1 0`），同一行等高、上下对齐、不裁切。不要再用错落的 `margin-top`，用户明确说过"没对齐"。
 - 首页和章节顶部的拼贴来自 `CHAPTER.highlights`，是人工挑的 8 张：地点覆盖整段旅程、画面有变化、横竖混排。
 
-## 本地预览
+## 预览与交付
 
-- 用 `preview_start` 启动 `travel-site`（`tools/serve.py`，带 `Cache-Control: no-cache`）。之前用 `python3 -m http.server` 时，用户的浏览器缓存了旧的照片清单，新照片一直不显示。
-- 如果用户说"打不开了"（2026-12 查过）：预览服务器是哪个会话启动的，就跟着那个会话走，那个会话关掉或归档后服务器也停了，旧的 `localhost:8765` 标签页就连不上；几个会话都在这个文件夹里时，8765 可能被另一个会话占着。所以 `launch.json` 不写死端口，`serve.py` 读 `PORT` 环境变量、8765 被占时自动往后找。先 `lsof -nP -iTCP:8765 -sTCP:LISTEN` 看是谁在跑，再用 `preview_start` 起本会话自己的。
-- 外网资源不许挡住页面：Google Fonts 和京华老宋体的样式表用 `media="print" onload="this.media='all'"` 异步加载，Lenis 用 `<script async>`（`smoothScroll()` 会等它到了再开）。网络慢或连不上外网时，页面先用系统字体照常显示。
-
-## 交付前校验清单
-
-在浏览器里用脚本检查，再截图给用户看：
-
-- [ ] 控制台没有报错。
-- [ ] 所有照片都加载成功（`naturalWidth > 0`），没有 `.ph.empty` 占位框，每天张数符合预期。
-- [ ] 每一行照片上下边对齐（同一 `.shot-row` 里两张的 top 和 bottom 相差不超过 1px）。
-- [ ] 375px 和 1400px 宽度下都没有横向溢出（`scrollWidth <= innerWidth`）。
-- [ ] 中文标题没有在地名中间断行。
-- [ ] 日期全部是 `YYYY.MM.DD` 格式。
-- [ ] 首页章节行显示插画，日期和"下一站"行对齐。
-- [ ] 路线图（如果有）每天的按钮、路段、说明都对得上。
-- [ ] 照片没有 EXIF；网站上没有住处、自拍、截图。
-- [ ] 检查完把浏览器视口恢复成 `desktop` 预设。
+按仓库根目录 docs/quality.md 验收。字体资源加载或失败都不能阻塞首图。旧版双图行检查上下边对齐，日期使用 YYYY.MM.DD。当前版式以本文开头为准。
 
 ## 分享卡片（og 标签）
 
 - 每个页面 `<head>` 里都有一组 `og:` / `twitter:card` 标签：标题、简介（照抄 `description`）、绝对地址的大图 `https://qiruisun451.github.io/travel-journal/assets/og/<页面>.jpg`。
 - 图片必须是绝对地址、JPEG（iMessage 不认 AVIF），1200×630，由 `tools/make_og.py` 生成。新章节要补这组标签并重跑脚本。
 - 只有上线后才生效；微信有自己的抓取规则，不保证显示大图。
-
-## 2026-12-16 起的章节页版式
-- 顺序：图版封面 → 01 地图（大地图，按地点看照片、按天看路线）→ 02 全部照片 → 下一章。
-- `<body data-cover="plate|full" data-layout="map|days">` 两个开关；`full` / `days` 是旧版，保留可切回。
-- 大地图在 js/atlas.js + css/atlas.css；拍摄地在 data/<id>-places.js，按照片说明的英文地名归类；封面小路线图的范围是 data/<id>-map.js 的 `cover`。
-- 首页只用 js/site.js + css/style.css，旧章节页代码已清掉。

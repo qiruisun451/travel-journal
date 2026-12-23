@@ -1,0 +1,3 @@
+interface:
+  display_name: "Map Experience"
+  short_description: "优化全程地图、每日镜头和封面小图的视觉层级与交互体验"
