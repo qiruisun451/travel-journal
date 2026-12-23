@@ -25,10 +25,11 @@
 /* 小路线图：载入时从头画一遍，点一下去大地图 */
 .cv-mini { display: block; margin-top: clamp(16px, 2.6vh, 26px); color: var(--mute); }
 .cv-mini svg { display: block; width: 100%; max-height: 23svh; overflow: visible; }
-.cv-mini .ln path { fill: none; stroke: var(--seal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1 1.2; stroke-dashoffset: 1.1; animation: cvDraw linear both; }
-.cv-mini .ln path.tr { stroke-width: 1.5; stroke-dasharray: 0.5 4; stroke-dashoffset: 0; animation-name: cvFade; }
-@keyframes cvDraw { from { stroke-dashoffset: 1.1; } to { stroke-dashoffset: 0; } }
-@keyframes cvFade { from { opacity: 0; } to { opacity: 1; } }
+/* 小图先给出完整地理关系，随主照片显影，不再逐段抢画。 */
+.cv-mini svg { opacity: .64; transition: opacity 1800ms ease-in-out; }
+.cover.loaded .cv-mini svg, .cv-mini:hover svg, .cv-mini:focus-visible svg { opacity: 1; }
+.cv-mini .ln path { fill: none; stroke: var(--seal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.cv-mini .ln path.tr { stroke-width: 1.5; stroke-dasharray: 0.5 4; }
 .cv-mini .mk circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 .cv-mini .mk text { font-family: var(--zh); font-size: 40px; fill: var(--soft); letter-spacing: 0.04em; paint-order: stroke; stroke: var(--paper); stroke-width: 12px; stroke-linejoin: round; transition: fill 250ms; }
 .cv-mini .go { display: block; margin-top: 8px; font-size: var(--fs-s); text-align: right; transition: color 250ms; }
@@ -103,8 +104,9 @@
 
 /* 拍照的点 */
 .sp-icon { background: none; border: 0; }
-.sp { position: relative; width: 0; height: 0; cursor: pointer; opacity: 0; transform: scale(0.3); transition: opacity 320ms ease, transform 420ms var(--ease); }
-.sp.on { opacity: 1; transform: none; transition: opacity 420ms ease calc(var(--i) * 14ms), transform 620ms cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--i) * 14ms); }
+.sp:not(.on) { pointer-events: none; }
+.sp { position: relative; width: 0; height: 0; cursor: pointer; opacity: 0; transform: scale(0.86); transition: opacity 320ms ease, transform 420ms var(--ease); }
+.sp.on { opacity: 1; transform: none; transition: opacity 420ms ease calc(var(--i) * 14ms), transform 620ms cubic-bezier(0.22, 0.61, 0.36, 1) calc(var(--i) * 14ms); }
 .sp i { position: absolute; border-radius: 50%; font-style: normal; transition: transform 300ms var(--ease), box-shadow 300ms ease; }
 .sp .pin { left: -6px; top: -6px; width: 12px; height: 12px; background: var(--seal); box-shadow: 0 0 0 2px var(--land), 0 0 0 3px rgba(235, 229, 217, 0.72); }
 .sp.road .pin { left: -4px; top: -4px; width: 8px; height: 8px; box-shadow: 0 0 0 1.5px var(--land), 0 0 0 2.2px rgba(235, 229, 217, 0.45); }
@@ -221,7 +223,7 @@
   [data-layout="map"] .sheet-grid { gap: 4px; margin-top: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cv-mini .ln path { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+  .cv-mini svg { opacity: 1; transition: none; }
   .sp, .sp.on, .atl-card, .atl-day, .atl-index { transition: none; }
   .atl-hud .swap, .atl-strip.swap { animation: none; }
 }

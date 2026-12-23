@@ -137,6 +137,11 @@ body.lock { overflow: hidden; }
 /* ---- 地图面板 ---- */
 .map-frame { position: absolute; inset: 0; }
 #map { position: absolute; inset: 0; z-index: 0; background: var(--land); }   /* 自成一层：Leaflet 内部的 z-index 不会盖过上面的文字 */
+.lmap .leaflet-map-pane { transition: opacity 720ms ease-out; }
+.lmap.loading .leaflet-map-pane { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .lmap .leaflet-map-pane { transition: none; }
+}
 .lmap.loading::after { content: "载入底图 · Loading"; position: absolute; inset: 0; z-index: 500; display: flex; align-items: center; justify-content: center; font-size: var(--fs-s); color: var(--mute); background: var(--paper); }
 .map-err { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--mute); font-size: var(--fs-s); padding: 24px; }
 .map-frame::before, .map-frame::after { content: ""; position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none; }

@@ -14,21 +14,19 @@
     R.segments.forEach(function (s) { s.path.forEach(function (p) { var x = p[1] * k, y = -p[0]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }); });
     var sc = (W - PAD * 2) / (x1 - x0), H = Math.round((y1 - y0) * sc + PAD * 2);
     function xy(lat, lon) { return [(lon * k - x0) * sc + PAD, (-lat - y0) * sc + PAD]; }
-    // 每一段的长度：画线动画按整条路线的先后接着画；顺便取样，给地名挑一个不压线的位置
-    var total = 0, samples = [];
+    // 封面直接展示路线全貌，只取样，给地名挑一个不压线的位置
+    var samples = [];
     var segs = R.segments.map(function (s) {
-      var pts = s.path.map(function (p) { return xy(p[0], p[1]); }), len = 0;
+      var pts = s.path.map(function (p) { return xy(p[0], p[1]); });
       for (var i = 1; i < pts.length; i++) {
         var a = pts[i - 1], b = pts[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(d / 6));
         for (var j = 0; j <= n; j++) samples.push([a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n]);
-        len += d;
       }
-      var o = { s: s, pts: pts, at: total, len: len }; total += len; return o;
+      return { s: s, pts: pts };
     });
-    var DUR = 2.6;
     var paths = segs.map(function (o) {
       var tr = o.s.transit || o.s.bus;   // 夜巴、公交：点线
-      return "<path" + (tr ? ' class="tr"' : ' pathLength="1"') + ' style="animation-delay:' + (o.at / total * DUR).toFixed(2) + "s;animation-duration:" + Math.max(0.05, o.len / total * DUR).toFixed(2) + 's" d="M' +
+      return "<path" + (tr ? ' class="tr"' : '') + ' d="M' +
         o.pts.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("L") + '"/>';
     }).join("");
     // 标几个主要地点：停得最久的优先，彼此隔开；名字在上下左右里挑压线最少、不碰别的名字的一边（来回挑三遍，互相让位）
@@ -483,21 +481,36 @@
     box.addEventListener("pointerdown", function (e) { if (!e.target.closest(".atl-play")) stopPlay(); });
 
     // ---------- 第一次看到地图：整条路线从头画一遍，红点跟着一个个出现 ----------
-    var introOn = false, introIO = null;
-    function endIntro() {
-      if (introIO) { introIO.disconnect(); introIO = null; }
-      if (!introOn && !box.classList.contains("pre")) return;
-      introOn = false; box.classList.remove("pre"); if (api) api.intro(null);
-      groups.forEach(function (g) { var e = g.m.getElement(); if (e) e.firstChild.classList.add("on"); });
+    // 底图已就绪且大部分地图可见才走时。离屏暂停，慢帧不追赶墙上时钟。
+    var introIO, raf = 0, visible = false, prepared = false, elapsed = 0, last = null;
+    function syncIntro() {
+      var run = prepared && visible && !document.hidden && box.classList.contains("pre");
+      if (run && !raf) raf = requestAnimationFrame(stepIntro);
+      if (!run) { cancelAnimationFrame(raf); raf = 0; last = null; }
     }
-    function playIntro() {
-      introOn = true; var t0 = performance.now(), DUR = 3000;
-      (function step(now) {
-        if (!introOn) return;
-        var t = Math.min(1, Math.max(0, (now - t0) / DUR)), at = api.intro(0.5 - Math.cos(Math.PI * t) / 2);   // 返回画到第几天
-        groups.forEach(function (g) { if (g.first <= at) { var e = g.m.getElement(); if (e) e.firstChild.classList.add("on"); } });
-        if (t < 1) requestAnimationFrame(step); else endIntro();
-      })(t0);
+    function endIntro() {
+      if (!box.classList.contains("pre")) return;
+      box.classList.remove("pre");
+      introIO.disconnect();
+      document.removeEventListener("visibilitychange", syncIntro);
+      syncIntro();
+      api.intro(null);
+      groups.forEach(function (g) { var el = g.m.getElement(); if (el) el.firstChild.classList.add("on"); });
+    }
+    function stepIntro(now) {
+      if (last != null) elapsed += Math.min(50, now - last);
+      last = now;
+      var t = Math.min(1, Math.max(0, (elapsed - 420) / 5200));
+      if (t === 1) return endIntro();
+      if (t > 0) {
+        // 两端缓入缓出，中间接近匀速，让长途路段也看得清。
+        var at = api.intro(t - Math.sin(2 * Math.PI * t) * 0.55 / (2 * Math.PI));
+        groups.forEach(function (g) {
+          var e = g.m.getElement();
+          if (e && g.first <= at && !e.firstChild.classList.contains("on")) e.firstChild.classList.add("on");
+        });
+      }
+      raf = requestAnimationFrame(stepIntro);
     }
 
     // ---------- 地图建好以后（chapter.js 调用） ----------
@@ -507,15 +520,20 @@
       var hashDay = /^#d/.test(location.hash);
       if (!REDUCED && !hashDay && "IntersectionObserver" in window) {
         box.classList.add("pre"); api.intro(0);
-        introIO = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { introIO.disconnect(); introIO = null; setTimeout(function () { if (box.classList.contains("pre")) playIntro(); }, 250); } }, { threshold: 0.45 });
+        api.baseReady.then(function () { prepared = true; syncIntro(); });
+        document.addEventListener("visibilitychange", syncIntro);
+        introIO = new IntersectionObserver(function (entries) {
+          visible = entries[entries.length - 1].intersectionRatio >= 0.55;
+          syncIntro();
+        }, { threshold: 0.55 });
         introIO.observe(mapBox);
       }
       foot(); api.refit(true); cluster();
       var lastZ = map.getZoom();
-      map.on("zoomstart", function () { box.classList.add("zooming"); hideCard(0); });
+      map.on("zoomstart", function () { endIntro(); box.classList.add("zooming"); hideCard(0); });
       map.on("zoomend", function () { box.classList.remove("zooming"); });
       map.on("moveend", function () { if (Math.abs(map.getZoom() - lastZ) > 0.01) { lastZ = map.getZoom(); cluster(); } else declutter(); });
-      map.on("dragstart", function () { hideCard(0); stopPlay(); });
+      map.on("dragstart", function () { endIntro(); hideCard(0); stopPlay(); });
       map.on("dragend", function () { roam(true); });
       map.on("click", function () { if (TOUCH) hideCard(0); });
       ["zoomIn", "zoomOut", "setZoomAround"].forEach(function (k) { var f = map[k]; map[k] = function () { stopPlay(); roam(true); return f.apply(map, arguments); }; });
@@ -551,7 +569,8 @@
 
     return {
       ready: ready, onDay: onDay, onDrawn: onDrawn, pads: pads, select: select, strip: strip,
-      marks: function () { return groups.map(function (g) { return { m: g.m, lit: true, shown: !g.m.getElement() || g.m.getElement().firstChild.classList.contains("on"), at: 0 }; }); },
+      // 初次定位和窗口重排也会触发 finishDraw。开场期间圆点只由 stepIntro 点亮。
+      marks: function () { return box.classList.contains("pre") ? [] : groups.map(function (g) { return { m: g.m, lit: true, shown: !g.m.getElement() || g.m.getElement().firstChild.classList.contains("on"), at: 0 }; }); },
       day: function () { return day; },
       show: function (d) { select(d, { instant: true }); }
     };

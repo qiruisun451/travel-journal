@@ -544,7 +544,21 @@
         segsRef.forEach(function (g) {
           if (!(g.bs.opacity > 0)) return;
           var part = introLen == null ? null : introLen - g.at;
-          if (part == null || part >= g.len) stroke(cvRoute.ctx, g.path, g.bs, v.s); else if (part > 0) stroke(cvRoute.ctx, g.path, g.bs, v.s, part);
+          if (part == null || part >= g.len) stroke(cvRoute.ctx, g.path, g.bs, v.s);
+          else if (part > 0 && !g.dash) stroke(cvRoute.ctx, g.path, g.bs, v.s, part);
+          else if (part > 0) {
+            // 虚线不能用第二组 dash 截断。只描到当前里程，避免夜巴路线一下子铺满全图。
+            var path = new Path2D(), pts = g.samples;
+            path.moveTo(pts[0][0], pts[0][1]);
+            for (var i = 1; i < pts.length; i++) {
+              var a = pts[i - 1], b = pts[i];
+              if (b[2] <= part) { path.lineTo(b[0], b[1]); continue; }
+              var f = (part - a[2]) / (b[2] - a[2]);
+              path.lineTo(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f);
+              break;
+            }
+            stroke(cvRoute.ctx, path, g.bs, v.s);
+          }
         });
       }
       // 大地图开场：整条路线按先后画一遍。q = 0–1 的进度，返回画到第几天；null = 结束，整条都画
@@ -553,11 +567,19 @@
         var total = 0, d = 0;
         if (q == null) introLen = null;
         else { segsRef.forEach(function (g) { g.at = total; total += g.len; }); introLen = q * total; segsRef.forEach(function (g) { if (g.at <= introLen) d = Math.max(d, g.s.days[0]); }); if (segsRef.length) d = Math.max(d, q > 0 ? segsRef[0].s.days[0] : 0); }
-        reqDraw(); return d;
+        reqRoute(); return d;
       }
-      var drawQ = false;
-      function drawAll() { drawQ = false; drawBase(); drawRouteBase(); }
-      function reqDraw() { if (!drawQ) { drawQ = true; (window.queueMicrotask || setTimeout)(drawAll); } }   // 同一帧里 zoom、move 几个事件只画一次
+      // 路线动画及悬停不改变地理视口。只在镜头变化时重绘底图。
+      var drawQ = false, baseDirty = false;
+      function drawAll() {
+        drawQ = false;
+        if (baseDirty) { baseDirty = false; drawBase(); }
+        drawRouteBase();
+      }
+      function reqRoute() {
+        if (!drawQ) { drawQ = true; (window.queueMicrotask || setTimeout)(drawAll); }
+      }
+      function reqDraw() { baseDirty = true; reqRoute(); }
       map.on("move zoom viewreset resize zoomend moveend", reqDraw);
 
       // 路线各层（当天的朱线、悬停用的隐形粗线）还是 svg，多留 0.6 屏的边（默认只有 0.1）：平移镜头时线不会在半路被截掉
@@ -599,12 +621,20 @@
         if (f.type === "Feature") return f.geometry ? [f.geometry] : [];
         return f.coordinates ? [f] : [];
       }
-      baseData(R)
-        .then(function (json) {
-          BASE.forEach(function (bs) {
-            if (!json[bs[0]]) return;
+      var baseReady = baseData(R)
+        .then(async function (json) {
+          // 分批投影底图，给滚动和封面留出绘制时间。准备完一次性显示，避免图层逐个跳出。
+          var layers = [], start = performance.now();
+          for (var bs of BASE) {
+            if (!json[bs[0]]) continue;
             var st = Object.assign({}, bs[1], bs[0] === "water" ? {} : ((R.baseStyle || {})[bs[0]] || {})), poly = false;
-            var items = geoms(json[bs[0]]).map(function (g) {
+            var items = [];
+            for (var g of geoms(json[bs[0]])) {
+              if (performance.now() - start > 6) {
+                if (window.scheduler && window.scheduler.yield) await window.scheduler.yield();
+                else await new Promise(function (resume) { setTimeout(resume, 0); });
+                start = performance.now();
+              }
               var path = new Path2D(), bb = [1e9, 1e9, -1e9, -1e9];
               var ring = function (r) { r.forEach(function (c, i) { var q = refXY(c[1], c[0]); if (q[0] < bb[0]) bb[0] = q[0]; if (q[0] > bb[2]) bb[2] = q[0]; if (q[1] < bb[1]) bb[1] = q[1]; if (q[1] > bb[3]) bb[3] = q[1]; if (i) path.lineTo(q[0], q[1]); else path.moveTo(q[0], q[1]); }); };
               var t = g.type, co = g.coordinates;
@@ -612,11 +642,12 @@
               else if (t === "MultiLineString") co.forEach(ring);
               else if (t === "Polygon") { poly = true; co.forEach(function (r) { ring(r); path.closePath(); }); }
               else if (t === "MultiPolygon") { poly = true; co.forEach(function (p) { p.forEach(function (r) { ring(r); path.closePath(); }); }); }
-              return { path: path, bb: bb };
-            });
-            baseLayers.push({ st: st, poly: poly, items: items });
-          });
-          drawAll();
+              items.push({ path: path, bb: bb });
+            }
+            layers.push({ st: st, poly: poly, items: items });
+          }
+          baseLayers = layers;
+          drawBase();
           plate(json);
           host.classList.remove("loading");
         })
@@ -662,15 +693,15 @@
       // 路线：底下一层奶白细线（全程），上面一层朱色（当天，选中时一段段"画"出来）
       var segs = R.segments.map(function (s) {
         var pts = smooth(s.path, 10), dash = s.transit ? "2 6" : s.bus ? "0.5 5" : null;
-        var path = new Path2D(), len = 0, last = null;   // 奶白细线画在 cvRoute 画布上（见上面"自己画"），这里只存参考坐标的路径和样式
-        pts.forEach(function (p, i) { var q = refXY(p[0], p[1]); if (i) { path.lineTo(q[0], q[1]); len += Math.hypot(q[0] - last[0], q[1] - last[1]); } else path.moveTo(q[0], q[1]); last = q; });
+        var path = new Path2D(), len = 0, last = null, samples = [];   // 奶白细线画在 cvRoute 画布上（见上面"自己画"），这里只存参考坐标的路径和样式
+        pts.forEach(function (p, i) { var q = refXY(p[0], p[1]); if (i) { path.lineTo(q[0], q[1]); len += Math.hypot(q[0] - last[0], q[1] - last[1]); } else path.moveTo(q[0], q[1]); if (dash) samples.push([q[0], q[1], len]); last = q; });
         var bs = { color: CREAM, weight: s.transit ? 1 : 1.6, opacity: 0.8, dashArray: dash };
         var hi = L.polyline(pts, { pane: "routeHi", renderer: rr("routeHi"), interactive: false, color: ACC, weight: s.transit ? 1.6 : 3.2, opacity: 0, dashArray: dash, lineCap: "round", lineJoin: "round" }).addTo(map);
         // 看不见的粗线：方便鼠标指到细路线上，悬停显示是哪一天，点一下跳过去
         var dd = s.days[0], capOf = function (d) { return String((R.captions || {})[d] || "").replace(/^D\d+\s*·\s*/, ""); };
         var hit = L.polyline(pts, { pane: "route", renderer: rr("route"), color: "#000", opacity: 0, weight: 16, interactive: true, bubblingMouseEvents: false }).addTo(map);
         hit.bindTooltip('<b>' + pad(dd) + '</b><span lang="zh-Hans">第' + zhNum(dd) + "日</span><span>" + esc(capOf(dd)) + "</span>", { sticky: true, direction: "top", offset: [0, -12], className: "route-tip", opacity: 1 });
-        var g = { s: s, path: path, len: len, at: 0, bs: bs, hi: hi, dash: !!dash, on: false, hover: false };
+        var g = { s: s, samples: samples, path: path, len: len, at: 0, bs: bs, hi: hi, dash: !!dash, on: false, hover: false };
         hit.on("mouseover", function () { g.hover = true; paint(g); });
         hit.on("mouseout", function () { g.hover = false; paint(g); });
         hit.on("click", function () { jumpTo(dd); });
@@ -680,7 +711,7 @@
         var all = !active;
         if (g.hover && !g.on) { g.bs.color = ACC; g.bs.opacity = 0.9; }
         else { g.bs.color = CREAM; g.bs.opacity = all ? 0.8 : g.on ? 0 : 0.14; }
-        reqDraw();
+        reqRoute();
       }
       segsRef = segs; reqDraw();
       map.createPane("badge"); map.getPane("badge").style.zIndex = 620;
@@ -1013,7 +1044,7 @@
         clearTimeout(pinchT); pinchT = setTimeout(function () { pinchZ = null; map.fire("zoomend"); map._resetView(map.getCenter(), map.getZoom(), true); }, 180);
       }
       setDay(activeDay > 0 ? activeDay : 0, true);
-      return { setDay: setDay, map: map, hover: hoverDay, atOverview: function () { return !active; },
+      return { baseReady: baseReady, setDay: setDay, map: map, hover: hoverDay, atOverview: function () { return !active; },
         refit: function (instant) { var d = active; active = null; setDay(d, instant); },
         drawn: function () { return drawDone; }, intro: intro, pinch: pinch, pinchZoom: function () { return pinchZ == null ? map.getZoom() : pinchZ; } };
     }
