@@ -522,7 +522,7 @@
       if (progress >= 1) return endIntro();
       api.intro(progress);
       groups.forEach(function (g) {
-        if (g.passed <= progress) g.m.getElement().firstChild.classList.add("on");
+        if (g.passed <= progress) { g.m.getElement().firstChild.classList.add("on"); g.passed = Infinity; }
       });
       raf = requestAnimationFrame(stepIntro);
     }

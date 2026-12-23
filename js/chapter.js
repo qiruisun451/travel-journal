@@ -559,7 +559,7 @@
       }
       function drawRouteBase() {
         if (!segsRef) return;
-        var v = view(cvRoute); if (!v) return;
+        var v = view(cvRoute); if (!v || front === 0) return;   // 计时前不把笔尖停在起点
         var ctx = cvRoute.ctx;
         for (var j = 0; j < segsRef.length; j++) {
           var g = segsRef[j];
