@@ -11,3 +11,5 @@ _sample-atlas.*
 _sample-cover.*
 assets/花押logo.png
 __pycache__/
+
+/dist/

@@ -12,3 +12,7 @@
 读现行模板核对脚本顺序、分享图和字体。旧版说明只在相应开关下适用。改路线后运行 node tools/export_routes.mjs <id> 并核对结果。只改视觉无需重导。
 
 规范在 Git 中单独维护。编辑器发布白名单不覆盖全部规范文件，不能依赖它同步规范。个人技能与本机配置不随网站发布。
+
+## 手机预览（待连接 Cloudflare Pages）
+
+正式站继续由 GitHub Pages 跟随 main。计划只让 Cloudflare Pages 跟随 codex/preview，构建命令为 `python3 tools/build_preview.py`，输出目录为 `dist`。构建仅读取 Git 当前提交中的网页资源，要求输出目录不存在。预览默认按公开链接处理，禁止索引不能替代访问控制。推送前核对全部新增提交与公开素材，正式发布仍需用户明确授权。
