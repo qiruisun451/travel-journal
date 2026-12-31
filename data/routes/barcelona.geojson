@@ -1,0 +1,211 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "chapter": "barcelona",
+  "credit": "© OpenStreetMap contributors (ODbL)"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "barcelona",
+    "region": "barcelona",
+    "kind": "stop",
+    "name_zh": "桑茨站",
+    "name_en": "Barcelona Sants",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.14,
+     41.379
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "barcelona",
+    "region": "barcelona",
+    "kind": "stop",
+    "name_zh": "圣家堂",
+    "name_en": "Sagrada Família",
+    "days": [
+     2,
+     3
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.174,
+     41.404
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "barcelona",
+    "region": "barcelona",
+    "kind": "stop",
+    "name_zh": "米拉之家",
+    "name_en": "Casa Milà",
+    "days": [
+     2
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.162,
+     41.395
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "barcelona",
+    "region": "barcelona",
+    "kind": "stop",
+    "name_zh": "巴特罗之家",
+    "name_en": "Casa Batlló",
+    "days": [
+     2
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.165,
+     41.392
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "barcelona",
+    "region": "barcelona",
+    "kind": "stop",
+    "name_zh": "博盖利亚市场",
+    "name_en": "La Boqueria",
+    "days": [
+     2
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.172,
+     41.382
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "barcelona",
+    "region": "barcelona",
+    "kind": "stop",
+    "name_zh": "巴塞罗那主教座堂",
+    "name_en": "Barcelona Cathedral",
+    "days": [
+     2
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.176,
+     41.384
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "barcelona",
+    "region": "barcelona",
+    "kind": "stop",
+    "name_zh": "巴塞罗那凯旋门",
+    "name_en": "Arc de Triomf",
+    "days": [
+     2
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.181,
+     41.391
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "barcelona",
+    "region": "barcelona",
+    "kind": "stop",
+    "name_zh": "巴塞罗内塔海滩",
+    "name_en": "Barceloneta",
+    "days": [
+     2
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.193,
+     41.377
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "barcelona",
+    "region": "barcelona",
+    "kind": "stop",
+    "name_zh": "哥伦布纪念碑",
+    "name_en": "Columbus Monument",
+    "days": [
+     4
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.178,
+     41.375
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "barcelona",
+    "region": "barcelona",
+    "kind": "stop",
+    "name_zh": "巴塞罗那港",
+    "name_en": "Port Vell",
+    "days": [
+     3,
+     4
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.184,
+     41.377
+    ]
+   }
+  }
+ ]
+}

@@ -27,3 +27,11 @@ Lake Biwa), then only roads ≥ 0.05°, rail ≥ 0.03°, rivers ≥ 0.16° long 
 simplified 0.0008°. Density (line length per square degree, land windows) is now
 road ~20 / rail ~25 / river ~2, against GSI Kansai road 27 / rail 30 / river 1.
 1.57 MB → 0.38 MB. Attribution: © OpenStreetMap contributors.
+
+## City and regional maps
+
+- Bristol, London, Paris (`france.json`) and Rome use simplified local layers from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL. The city layers include water and public features. Photo markers are separate from base geometry.
+- Iberia and northern Italy use [Natural Earth](https://www.naturalearthdata.com/). Altay and Iceland combine Natural Earth and OpenStreetMap. Both Iceland chapters share a base layer and keep separate routes.
+- Lines for Altay and Iceland are estimates along public roads from OpenStreetMap. Gaps are intentional. See the chapter map data for attribution and coverage.
+- Scotland (`britain.json`), Switzerland and Germany use Natural Earth. Wells and Bath (`england.json`), Wales, Barcelona and Tromsø (`norway.json`) use simplified layers from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL.
+- The Scottish road and Swiss rail estimates use partial tracks matched to OpenStreetMap. Distances cover displayed segments only. Unverified travel between markers is omitted.

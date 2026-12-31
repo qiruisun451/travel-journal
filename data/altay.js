@@ -1,0 +1,41 @@
+// 阿勒泰 · 依据所选照片编排，导语和小记为草稿。
+window.CHAPTER = {
+  id: "altay",
+  number: 18,
+  mapMode: "route",
+  en: "Altay",
+  zh: "阿勒泰 · 雪线里的村庄",
+  subEn: "Villages in the snow",
+  dates: "2026.01.25 – 2026.01.28",
+  routeEn: "Altay — Habahe — Baihaba — Kanas — Hemu",
+  routeZh: "阿勒泰 — 哈巴河 — 白哈巴 — 喀纳斯 — 禾木",
+  coverShot: { day: 4, shot: 6 },
+  introEn: "Cattle lined the road to Baihaba, then horses as the light faded. Water still ran between sheets of ice at Kanas. In Hemu, sunlight crept across the roofs beyond the birches.",
+  introZh: "去白哈巴的路上，先是牛群，天快暗时换成了马。喀纳斯河还没冻严。到禾木，隔着白桦林看阳光一点点照到屋顶上。",
+  stats: [["4", "days", "天"], ["26", "photos", "张照片"]],
+
+  highlights: [
+    { day: 1, shot: 4, en: "Habahe County", zh: "弯道上还剩半条黄线。哈巴河" },
+    { day: 1, shot: 7, en: "Baihaba National Forest Park", zh: "雪地泛蓝，马都低着头。白哈巴国家森林公园" },
+    { day: 2, shot: 1, en: "Baihaba", zh: "雾里的太阳只剩一个小圆点。白哈巴" },
+    { day: 2, shot: 5, en: "Kanas River", zh: "水从一顶顶雪帽之间流过。喀纳斯河" },
+    { day: 3, shot: 5, en: "Hemu", zh: "天色发蓝，一只鹿凑到栏杆边。禾木" },
+    { day: 4, shot: 3, en: "Hemu Viewpoint", zh: "木台阶拐进白桦林。禾木观景台" },
+    { day: 4, shot: 6, en: "Hemu Viewpoint", zh: "阳光照到河谷，远处的屋顶亮了起来。禾木观景台" },
+  ],
+
+  days: [
+    { date: "2026.01.25", en: "Altay · Habahe · Baihaba", zh: "阿勒泰 · 哈巴河 · 白哈巴",
+      stops: [["Altay", "阿勒泰"], ["Habahe", "哈巴河"], ["Baihaba", "白哈巴"]],
+      noteEn: "The cattle left just enough space between them for a car. Farther on, a sign gave the distance to Baihaba as 62 kilometres.", noteZh: "牛站在路两边，中间刚好留出一条车道。再往前，路牌上写着白哈巴还有六十二公里。" },
+    { date: "2026.01.26", en: "Baihaba · Kanas River", zh: "白哈巴 · 喀纳斯河",
+      stops: [["Baihaba", "白哈巴"], ["Kanas River", "喀纳斯河"]],
+      noteEn: "The sun was a pale disc in the mist over Baihaba. By evening, every stone in the Kanas River wore a little mound of snow.", noteZh: "白哈巴的太阳隔着雾，还能看清一个圆。傍晚走到喀纳斯河边，水里每块石头上都积着一小堆雪。" },
+    { date: "2026.01.27", en: "Kanas River · Hemu", zh: "喀纳斯河 · 禾木",
+      stops: [["Kanas River", "喀纳斯河"], ["Hemu", "禾木"]],
+      noteEn: "Here the river widened, with a clean edge where the ice broke off. That evening in Hemu, a deer put its nose to a metal railing.", noteZh: "这段河面宽了，冰层的断面也看得清楚。晚上在禾木，一只鹿把鼻尖凑到了铁栏杆边。" },
+    { date: "2026.01.28", en: "Hemu Village · Hemu Viewpoint", zh: "禾木村 · 禾木观景台",
+      stops: [["Hemu Village", "禾木村"], ["Hemu Viewpoint", "禾木观景台"]],
+      noteEn: "A flight of wooden steps emerged from the snow and curved into the birches. At first I could pick out a single row of roofs. When the light reached the valley, more rows came into view.", noteZh: "木台阶从雪里露出来，一直拐进白桦林。上坡时只看见一排屋脊，后来光照进河谷，才看清后面还有好几排。" },
+  ],
+};

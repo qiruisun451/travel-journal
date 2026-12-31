@@ -1,0 +1,109 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "chapter": "bristol",
+  "credit": "© OpenStreetMap contributors (ODbL)"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "bristol",
+    "region": "bristol",
+    "kind": "stop",
+    "name_zh": "威尔斯纪念楼",
+    "name_en": "Wills Memorial Building",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.604,
+     51.456
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "bristol",
+    "region": "bristol",
+    "kind": "stop",
+    "name_zh": "克利夫顿三角区一带",
+    "name_en": "Clifton Triangle",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.607,
+     51.456
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "bristol",
+    "region": "bristol",
+    "kind": "stop",
+    "name_zh": "布兰登山",
+    "name_en": "Brandon Hill",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.607,
+     51.454
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "bristol",
+    "region": "bristol",
+    "kind": "stop",
+    "name_zh": "克利夫顿吊桥",
+    "name_en": "Clifton Suspension Bridge",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.628,
+     51.455
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "bristol",
+    "region": "bristol",
+    "kind": "stop",
+    "name_zh": "布里斯托港",
+    "name_en": "Harbourside",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.598,
+     51.45
+    ]
+   }
+  }
+ ]
+}

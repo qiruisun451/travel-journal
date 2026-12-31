@@ -11,8 +11,17 @@
     if (!R || !R.segments) return null;
     var k = Math.cos((R.bounds[0][0] + R.bounds[1][0]) / 2 * Math.PI / 180), W = 1000, PAD = 30;
     var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    R.segments.forEach(function (s) { s.path.forEach(function (p) { var x = p[1] * k, y = -p[0]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }); });
-    var sc = (W - PAD * 2) / (x1 - x0), H = Math.round((y1 - y0) * sc + PAD * 2);
+    function include(p) {
+      var x = p[1] * k, y = -p[0];
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }
+    R.segments.forEach(function (s) { s.path.forEach(include); });
+    if (!R.segments.length || R.estimated) R.stops.forEach(function (s) { include([s.lat, s.lon]); });
+    if (x1 < x0) return null;
+    // 南北向的地点图也留出标注空间；单点居中。
+    var span = Math.max(x1 - x0, y1 - y0) || 1;
+    x0 -= (span - (x1 - x0)) / 2;
+    var sc = (W - PAD * 2) / span, H = Math.round((y1 - y0) * sc + PAD * 2);
     function xy(lat, lon) { return [(lon * k - x0) * sc + PAD, (-lat - y0) * sc + PAD]; }
     // 封面直接展示路线全貌，只取样，给地名挑一个不压线的位置
     var samples = [];
@@ -64,7 +73,22 @@
   /* ================= 大地图 ================= */
   window.Atlas = function (X) {
     var C = X.C, DAYS = X.DAYS, R = X.R, esc = X.esc, pad = X.pad, zhNum = X.zhNum, REDUCED = X.REDUCED, N = DAYS.length;
-    var stats = C.stats || [], TOUCH = matchMedia("(hover: none)").matches;
+    var TOUCH = matchMedia("(hover: none)").matches, routes = R.segments.length > 0;
+    var singleMap = !routes && (N === 1 || C.cityAlbum);
+    var unit = C.grouped ? "组" : "日", overview = routes && !R.estimated ? "全程" : "总览";
+    function distance() {
+      if (!routes) return "";
+      if (R.estimated) {
+        var total = R.segments.reduce(function (n, s) { return n + s.km; }, 0);
+        return " · 已标路段约 " + total.toLocaleString("en-US") + " 公里";
+      }
+      var km = (C.stats || []).find(function (s) { return /^km\b/i.test(s[1]); });
+      return km ? " · " + esc(km[0]) + " 公里" : "";
+    }
+    function dateLabel(x) {
+      var date = String(x.date || ""), w = /^\d{4}\.\d{2}\.\d{2}$/.test(date) && X.weekday(date)[0];
+      return (w ? " · " + w : "") + (date ? " · " + esc(date) : "");
+    }
     function $(id) { return document.getElementById(id); }
     function narrow() { return innerWidth <= 900; }
 
@@ -86,7 +110,10 @@
       x.photos.forEach(function (p) {
         var s = placeOf(p.cap[0]);
         p.day = x.n;
-        if (!s) { lost.push(p.key + "（" + p.cap[0] + "）"); return; }
+        if (!s) {
+          if ((PL.unlocated || []).indexOf(p.cap[0]) < 0) lost.push(p.key + "（" + p.cap[0] + "）");
+          return;
+        }
         s.photos.push(p); if (s.days.indexOf(x.n) < 0) s.days.push(x.n);
       });
     });
@@ -105,7 +132,7 @@
       });
       if (best && bd * 111 <= PL.snapKm) { s.lat = best[0]; s.lon = best[1]; }
     });
-    var nPhotos = DAYS.reduce(function (a, x) { return a + x.photos.length; }, 0);
+    var nPhotos = spots.reduce(function (a, s) { return a + s.photos.length; }, 0);
 
     // ---------- 版面 ----------
     var sheet = $("sheet");
@@ -127,7 +154,23 @@
     var dayEl = sec.querySelector(".atl-day"), capEl = sec.querySelector(".atl-cap"), nextBtn = sec.querySelector(".atl-next"), strip = sec.querySelector(".atl-strip");
     var backBtn = sec.querySelector(".atl-back"), playBtn = sec.querySelector(".atl-play"), bar = $("daybar");
     var mapEl = $("map"); mapEl.appendChild(el("div", "atl-veil"));   // 上下两道渐变垫在地图里面、加减号下面
-    mapBox.appendChild(mapEl); box.appendChild(bar); idx.appendChild(X.itinerary());
+    if (!routes) mapEl.setAttribute("aria-label", "Photograph locations 拍摄地点");
+    if (C.grouped) bar.setAttribute("aria-label", "Sets 照片组");
+    playBtn.hidden = !routes;
+    mapBox.appendChild(mapEl);
+    var locator = R.inset && el("img", "atl-locator");
+    if (locator) {
+      locator.alt = R.inset.alt;
+      locator.src = R.inset.src;
+      mapBox.appendChild(locator);
+    }
+    // 单日地点图与常住城市相册共用一张地点图。
+    if (singleMap) {
+      idx.remove();
+    } else {
+      box.appendChild(bar);
+      idx.appendChild(X.itinerary());
+    }
     // 目录竖着读：分成几栏，前面几栏多一条，不会最后一栏只剩一条
     [].forEach.call(idx.querySelectorAll("li"), function (li, i) {
       [4, 3].forEach(function (cols) {
@@ -141,9 +184,9 @@
     strip.classList.add("tiles"); X.bindTiles(strip, true);
 
     // 日期条
-    var allBtn = el("button", "all", '<span lang="zh-Hans">全程</span>'); allBtn.type = "button"; allBtn.onclick = function () { select(0); }; bar.appendChild(allBtn);
+    var allBtn = el("button", "all", '<span lang="zh-Hans">' + overview + '</span>'); allBtn.type = "button"; allBtn.onclick = function () { select(0); }; bar.appendChild(allBtn);
     DAYS.forEach(function (x) {
-      var bt = el("button", "", pad(x.n)); bt.type = "button"; bt.dataset.day = x.n; bt.setAttribute("aria-label", "Day " + x.n + " 第" + zhNum(x.n) + "日 " + x.d.zh);
+      var bt = el("button", "", pad(x.n)); bt.type = "button"; bt.dataset.day = x.n; bt.setAttribute("aria-label", (C.grouped ? "Set " : "Day ") + x.n + " 第" + zhNum(x.n) + unit + " " + x.d.zh);
       bt.onclick = function () { select(x.n); };
       bt.onmouseenter = function () { if (day && x.n !== day) { caption('<b>' + pad(x.n) + '</b><span lang="zh-Hans">' + esc(x.d.zh) + "</span>"); if (api) api.hover(x.n, true); } };
       bt.onmouseleave = function () { caption(""); if (api) api.hover(x.n, false); };
@@ -157,16 +200,21 @@
     function chain(t) { return String(t || "").split(/\s+—\s+/).map(esc).join('<span class="dash"> — </span>'); }
     function hud(d) {
       var n = hudEl.querySelector(".n"), t = hudEl.querySelector(".t");
-      if (!d) {
-        n.className = "n zh"; n.textContent = "全程";
-        t.innerHTML = '<p class="m" lang="zh-Hans">' + N + " 天" + (stats[1] ? " · " + esc(stats[1][0]) + " 公里" : "") + "</p>" +
+      if (singleMap) {
+        n.className = "n zh"; n.textContent = "拍摄地";
+        t.innerHTML = '<p class="hint" lang="zh-Hans"><i></i>' + (TOUCH ? "点红点看照片" : "指向红点看照片") + "</p>";
+      } else if (!d) {
+        n.className = "n zh"; n.textContent = overview;
+        t.innerHTML = '<p class="m" lang="zh-Hans">' + N + (C.grouped ? " 组" : " 天") + distance() + "</p>" +
           '<p class="line" lang="zh-Hans">' + chain(C.routeZh) + "</p>" +
-          '<p class="hint" lang="zh-Hans"><i></i>' + (TOUCH ? "红点是拍照的地方，点一下看照片" : "红点是拍照的地方，指一下看照片；点下面的日期，看那天怎么走") + "</p>";
+          '<p class="hint" lang="zh-Hans"><i></i>' + (TOUCH ? "点红点看照片" : "指向红点看照片") + (routes ? "，选日期看当天行程" : "，选编号看拍摄地点") + "</p>";
       } else {
-        var x = DAYS[d - 1].d, km = String((R.captions || {})[d] || "").match(/约\s*([\d,]+)\s*km/);
+        var x = DAYS[d - 1].d, km = String((R.captions || {})[d] || "").match(/约\s*([\d,]+(?:\.\d+)?)\s*km/);
+        var detail = km ? " · 已标约 " + km[1] + " 公里" : R.estimated ? " · 仅标地点" : "";
+        if (!R.segments.some(function (s) { return s.days.indexOf(d) >= 0; }) && !spots.some(function (s) { return s.days.indexOf(d) >= 0; })) detail = " · 地点待核，未标点";
         n.className = "n"; n.textContent = pad(d);
         t.innerHTML = '<h3><span lang="zh-Hans">' + esc(x.zh) + '</span><span class="en">' + esc(x.en) + "</span></h3>" +
-          '<p class="m"><span lang="zh-Hans">第' + zhNum(d) + "日 · " + X.weekday(x.date)[0] + "</span> · " + esc(x.date) + (km ? ' · <span lang="zh-Hans">约 ' + km[1] + " 公里</span>" : "") + "</p>" +
+          '<p class="m"><span lang="zh-Hans">第' + zhNum(d) + unit + dateLabel(x) + detail + "</span></p>" +
           (x.noteZh ? '<p class="note" lang="zh-Hans">' + esc(x.noteZh) + "</p>" : "");
       }
       [n, t].forEach(function (e) { e.classList.remove("swap"); void e.offsetWidth; e.classList.add("swap"); });
@@ -184,13 +232,13 @@
       if (d) {
         buildStrip(d);
         var nx = DAYS[d];
-        nextBtn.innerHTML = nx ? '<span lang="zh-Hans"><em>下一日</em> ' + esc(nx.d.zh) + "</span> →" : '<span lang="zh-Hans">回到全程</span> ↑';
+        nextBtn.innerHTML = nx ? '<span lang="zh-Hans"><em>下一' + unit + '</em> ' + esc(nx.d.zh) + "</span> →" : '<span lang="zh-Hans">回到' + overview + '</span> ↑';
       }
       caption("");
       if (map) { cluster(true); foot(); }
     }
     // 底下那一块有多高：地图取景、署名的位置都要让开它
-    function foot() { box.style.setProperty("--foot", (narrow() ? 0 : box.clientHeight - (day ? dayEl : idx).offsetTop) + "px"); }
+    function foot() { box.style.setProperty("--foot", (narrow() || singleMap ? 0 : box.clientHeight - (day ? dayEl : idx).offsetTop) + "px"); }
 
     // ---------- 当天的照片条：宽屏排成一行（放不下就整体缩小），窄屏按原比例排成几行 ----------
     function buildStrip(d) {
@@ -231,6 +279,8 @@
     // ---------- 取景留白 ----------
     function pads(all) {
       var h = mapBox.clientHeight, w = mapBox.clientWidth;
+      // 城市短段未必经过所有拍摄地，给路线两端以外的红点多留一点空间。
+      if (narrow() && !all && R.cityRoutes) return { paddingTopLeft: [68, 62], paddingBottomRight: [76, 40] };
       if (narrow()) return all ? { paddingTopLeft: [26, 34], paddingBottomRight: [30, 30] } : { paddingTopLeft: [44, 62], paddingBottomRight: [52, 40] };   // 上边 62：让开右上角的"走一遍"
       var short = h < 760;
       return all ? { paddingTopLeft: [Math.max(70, w * 0.06), short ? 128 : 158], paddingBottomRight: [Math.max(90, w * 0.07), idx.offsetHeight + 44] }
@@ -356,6 +406,22 @@
         kept.push({ l: p.x - r, r: p.x + r, t: p.y - r, b: p.y + r });
         return { g: g, p: p, nm: nm, sp: e.firstChild, w: nm.offsetWidth, h: nm.offsetHeight, d: parseFloat(getComputedStyle(e.firstChild).getPropertyValue("--d")) };
       });
+      // 小位置图优先靠左下，沿两侧寻找不挡行程、控件和拍摄点的空位。
+      if (locator) {
+        var lw = locator.offsetWidth, lh = locator.offsetHeight, gap = narrow() ? 6 : 20;
+        locator.style.visibility = "hidden";
+        for (var y = H - lh - gap; y >= gap; y -= 8) {
+          if ([gap, W - lw - gap].some(function (x) {
+            var b = { l: x - 3, r: x + lw + 3, t: y - 3, b: y + lh + 3 };
+            if (clash(b, kept) || clash(b, taken) || onLine(b)) return false;
+            taken.push(b);
+            locator.style.left = x + "px";
+            locator.style.top = y + "px";
+            locator.style.visibility = "visible";
+            return true;
+          })) break;
+        }
+      }
       var POS = ["r", "l", "t", "b", "rt", "rb", "lt", "lb"];
       items.forEach(function (q) {
         var p = q.p, w = q.w, h = q.h, d = q.d, c = d * 0.62, v = d * 0.3, best = null;
@@ -386,7 +452,12 @@
         ic.classList.toggle("atl-nolbl", bad);
         if (!bad && parseFloat(getComputedStyle(lb).opacity) > 0.05) kept.push(bx);
       });
-      [].forEach.call(mapBox.querySelectorAll(".geo-label"), function (g) { var bx = rel(g.getBoundingClientRect(), o); g.classList.toggle("atl-hid", bx.r > 0 && bx.l < W && (clash(bx, kept) || clash(bx, taken))); });
+      [].forEach.call(mapBox.querySelectorAll(".geo-label"), function (g) {
+        var b = rel(g.getBoundingClientRect(), o);
+        var bad = b.l < 4 || b.r > W - 4 || b.t < 4 || b.b > H - 4 || clash(b, kept) || clash(b, taken) || onLine(b);
+        g.classList.toggle("atl-hid", !!bad);
+        if (!bad) kept.push(b);
+      });
     }
     function hot(p) {   // 指着照片条里的某一张：地图上它的位置亮一下
       groups.forEach(function (g) { var e = g.m.getElement(); if (e) e.classList.toggle("hot", !!p && g.photos.indexOf(p) >= 0); });
@@ -432,7 +503,7 @@
       var names = g.many ? g.list.filter(function (s) { return !s.road; }).map(function (s) { return s.zh; }) : [];
       card.innerHTML =
         '<p class="ac-h"><b lang="zh-Hans">' + esc(g.name) + "</b>" + (g.many ? "" : "<em>" + esc(g.list[0].en) + "</em>") + '<button type="button" class="ac-x" aria-label="关闭 Close">×</button></p>' +
-        '<p class="ac-k" lang="zh-Hans">' + (ds.length > 3 ? "第" + zhNum(ds[0]) + "日至第" + zhNum(ds[ds.length - 1]) + "日" : "第" + ds.map(zhNum).join("、") + "日") + " · " + (g.many ? g.list.length + " 处 · " : "") + g.photos.length + " 张</p>" +
+        '<p class="ac-k" lang="zh-Hans">第' + ds.map(zhNum).join("、") + unit + " · " + (g.many ? g.list.length + " 处 · " : "") + g.photos.length + " 张</p>" +
         (names.length ? '<p class="ac-n" lang="zh-Hans">' + names.slice(0, 9).map(esc).join(" · ") + (names.length > 9 ? " …" : "") + "</p>" : "") +
         '<div class="ac-ps"></div><p class="ac-foot" lang="zh-Hans">' + (TOUCH ? "点照片看大图" : g.many ? "点照片看大图 · 点圆圈放大分开看" : "点照片看大图") + "</p>";
       var ps = card.querySelector(".ac-ps");
@@ -468,11 +539,12 @@
     // ---------- 选一天 / 回到全程 ----------
     function roam(on) {   // 自己拖远、放大过：出现"回到全程 / 回到这一天"，目录先让开
       box.classList.toggle("roamed", on);
-      backBtn.hidden = !on; backBtn.innerHTML = '<span lang="zh-Hans">← ' + (day ? "回到这一天" : "回到全程") + "</span>";
+      backBtn.hidden = !on; backBtn.innerHTML = '<span lang="zh-Hans">← 回到' + (day ? (C.grouped ? "这一组" : "这一天") : overview) + "</span>";
     }
     function toFrame(instant) { var y = (narrow() ? mapBox : box).getBoundingClientRect().top; if (Math.abs(y) < 4) return; scrollTo({ top: scrollY + y, behavior: instant || REDUCED ? "auto" : "smooth" }); }
     function select(d, o) {
       o = o || {};
+      if (singleMap) d = 0;
       if (!o.play) stopPlay();
       endIntro();
       hideCard(0);
@@ -532,7 +604,7 @@
       api = mapApi; map = api.map;
       map.createPane("spot"); map.getPane("spot").style.zIndex = 660;
       var hashDay = /^#d/.test(location.hash);
-      if (!REDUCED && !hashDay && "IntersectionObserver" in window) {
+      if (routes && !REDUCED && !hashDay && "IntersectionObserver" in window) {
         api.intro(0);
         api.baseReady.then(function () { prepared = true; syncIntro(); });
         document.addEventListener("visibilitychange", syncIntro);
@@ -572,7 +644,7 @@
         if (e.metaKey || e.ctrlKey || e.altKey || document.body.classList.contains("lock") || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || "")) return;
         var r = box.getBoundingClientRect();
         if (r.bottom < innerHeight * 0.5 || r.top > innerHeight * 0.5) return;
-        if (e.key === "ArrowRight" && day < N) { e.preventDefault(); select(day + 1); }
+        if (e.key === "ArrowRight" && !singleMap && day < N) { e.preventDefault(); select(day + 1); }
         else if (e.key === "ArrowLeft" && day) { e.preventDefault(); select(day - 1); }
         else if (e.key === "Escape") { if (cur) hideCard(0); else if (document.querySelector(".lens.on")) return; else if (day || box.classList.contains("roamed")) select(0); }
       });

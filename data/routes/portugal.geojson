@@ -1,0 +1,93 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "chapter": "portugal",
+  "credit": "Natural Earth"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "portugal",
+    "region": "portugal",
+    "kind": "stop",
+    "name_zh": "比卡",
+    "name_en": "Bica",
+    "label": "D1",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -9.147,
+     38.709
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "portugal",
+    "region": "portugal",
+    "kind": "stop",
+    "name_zh": "圣若热城堡",
+    "name_en": "São Jorge Castle",
+    "label": "D1",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -9.134,
+     38.714
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "portugal",
+    "region": "portugal",
+    "kind": "stop",
+    "name_zh": "罗沙海滩",
+    "name_en": "Praia da Rocha",
+    "label": "D2",
+    "days": [
+     2
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.533,
+     37.117
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "portugal",
+    "region": "portugal",
+    "kind": "stop",
+    "name_zh": "阿尔加维海岸",
+    "name_en": "Algarve Coast",
+    "label": "D3",
+    "days": [
+     3
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.47,
+     37.1
+    ]
+   }
+  }
+ ]
+}

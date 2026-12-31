@@ -1,0 +1,109 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "chapter": "london",
+  "credit": "© OpenStreetMap contributors (ODbL)"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "london",
+    "region": "london",
+    "kind": "stop",
+    "name_zh": "大英博物馆",
+    "name_en": "British Museum",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.127,
+     51.519
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "london",
+    "region": "london",
+    "kind": "stop",
+    "name_zh": "V&A 东区典藏馆",
+    "name_en": "V&A East Storehouse",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.021,
+     51.546
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "london",
+    "region": "london",
+    "kind": "stop",
+    "name_zh": "金丝雀码头",
+    "name_en": "Canary Wharf",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.019,
+     51.505
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "london",
+    "region": "london",
+    "kind": "stop",
+    "name_zh": "伊丽莎白塔",
+    "name_en": "Elizabeth Tower",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.125,
+     51.501
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "london",
+    "region": "london",
+    "kind": "stop",
+    "name_zh": "威斯敏斯特桥",
+    "name_en": "Westminster Bridge",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.122,
+     51.501
+    ]
+   }
+  }
+ ]
+}

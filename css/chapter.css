@@ -81,6 +81,19 @@ body.lock { overflow: hidden; }
 .stats b { display: block; font-weight: 400; font-size: clamp(30px, 2.8vw, 42px); line-height: 1; font-variant-numeric: lining-nums; }
 .stats li > span { display: block; margin-top: 6px; font-size: var(--fs-s); color: var(--mute); }
 
+/* 图版标题与压图的负边距共用 --t。为导语、统计及小地图预留宽度。 */
+[data-cover="plate"] .cover .cover-text {
+  --t: min(8.6vw, 140px, 24vw / var(--title-length, 2));
+}
+[data-cover="plate"] .cover .cv-cap { max-width: 55%; text-align: right; text-wrap: balance; }
+@media (min-width: 901px) {
+  [data-cover="plate"] .cover-text:not(:has(.cv-mini)) {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: clamp(36px, 6vw, 120px);
+  }
+  [data-cover="plate"] .cover-text:not(:has(.cv-mini)) .cv-intro { max-width: 32em; }
+}
+
 /* ===== 路线与每一天：右边地图钉住，左边一天一段往下读 ===== */
 .journey { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); position: relative; border-top: 1px solid var(--rule); }
 .mapcol { grid-column: 2; grid-row: 2; position: sticky; top: 0; height: 100svh; z-index: 1; border-left: 1px solid var(--rule); background: var(--paper); }
@@ -216,6 +229,20 @@ body.lock { overflow: hidden; }
 /* ===== 全部照片（印样） ===== */
 /* 紧跟封面的第二屏：全部照片一屏看完（行高由 JS 按屏幕算），先看全貌，再按天读 */
 .sheet { padding: clamp(76px, 10vh, 100px) var(--edge) clamp(40px, 7vh, 72px) var(--gut); }
+/* 无地图短章的按组印样直接承接封面，首组和总标题共用分隔线。 */
+.sheet > article { scroll-margin-top: var(--edge); }
+.sheet > .day { padding-top: clamp(40px, 7vh, 72px); }
+.sheet > .day:first-of-type { padding-top: 0; }
+.sheet > .day:first-of-type .day-head { border-top: 0; }
+.print-toggle { color: var(--mute); font: inherit; cursor: pointer; margin: 12px 0; }
+.print-toggle:hover, .print-toggle[aria-pressed="true"] { color: var(--ink); }
+.original-print img.print {
+  filter: none !important;
+  scale: none !important;
+  rotate: none !important;
+  translate: none !important;
+  object-view-box: none !important;
+}
 .sheet-grid { --rh: clamp(64px, 7.4vw, 112px); gap: 4px; margin-top: 22px; }
 .sheet-grid.flush::after { display: none; }
 /* 横拍为主的章节：JS 算好每张的位置（两行小图、一块大图交替） */
@@ -227,9 +254,9 @@ body.lock { overflow: hidden; }
 /* ===== 下一章 ===== */
 .next-ch { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; padding: clamp(64px, 12vh, 120px) var(--edge) clamp(40px, 7vh, 64px) var(--gut); border-top: 1px solid var(--rule); }
 .next-ch .k { font-size: var(--fs-m); color: var(--mute); }
-.next-ch a.go { display: inline-block; margin-top: 12px; }
+.next-ch a.go { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 10px 0.6em; max-width: 100%; margin-top: 12px; }
 .next-ch a.go .zh { font-family: var(--zh); font-size: clamp(48px, 7vw, 108px); line-height: 1; letter-spacing: 0.08em; transition: color 400ms; }
-.next-ch a.go .en { font-size: clamp(22px, 2.2vw, 32px); color: var(--soft); margin-left: 0.5em; }
+.next-ch a.go .en { font-size: clamp(22px, 2.2vw, 32px); color: var(--soft); }
 .next-ch a.go:hover .zh { color: var(--seal); }
 .next-ch .m { margin-top: 10px; font-size: var(--fs-m); color: var(--mute); }
 .next-ch .home { font-size: var(--fs-m); color: var(--soft); }
@@ -270,10 +297,11 @@ body.lock { overflow: hidden; }
 .viewer.open { opacity: 1; visibility: visible; transition: opacity 500ms var(--ease), visibility 0s; }
 .v-head { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; padding: var(--edge) var(--edge) 0; }
 .v-run { display: flex; justify-content: space-between; gap: 16px; font-size: var(--fs-s); color: var(--mute); padding-bottom: 10px; border-bottom: 1px solid var(--rule); align-self: end; min-width: 0; }
-.v-run span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v-run > span:first-child { overflow-wrap: anywhere; text-wrap: balance; }
+.v-run > span:last-child { white-space: nowrap; }
 .v-close { font-size: var(--fs-s); color: var(--soft); padding: 8px 0 8px 8px; }
 .v-close:hover { color: var(--ink); }
-.track { --h: min(calc(100svh - 250px), 860px); position: relative; overflow: hidden; min-height: 0; display: flex; align-items: center; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; transform: translateX(48px); transition: transform 900ms var(--ease); }
+.track { --h: min(calc(100svh - 250px), 60vw, 860px); position: relative; overflow: hidden; min-height: 0; display: flex; align-items: center; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; transform: translateX(48px); transition: transform 900ms var(--ease); }
 .track.dragging { cursor: grabbing; }
 .viewer.open .track { transform: none; }
 .rail { display: flex; align-items: flex-start; gap: clamp(18px, 2.4vw, 36px); width: max-content; padding: 0 var(--edge); will-change: transform; }
@@ -302,7 +330,8 @@ body.lock { overflow: hidden; }
 .slide.ph img { height: 100%; width: auto; max-width: none; opacity: 0; transition: opacity 800ms var(--ease); }
 .slide.ph img.ok { opacity: 1; }
 .slide.ph figcaption { margin-top: 14px; font-size: var(--fs-m); line-height: 1.45; max-width: 100%; text-align: center; color: var(--ink); }
-.slide.ph figcaption .en { font-size: var(--fs-s); color: var(--mute); margin-left: 0.8em; white-space: nowrap; }
+.slide.ph figcaption .en { font-size: var(--fs-s); color: var(--mute); margin-left: 0.8em; }
+.slide, .day h2, .route-line, .next-ch { overflow-wrap: anywhere; }
 .slide.next { width: min(18em, 70vw); height: var(--h); display: flex; flex-direction: column; justify-content: flex-end; border-left: 1px solid var(--rule); padding-left: 24px; }
 .slide.next .eyebrow { font-size: var(--fs-s); color: var(--mute); }
 .slide.next p.t { font-family: var(--zh); font-size: 22px; line-height: 1.3; margin-top: 8px; }
@@ -338,9 +367,21 @@ body.lock { overflow: hidden; }
 .v-bar .all-link:hover { color: var(--ink); }
 
 
+/* 照片多时改用序号，避免缩略图把左右翻页和返回入口挤出屏幕。 */
+@media (max-width: 1100px) {
+  .v-bar .count { display: inline; }
+  .strip { display: none; }
+}
 /* ---- 窄屏：地图钉在上面 40% 高，每一天在下面滚 ---- */
 @media (max-width: 900px) {
   :root { --gut: var(--edge); }   /* 窄屏没有余地留花押那一栏 */
+  [data-cover="plate"] .top { position: absolute; }
+  [data-cover="plate"] .cover .cover-text { --t: min(21vw, 130px, 80vw / var(--title-length, 2)); }
+  [data-cover="plate"] .cover .cv-cap {
+    max-width: calc(100% - 2 * var(--edge));
+    bottom: calc(min(13vw, 80px) + 12px);
+  }
+  .sheet:has(> article) { padding-top: 44px; }
   .cover-text { grid-template-columns: 1fr; }
   .journey { display: block; }
   .mapcol { height: 40svh; border-left: 0; border-bottom: 1px solid var(--rule); z-index: 5; }
@@ -366,18 +407,31 @@ body.lock { overflow: hidden; }
   .itin { columns: 1; }
   .sheet-grid { gap: 3px; --rh: 48px; }   /* 手机上印样压到一屏多一点，路线和每一天不被推太远 */
   .sheet-grid .dayno { font-size: var(--fs-xs); left: 4px; bottom: 3px; }
-  .track { --w: calc(100vw - 2 * var(--edge) - 36px); --h: auto; }
-  .rail { gap: 14px; align-items: center; height: 100%; padding-top: 0; padding-bottom: 24px; }
-  .slide.text, .slide.next { width: var(--w); height: auto; min-height: 50svh; }
-  .slide.ph { width: var(--w); }
-  .slide.ph .frame { height: auto; aspect-ratio: var(--ar); max-height: 62svh; }
-  .slide.ph img { width: 100%; height: 100%; object-fit: cover; }
-  .v-head { gap: 12px; }
-  .v-bar .count { display: inline; }
-  .strip { display: none; }
-  .next-ch { grid-template-columns: 1fr; }
+  .next-ch { grid-template-columns: minmax(0, 1fr); }
   .itin a { grid-template-columns: 2em minmax(0, 1fr); }
   .sec-head .en { display: none; }   /* 窄屏只留中文标题，右边的数字不被挤断 */
+}
+@media (max-width: 760px), (max-height: 560px) {
+  .track { --w: calc(100vw - 2 * var(--edge) - 36px); --h: auto; container-type: size; }
+  .rail { gap: 14px; align-items: center; height: 100%; padding-bottom: 12px; }
+  .slide.text, .slide.next { width: var(--w); height: auto; max-height: 100%; overflow-y: auto; justify-content: safe flex-end; }
+  .slide.ph { width: var(--w); }
+  .slide.ph .frame {
+    margin: auto; aspect-ratio: var(--ar);
+    width: min(100%, 62svh * var(--arn));
+    width: min(100%, min(62svh, 100cqh - 108px) * var(--arn));
+  }
+  .slide.ph img { width: 100%; height: 100%; object-fit: contain; }
+  .slide.ph figcaption .en { display: block; margin-left: 0; }
+  .v-head { gap: 12px; }
+  .v-bar { gap: 10px; }
+  .v-bar .arr { min-width: 44px; min-height: 44px; }
+}
+@media (max-height: 560px) {
+  .v-head { padding-top: 4px; }
+  .v-bar { padding-bottom: 4px; }
+  .slide.ph .frame { width: min(100%, (100cqh - 80px) * var(--arn)); }
+  .slide.ph figcaption { margin-top: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cover img, .tiles img, .lens, .track, .slide, .viewer, .step { transition: none !important; transform: none !important; opacity: 1; }
@@ -387,3 +441,11 @@ body.lock { overflow: hidden; }
 /* 跳到正文：只在键盘聚焦时出现 */
 .skip { position: absolute; left: -9999px; top: 0; z-index: 60; background: var(--ink); color: var(--paper); padding: 10px 16px; font-size: var(--fs-m); }
 .skip:focus { left: var(--edge); top: var(--edge); }
+
+.passage { padding: clamp(56px, 9vh, 100px) var(--edge) 0 var(--gut); }
+.passage ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2vw; }
+.passage li { padding-top: 24px; font-size: clamp(17px, 1.5vw, 25px); line-height: 1.55; }
+.passage small { display: block; margin-top: 10px; font-size: 16px; color: var(--soft); }
+.passage [lang="en"] { color: var(--mute); line-height: 1.3; }
+@media (max-width: 1000px) { .passage ol { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 580px) { .passage ol { grid-template-columns: 1fr; } .passage li { padding: 18px 0; border-bottom: 1px solid var(--rule); } }

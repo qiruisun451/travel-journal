@@ -1,0 +1,49 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "chapter": "england",
+  "credit": "© OpenStreetMap contributors (ODbL)"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "england",
+    "region": "england",
+    "kind": "stop",
+    "name_zh": "韦尔斯",
+    "name_en": "Wells",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.645,
+     51.21
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "england",
+    "region": "england",
+    "kind": "stop",
+    "name_zh": "巴斯",
+    "name_en": "Bath",
+    "days": [
+     2
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.36,
+     51.382
+    ]
+   }
+  }
+ ]
+}

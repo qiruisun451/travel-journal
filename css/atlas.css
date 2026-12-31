@@ -71,7 +71,7 @@
 .atl-play i { width: 0; height: 0; border: 4.5px solid transparent; border-left: 8px solid var(--seal); border-right: 0; }
 .playing .atl-play i { width: 8px; height: 9px; border: solid var(--seal); border-width: 0 2.5px; }
 .atl .leaflet-control-zoom { margin: clamp(20px, 3.4vh, 34px) var(--edge) 0 0 !important; }
-.atl .leaflet-control-attribution { margin: 0 var(--edge) calc(var(--foot) + 8px) 0 !important; padding: 0 !important; }
+.atl .leaflet-control-attribution { color: var(--mute) !important; font-size: 11px !important; margin: 0 var(--edge) calc(var(--foot) + 8px) 0 !important; padding: 0 !important; }
 
 /* 底下（全程）：行程目录，四栏；指一下亮出那天的路线，点一下飞过去 */
 .atl-index { position: absolute; z-index: 3; left: var(--gut); right: var(--edge); bottom: clamp(16px, 2.6vh, 26px); transition: opacity 450ms ease, transform 700ms var(--ease), visibility 0s; }
@@ -231,4 +231,13 @@
   .cv-mini svg { opacity: 1; transition: none; }
   .sp, .sp.on, .atl-card, .atl-day, .atl-index { transition: none; }
   .atl-hud .swap, .atl-strip.swap { animation: none; }
+}
+
+.atl-map #map { z-index: 0; }
+.atl-locator { position: absolute; z-index: 1; visibility: hidden; width: 150px; height: 116px; object-fit: contain; pointer-events: none; filter: drop-shadow(0 1px 3px #100e0b66); }
+.atl-map .geo-label:not(.atl-hid) { opacity: .31; }
+.atl-map .geo-label.big:not(.atl-hid) { opacity: .19; }
+@media (max-width: 900px) {
+  .atl-locator { width: 92px; height: 74px; }
+  .atl-map .geo-label { display: none; }
 }

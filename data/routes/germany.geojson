@@ -1,0 +1,191 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "chapter": "germany",
+  "credit": "Natural Earth"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "germany",
+    "region": "germany",
+    "kind": "stop",
+    "name_zh": "不来梅",
+    "name_en": "Bremen",
+    "days": [
+     1,
+     2
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.807,
+     53.076
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "germany",
+    "region": "germany",
+    "kind": "stop",
+    "name_zh": "不来梅中央车站",
+    "name_en": "Bremen Hauptbahnhof",
+    "days": [
+     2
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.813,
+     53.083
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "germany",
+    "region": "germany",
+    "kind": "stop",
+    "name_zh": "柏林东边画廊",
+    "name_en": "East Side Gallery",
+    "days": [
+     3
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.44,
+     52.505
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "germany",
+    "region": "germany",
+    "kind": "stop",
+    "name_zh": "柏林·奥伯鲍姆桥",
+    "name_en": "Oberbaum Bridge",
+    "days": [
+     3
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.446,
+     52.502
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "germany",
+    "region": "germany",
+    "kind": "stop",
+    "name_zh": "柏林大教堂",
+    "name_en": "Berlin Cathedral",
+    "days": [
+     3,
+     4
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.401,
+     52.519
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "germany",
+    "region": "germany",
+    "kind": "stop",
+    "name_zh": "亚历山大广场",
+    "name_en": "Alexanderplatz",
+    "days": [
+     4
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.413,
+     52.522
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "germany",
+    "region": "germany",
+    "kind": "stop",
+    "name_zh": "博物馆岛",
+    "name_en": "Museum Island",
+    "days": [
+     4
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.398,
+     52.52
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "germany",
+    "region": "germany",
+    "kind": "stop",
+    "name_zh": "德国国会大厦",
+    "name_en": "Reichstag",
+    "days": [
+     4
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.376,
+     52.519
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "germany",
+    "region": "germany",
+    "kind": "stop",
+    "name_zh": "勃兰登堡门",
+    "name_en": "Brandenburg Gate",
+    "days": [
+     4
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.378,
+     52.516
+    ]
+   }
+  }
+ ]
+}

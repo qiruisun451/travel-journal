@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spain &amp; Portugal 西葡行记 · Travel Journal 旅行手记</title>
+  <meta name="description" content="In Barcelona the spires of the Sagrada Família rise above the rooftops. In Lisbon, a sliver of water appears between the houses. On the Algarve coast the sea fills the whole arch. 在巴塞罗那，隔着一座城也能认出圣家堂的塔尖。到了里斯本，房子之间露出一线水光。再往南，阿尔加维的石拱里，满眼都是海。">
+  <!-- 分享卡片：发链接到 iMessage / Telegram / Slack 时显示的标题、简介和大图（图由 tools/make_og.py 生成） -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Travel Journal 旅行手记">
+  <meta property="og:title" content="Spain &amp; Portugal 西葡行记 · Travel Journal 旅行手记">
+  <meta property="og:description" content="In Barcelona the spires of the Sagrada Família rise above the rooftops. In Lisbon, a sliver of water appears between the houses. On the Algarve coast the sea fills the whole arch. 在巴塞罗那，隔着一座城也能认出圣家堂的塔尖。到了里斯本，房子之间露出一线水光。再往南，阿尔加维的石拱里，满眼都是海。">
+  <meta property="og:url" content="https://qiruisun451.github.io/travel-journal/spain.html">
+  <meta property="og:image" content="https://qiruisun451.github.io/travel-journal/assets/og/spain.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 外部字体不挡页面：先用系统字体显示，载入后再换上 -->
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://cdn.jsdelivr.net/npm/@chinese-fonts/jhlst@3.0.0/dist/%E4%BA%AC%E8%8F%AF%E8%80%81%E5%AE%8B%E4%BD%93v2_002/result.css" rel="stylesheet" media="print" id="song-font">
+  <script defer src="js/fonts.js?v=b5a5266722"></script>
+  <link rel="stylesheet" href="js/vendor/leaflet/leaflet.css?v=a783710282">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/chapter.css?v=b29b87edf4">
+  <link rel="stylesheet" href="css/atlas.css?v=0102017708">
+</head>
+<!-- 版式开关（改引号里的词就行）：
+     data-cover  = "plate" 图版封面 ｜ "full" 整屏照片封面
+     data-layout = "map"   大地图（按地点 / 按天看）｜ "days" 旧版，一天一天往下滚 -->
+<body data-cover="plate" data-layout="map">
+  <a class="skip" href="#main">Skip to content 跳到正文</a>
+  <header class="top"><a class="seal" href="index.html" aria-label="Home 回到首页"><i></i></a></header>
+  <div class="dim" id="dim"></div>
+  <div class="lens" aria-hidden="true"><div class="shade"></div><div class="glass"><img class="rim" alt=""><div class="pic"><img alt=""></div><div class="band"><div class="l2"></div></div></div></div>
+  <div class="lens" aria-hidden="true"><div class="shade"></div><div class="glass"><img class="rim" alt=""><div class="pic"><img alt=""></div><div class="band"><div class="l2"></div></div></div></div>
+
+  <main id="main">
+    <section class="cover" id="top">
+      <img id="cover-img" alt="" decoding="async">
+      <div class="cover-text">
+        <div>
+          <p class="cv-eyebrow" id="cv-eyebrow"></p>
+          <h1><span class="zh" lang="zh-Hans" id="cv-zh"></span><span class="en" id="cv-en"></span></h1>
+          <p class="cv-dates" id="cv-dates"></p>
+        </div>
+        <div class="cv-side">
+          <p class="cv-intro" id="cv-intro"></p>
+          <ul class="stats" id="cv-stats"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="sheet" aria-label="All photographs 全部照片">
+      <header class="sec-head"><span class="no">01</span><span class="t"><span lang="zh-Hans">全部照片</span><span class="en">All frames</span></span><span class="r"><span id="sheet-count"></span><span lang="zh-Hans"> 张 · 点任意一张看大图</span></span></header>
+      <div class="tiles sheet-grid" id="sheet-grid"></div>
+    </section>
+
+    <section class="journey" id="journey" aria-label="Photographs by set 分组照片">
+      <div class="mapcol">
+        <div class="map-frame">
+          <div id="map" class="loading" role="img" aria-label="Photo locations 拍摄地"></div>
+          <div class="hud" aria-live="polite"><p class="n" id="hud-n"></p><p class="t" id="hud-t"></p></div>
+          <nav class="daybar" id="daybar" aria-label="Sets 分组"></nav>
+        </div>
+      </div>
+      <div class="daycol" id="daycol"></div>
+    </section>
+
+    <footer class="next-ch" id="next-ch"></footer>
+  </main>
+
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="v-head">
+      <a class="seal" href="index.html" aria-label="Home 回到首页"><i></i></a>
+      <p class="v-run"><span id="v-run-a"></span><span id="v-run-b"></span></p>
+      <button class="v-close" id="v-close" type="button"><span lang="zh-Hans">关闭</span> Close ×</button>
+    </div>
+    <div class="track" id="track"></div>
+    <div class="v-bar">
+      <span class="box">
+        <button type="button" class="arr" id="prev" aria-label="Previous 上一张">‹</button>
+        <span class="count" id="count"></span>
+        <span class="strip" id="strip"></span>
+        <button type="button" class="arr" id="next" aria-label="Next 下一张">›</button>
+      </span>
+      <span class="sep" aria-hidden="true">·</span>
+      <a class="all-link" href="#sheet"><span lang="zh-Hans">全部照片</span> All</a>
+    </div>
+  </div>
+
+  <!-- 章节目录 → 照片尺寸和说明 → 本章内容 → 地图（Leaflet + 本章路线 + 拍摄地）→ 大地图 → 章节页脚本 -->
+  <script src="data/chapters.js?v=7b24eb7a56"></script>
+  <script src="data/spain-photos.js?v=97223562dc"></script>
+  <script src="data/spain.js?v=32d17053b4"></script>
+  <script src="js/vendor/leaflet/leaflet.js?v=db49d009c8"></script>
+  <script src="data/spain-map.js?v=dc4d606e43"></script>
+  <script src="data/spain-places.js?v=2a62814a4e"></script>
+  <script src="js/atlas.js?v=5697e0008e"></script>
+  <script src="js/chapter.js?v=b56e35aa71"></script>
+</body>
+</html>

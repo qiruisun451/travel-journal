@@ -1,0 +1,72 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "chapter": "norway",
+  "credit": "© OpenStreetMap contributors (ODbL)"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "norway",
+    "region": "norway",
+    "kind": "stop",
+    "name_zh": "特罗姆瑟",
+    "name_en": "Tromsø",
+    "days": [
+     2,
+     3,
+     5
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.96,
+     69.65
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "norway",
+    "region": "norway",
+    "kind": "stop",
+    "name_zh": "特罗姆瑟大桥",
+    "name_en": "Tromsø Bridge",
+    "days": [
+     3,
+     5
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.979,
+     69.653
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "norway",
+    "region": "norway",
+    "kind": "stop",
+    "name_zh": "特罗姆瑟山顶",
+    "name_en": "Fjellheisen",
+    "days": [
+     3
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.987,
+     69.635
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+// 罗马 · 依据所选照片编排，导语和小记为草稿。
+window.CHAPTER = {
+  id: "rome",
+  number: 15,
+  mapMode: "route",
+  grouped: true,
+  en: "Rome",
+  zh: "罗马 · 同一座穹顶",
+  subEn: "The same dome",
+  dates: "2025.09.02 – 2025.09.06",
+  routeEn: "Spanish Steps — Colosseum — Vatican Museums — Pincio — St Peter’s — Pantheon",
+  routeZh: "西班牙阶梯 — 斗兽场 — 梵蒂冈博物馆 — 平乔山 — 圣彼得大教堂 — 万神殿",
+  coverShot: { day: 3, shot: 9 },
+  introEn: "An open window in the Vatican Museums frames the dome of St Peter’s. By evening, from halfway across Rome, it’s a small curve above the rooftops.",
+  introZh: "在梵蒂冈博物馆，一扇开着的窗刚好装下圣彼得大教堂的穹顶。到傍晚，隔着半座城，它只剩屋顶上一小段弧线。",
+  stats: [["4", "sets", "组"], ["29", "photos", "张照片"]],
+
+  highlights: [
+    { day: 1, shot: 1, en: "Piazza di Spagna", zh: "粉紫色的云下面，柱脚刚亮起灯。西班牙广场" },
+    { day: 2, shot: 1, en: "Colosseum", zh: "看台绕出一道弧，场内的人各自留下一小截影子。罗马斗兽场" },
+    { day: 2, shot: 7, en: "Capitoline Museums", zh: "拱门里，一个人靠着栏杆看广场。卡比托利欧博物馆" },
+    { day: 3, shot: 3, en: "Vatican Museums", zh: "暗红色的帘子后面，窗外就是圣彼得大教堂。梵蒂冈博物馆" },
+    { day: 3, shot: 5, en: "Vatican Museums", zh: "从楼上看，走在下层的人一圈比一圈小。梵蒂冈博物馆" },
+    { day: 3, shot: 9, en: "Pincio Terrace", zh: "屋顶暗下去，街上的车灯排成一条直线。平乔山观景台" },
+    { day: 4, shot: 4, en: "St Peter’s Basilica", zh: "人群之上，白烟斜过祭坛。圣彼得大教堂" },
+    { day: 4, shot: 5, en: "Castel Sant’Angelo", zh: "河岸弯向桥洞，圆堡顶上停着一小片云。圣天使堡" },
+  ],
+
+  days: [
+    { date: "2025.09.02", en: "Spanish Steps · Trevi Fountain", zh: "西班牙阶梯 · 特雷维喷泉",
+      stops: [["Spanish Steps", "西班牙阶梯"], ["Trevi Fountain", "特雷维喷泉"]],
+      noteEn: "The lamps on the Spanish Steps came on while the sky was still blue. By the Trevi Fountain it was dark, with phone screens glowing above the crowd.", noteZh: "台阶上，路灯亮起来的时候天还是蓝的。走到许愿池，天已经黑了。水面亮着，人群上方的手机屏幕也亮着。" },
+    { date: "2025.09.03", en: "Colosseum · Roman Forum · Capitoline Hill", zh: "斗兽场 · 古罗马广场 · 卡比托利欧山",
+      stops: [["Colosseum", "斗兽场"], ["Roman Forum", "古罗马广场"], ["Capitoline Hill", "卡比托利欧山"]],
+      noteEn: "From the upper tiers of the Colosseum, the people looked tiny, their shadows even smaller. Lower down, two tall walls framed a passage that had been underfoot.", noteZh: "从斗兽场上层往下看，人缩成了小点，影子更短。镜头往下移，刚才脚下的通道变成了两堵高墙。" },
+    { date: "2025.09.05", en: "Vatican Museums · Pincio", zh: "梵蒂冈博物馆 · 平乔山",
+      stops: [["Vatican Museums", "梵蒂冈博物馆"], ["Pincio", "平乔山"]],
+      noteEn: "I looked down the spiral staircase for one photograph and back up from the bottom for another. Now the same railing curled around a skylight.", noteZh: "在旋梯边往下拍了一张，走到底又抬头拍了一张。同一圈栏杆，这回绕着一扇天窗。" },
+    { date: "2025.09.06", en: "St Peter’s · Castel Sant’Angelo · Pantheon", zh: "圣彼得大教堂 · 圣天使堡 · 万神殿",
+      stops: [["St Peter’s", "圣彼得大教堂"], ["Castel Sant’Angelo", "圣天使堡"], ["Pantheon", "万神殿"]],
+      noteEn: "Yesterday the dome was on the horizon. Today I walked beneath it. A white plume rose in front of the crowd and drifted across the gilded figures.", noteZh: "昨天在远处看穹顶，今天走到它底下。人群前面升起一缕白烟，斜斜飘过金色的雕像。" },
+  ],
+};

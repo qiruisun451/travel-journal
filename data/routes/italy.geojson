@@ -1,0 +1,345 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "chapter": "italy",
+  "credit": "Natural Earth"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "italy",
+    "region": "italy",
+    "kind": "stop",
+    "name_zh": "埃马努埃莱二世长廊",
+    "name_en": "Galleria Vittorio Emanuele II",
+    "label": "D1",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.19,
+     45.466
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "italy",
+    "region": "italy",
+    "kind": "stop",
+    "name_zh": "米兰大教堂",
+    "name_en": "Milan Cathedral",
+    "label": "D1",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.191,
+     45.464
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "italy",
+    "region": "italy",
+    "kind": "stop",
+    "name_zh": "富内斯山谷",
+    "name_en": "Val di Funes",
+    "label": "D1",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.683,
+     46.65
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "italy",
+    "region": "italy",
+    "kind": "stop",
+    "name_zh": "圣约翰小教堂",
+    "name_en": "San Giovanni in Ranui",
+    "label": "D1",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.724,
+     46.635
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "italy",
+    "region": "italy",
+    "kind": "stop",
+    "name_zh": "加尔代纳山谷",
+    "name_en": "Val Gardena",
+    "label": "D2",
+    "days": [
+     2
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.667,
+     46.567
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "italy",
+    "region": "italy",
+    "kind": "stop",
+    "name_zh": "刀锋山",
+    "name_en": "Seceda",
+    "label": "D2",
+    "days": [
+     2
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.726,
+     46.601
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "italy",
+    "region": "italy",
+    "kind": "stop",
+    "name_zh": "休斯高原",
+    "name_en": "Alpe di Siusi",
+    "label": "D2",
+    "days": [
+     2
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.645,
+     46.541
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "italy",
+    "region": "italy",
+    "kind": "stop",
+    "name_zh": "布拉耶斯湖",
+    "name_en": "Lago di Braies",
+    "label": "D3",
+    "days": [
+     3
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.084,
+     46.695
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "italy",
+    "region": "italy",
+    "kind": "stop",
+    "name_zh": "三峰山一带",
+    "name_en": "Tre Cime di Lavaredo",
+    "label": "D3",
+    "days": [
+     3
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.296,
+     46.612
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "italy",
+    "region": "italy",
+    "kind": "stop",
+    "name_zh": "米苏里纳湖",
+    "name_en": "Lago di Misurina",
+    "label": "D3",
+    "days": [
+     3
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.254,
+     46.582
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "italy",
+    "region": "italy",
+    "kind": "stop",
+    "name_zh": "南蒂罗尔",
+    "name_en": "South Tyrol",
+    "label": "D4",
+    "days": [
+     4
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.65,
+     46.72
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "italy",
+    "region": "italy",
+    "kind": "stop",
+    "name_zh": "维罗纳圆形竞技场",
+    "name_en": "Verona Arena",
+    "label": "D4",
+    "days": [
+     4
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.994,
+     45.439
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "italy",
+    "region": "italy",
+    "kind": "stop",
+    "name_zh": "里亚托",
+    "name_en": "Rialto",
+    "label": "D5",
+    "days": [
+     5
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.336,
+     45.438
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "italy",
+    "region": "italy",
+    "kind": "stop",
+    "name_zh": "威尼斯",
+    "name_en": "Venice",
+    "label": "D5",
+    "days": [
+     5
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.33,
+     45.44
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "italy",
+    "region": "italy",
+    "kind": "stop",
+    "name_zh": "圣马可广场",
+    "name_en": "Piazza San Marco",
+    "label": "D5",
+    "days": [
+     5
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.338,
+     45.434
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "italy",
+    "region": "italy",
+    "kind": "stop",
+    "name_zh": "学院桥",
+    "name_en": "Ponte dell’Accademia",
+    "label": "D5",
+    "days": [
+     5
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.329,
+     45.432
+    ]
+   }
+  }
+ ]
+}

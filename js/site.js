@@ -37,29 +37,62 @@
   function rolls() {
     var list = document.getElementById("chapter-list");
     if (!list || !window.CHAPTERS) return;
+    // 卷数多时先列一份可直接进章的短目录，顺序与下方封面相同。
+    var index = window.CHAPTERS.length > 4 ? h("nav", { class: "roll-index", "aria-label": "Chapter index 章节目录" }) : null;
+    if (index) list.parentNode.insertBefore(index, list);
     var byId = {};
     (window.ALL_CHAPTERS || []).forEach(function (c) { if (c) byId[c.id] = c; });
-    window.CHAPTERS.forEach(function (c, i) {
+    var labels = { china: ["China", "国内篇"], england: ["England", "英格兰"] };
+    var entries = window.CHAPTERS.filter(function (c, i, all) {
+      return !c.collection || all.findIndex(function (d) { return d.collection === c.collection; }) === i;
+    });
+    entries.forEach(function (chapter, i) {
+      var grouped = chapter.collection;
+      var children = grouped && window.CHAPTERS.filter(function (d) { return d.collection === grouped; });
+      var c = grouped ? { en: labels[grouped][0], zh: labels[grouped][1], href: "#" + grouped,
+        cover: "assets/chapters/" + grouped + "-art.jpg", metaEn: children.length + " chapters", id: grouped } : chapter;
       var data = byId[c.id] || {}, media = null;
+      if (grouped) data = {
+        routeEn: children.map(function (d) { return d.en; }).join(" · "),
+        routeZh: children.map(function (d) { return d.zh; }).join(" · ")
+      };
+      if (index) index.appendChild(h("a", { href: c.href },
+        h("span", { class: "roll-no", text: roman(i + 1) }),
+        h("span", { text: c.en }), h("span", { lang: "zh-Hans", text: c.zh })));
       if (c.cover) {
         media = h("span", { class: "roll-media" + (c.paper ? " whole" : "") },
           h("img", { class: "roll-cover", src: c.cover, alt: "", loading: "lazy", fetchpriority: "low", width: 1536, height: 1024 }));
         if (c.paper) media.style.background = c.paper;
       }
-      list.appendChild(h("li", { class: "reveal" },
-        h("a", { class: "roll", href: c.href }, media,
+      var item = h("li", { class: "reveal" });
+      list.appendChild(item);
+      var card = h(grouped ? "summary" : "a", grouped ? { class: "roll" } : { class: "roll", href: c.href }, media,
           h("span", { class: "roll-body" },
-            h("span", { class: "roll-kicker", text: "Roll " + roman(i + 1) + " · " + c.metaEn }),
+            h("span", { class: "roll-kicker", text: "Roll " + roman(i + 1) + (c.metaEn ? " · " + c.metaEn : "") }),
             h("span", { class: "roll-name" },
               h("span", { class: "roll-en", text: c.en }),
-              h("span", { class: "roll-zh", lang: "zh-Hans", text: c.zh + " · " + c.metaZh })),
+              h("span", { class: "roll-zh", lang: "zh-Hans", text: c.zh + (c.metaZh ? " · " + c.metaZh : "") })),
             h("span", { class: "roll-route" },
               data.routeEn || "", data.routeZh ? h("span", { class: "zh", lang: "zh-Hans", text: data.routeZh }) : null,
-              h("span", { class: "roll-open" }, "Open the roll ", h("span", { lang: "zh-Hans", text: "阅读" }), " ", h("span", { class: "roll-arrow", text: "→" })))))));
+              h("span", { class: "roll-open" }, grouped ? "Browse " : "Open the roll ",
+                h("span", { lang: "zh-Hans", text: grouped ? "选择章节" : "阅读" }), " ",
+                h("span", { class: "roll-arrow", text: grouped ? "↓" : "→" })))));
+      if (!grouped) { item.appendChild(card); return; }
+
+      var links = h("nav", { class: "domestic-grid", "aria-label": c.en + " " + c.zh });
+      children.forEach(function (d) {
+        links.appendChild(h("a", { href: d.href },
+          h("img", { src: d.cover, loading: "lazy", alt: "", width: 360, height: 240 }),
+          h("span", { text: d.en }), h("span", { lang: "zh-Hans", text: d.zh })));
+      });
+      var details = h("details", { id: grouped, class: "collection" }, card, links);
+      item.appendChild(details);
+      if (location.hash === c.href) details.open = true;
+      if (index) index.lastChild.addEventListener("click", function () { details.open = true; });
     });
     list.appendChild(h("li", { class: "reveal" },
       h("div", { class: "roll-next" },
-        h("span", { class: "roll-kicker", text: "Roll " + roman(window.CHAPTERS.length + 1) + " · Undeveloped 未冲洗" }),
+        h("span", { class: "roll-kicker", text: "Roll " + roman(entries.length + 1) + " · Undeveloped 未冲洗" }),
         h("span", { class: "roll-next-name" }, "Next ", h("span", { lang: "zh-Hans", text: "下一站" })))));
   }
 
@@ -79,8 +112,8 @@
         var d = (c.days || [])[item.day - 1] || {};
         pool.push({
           src: "photos/" + c.id + "/" + pad(item.day) + "-" + item.shot + ".jpg",
-          href: meta[c.id].href + "#day-" + item.day,
-          kicker: meta[c.id].en + " " + meta[c.id].zh + " · " + (d.date || ""),
+          href: meta[c.id].href + (c.mapMode === "places" && (c.days.length === 1 || c.cityAlbum) ? "#atl" : "#day-" + item.day),
+          kicker: meta[c.id].en + " " + meta[c.id].zh + (d.date ? " · " + d.date : ""),
           en: roman(item.day) + ". " + item.en,
           zh: item.zh,
         });
@@ -116,6 +149,13 @@
       };
       if (!img.getAttribute("src")) img.src = big(pool[i].src);
     }
+    // 指示条只露出相邻的一组，保持每个按钮可点。只滚动条本身，避免带动整页。
+    function alignDots(i) {
+      var b = dots.children[i];
+      var count = Math.max(1, Math.round(dots.clientWidth / b.getBoundingClientRect().width));
+      dots.scrollLeft = dots.children[i - i % count].offsetLeft;
+    }
+    window.addEventListener("resize", function () { alignDots(cur < 0 ? first : cur); });
     function caption(i) {
       var p = pool[i];
       cap.href = p.href;
@@ -125,8 +165,11 @@
       cap.appendChild(h("span", { class: "hero-en", text: p.en }));
       Array.prototype.forEach.call(dots.children, function (b, j) {
         b.classList.toggle("on", j === i);
+        b.tabIndex = j === i ? 0 : -1;
         b.setAttribute("aria-pressed", j === i ? "true" : "false");
       });
+      alignDots(i);
+      if (dots.contains(document.activeElement)) dots.children[i].focus({ preventScroll: true });
     }
     function show(i) {
       want = i;                                    // 连点时只显示最后点到的那张
@@ -145,7 +188,9 @@
     function step(d) { go((((want < 0 ? cur : want) + d) % n + n) % n); }
     function restart() {
       clearInterval(timer);
-      if (!still && n > 1) timer = setInterval(function () { if (!document.hidden) step(1); }, SECONDS * 1000);
+      if (!still && n > 1) timer = setInterval(function () {
+        if (!document.hidden && !box.matches(":focus-within") && box.getBoundingClientRect().bottom > 0) step(1);
+      }, SECONDS * 1000);
     }
 
     if (n > 1) {

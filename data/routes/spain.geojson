@@ -1,0 +1,1198 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "chapter": "spain",
+  "credit": "Natural Earth · © OpenStreetMap contributors (ODbL)"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "stop",
+    "name_zh": "巴塞罗那",
+    "name_en": "Barcelona",
+    "label": "D1",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.15,
+     41.41
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "stop",
+    "name_zh": "古埃尔公园",
+    "name_en": "Park Güell",
+    "label": "D1",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.153,
+     41.414
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "stop",
+    "name_zh": "蒂比达博山",
+    "name_en": "Tibidabo",
+    "label": "D1",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.119,
+     41.423
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "stop",
+    "name_zh": "米拉之家",
+    "name_en": "Casa Milà",
+    "label": "D2",
+    "days": [
+     2
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.162,
+     41.395
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "stop",
+    "name_zh": "圣家堂",
+    "name_en": "Sagrada Família",
+    "label": "D3",
+    "days": [
+     3
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.174,
+     41.404
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "stop",
+    "name_zh": "卡拉米略尔",
+    "name_en": "Cala Millor",
+    "label": "D5 · D6",
+    "days": [
+     5,
+     6
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.382,
+     39.601
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "stop",
+    "name_zh": "拉斯文塔斯斗牛场",
+    "name_en": "Las Ventas",
+    "label": "D7",
+    "days": [
+     7
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.663,
+     40.432
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "stop",
+    "name_zh": "马德里王宫",
+    "name_en": "Royal Palace of Madrid",
+    "label": "D8",
+    "days": [
+     8
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.714,
+     40.418
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "stop",
+    "name_zh": "比卡",
+    "name_en": "Bica",
+    "label": "D9",
+    "days": [
+     9
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -9.147,
+     38.709
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "stop",
+    "name_zh": "圣若热城堡",
+    "name_en": "São Jorge Castle",
+    "label": "D9",
+    "days": [
+     9
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -9.134,
+     38.714
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "stop",
+    "name_zh": "罗沙海滩",
+    "name_en": "Praia da Rocha",
+    "label": "D10",
+    "days": [
+     10
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.533,
+     37.117
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "stop",
+    "name_zh": "阿尔加维海岸",
+    "name_en": "Algarve Coast",
+    "label": "D11",
+    "days": [
+     11
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.47,
+     37.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "segment",
+    "days": [
+     1
+    ],
+    "estimated": true,
+    "km": 4,
+    "mode": "bus",
+    "caption": "公交、步行、铁路 · 已标路段约 25.5 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.1619,
+      41.3899
+     ],
+     [
+      2.1609,
+      41.3906
+     ],
+     [
+      2.1609,
+      41.391
+     ],
+     [
+      2.162,
+      41.3918
+     ],
+     [
+      2.1613,
+      41.3925
+     ],
+     [
+      2.1614,
+      41.393
+     ],
+     [
+      2.1625,
+      41.3938
+     ],
+     [
+      2.1604,
+      41.3956
+     ],
+     [
+      2.1605,
+      41.3957
+     ],
+     [
+      2.1596,
+      41.3967
+     ],
+     [
+      2.1537,
+      41.4013
+     ],
+     [
+      2.1527,
+      41.4024
+     ],
+     [
+      2.1519,
+      41.4039
+     ],
+     [
+      2.1498,
+      41.4062
+     ],
+     [
+      2.1504,
+      41.4066
+     ],
+     [
+      2.1503,
+      41.4069
+     ],
+     [
+      2.1512,
+      41.408
+     ],
+     [
+      2.1548,
+      41.4094
+     ],
+     [
+      2.1577,
+      41.411
+     ],
+     [
+      2.1558,
+      41.4135
+     ],
+     [
+      2.1557,
+      41.4136
+     ],
+     [
+      2.1562,
+      41.4141
+     ],
+     [
+      2.1555,
+      41.415
+     ],
+     [
+      2.157,
+      41.416
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "segment",
+    "days": [
+     1
+    ],
+    "estimated": true,
+    "km": 0.4,
+    "mode": "walk",
+    "caption": "公交、步行、铁路 · 已标路段约 25.5 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.157,
+      41.416
+     ],
+     [
+      2.1556,
+      41.4153
+     ],
+     [
+      2.1538,
+      41.4151
+     ],
+     [
+      2.1535,
+      41.4153
+     ],
+     [
+      2.1539,
+      41.4153
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "segment",
+    "days": [
+     1
+    ],
+    "estimated": true,
+    "km": 1.2,
+    "mode": "walk",
+    "caption": "公交、步行、铁路 · 已标路段约 25.5 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.1539,
+      41.4153
+     ],
+     [
+      2.1533,
+      41.4152
+     ],
+     [
+      2.1525,
+      41.4145
+     ],
+     [
+      2.1519,
+      41.4145
+     ],
+     [
+      2.1514,
+      41.4148
+     ],
+     [
+      2.1508,
+      41.414
+     ],
+     [
+      2.1503,
+      41.4138
+     ],
+     [
+      2.1502,
+      41.4135
+     ],
+     [
+      2.1524,
+      41.4121
+     ],
+     [
+      2.152,
+      41.4128
+     ],
+     [
+      2.1524,
+      41.4124
+     ],
+     [
+      2.1534,
+      41.4128
+     ],
+     [
+      2.1551,
+      41.4114
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "segment",
+    "days": [
+     1
+    ],
+    "estimated": true,
+    "km": 0.2,
+    "mode": "walk",
+    "caption": "公交、步行、铁路 · 已标路段约 25.5 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.1551,
+      41.4114
+     ],
+     [
+      2.1558,
+      41.4108
+     ],
+     [
+      2.1555,
+      41.4106
+     ],
+     [
+      2.1559,
+      41.4102
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "segment",
+    "days": [
+     1
+    ],
+    "estimated": true,
+    "km": 3.6,
+    "mode": "bus",
+    "caption": "公交、步行、铁路 · 已标路段约 25.5 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.1559,
+      41.4102
+     ],
+     [
+      2.1513,
+      41.4081
+     ],
+     [
+      2.1503,
+      41.4069
+     ],
+     [
+      2.1504,
+      41.4066
+     ],
+     [
+      2.1498,
+      41.4062
+     ],
+     [
+      2.1504,
+      41.4043
+     ],
+     [
+      2.1499,
+      41.4031
+     ],
+     [
+      2.1512,
+      41.4015
+     ],
+     [
+      2.1511,
+      41.4006
+     ],
+     [
+      2.1522,
+      41.3994
+     ],
+     [
+      2.1512,
+      41.4003
+     ],
+     [
+      2.15,
+      41.4009
+     ],
+     [
+      2.1474,
+      41.4011
+     ],
+     [
+      2.1461,
+      41.4007
+     ],
+     [
+      2.1428,
+      41.3986
+     ],
+     [
+      2.141,
+      41.398
+     ],
+     [
+      2.1393,
+      41.3978
+     ],
+     [
+      2.1308,
+      41.3977
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "segment",
+    "days": [
+     1
+    ],
+    "estimated": true,
+    "km": 3.4,
+    "mode": "rail",
+    "caption": "公交、步行、铁路 · 已标路段约 25.5 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.1308,
+      41.3977
+     ],
+     [
+      2.1266,
+      41.3979
+     ],
+     [
+      2.124,
+      41.3997
+     ],
+     [
+      2.1237,
+      41.4007
+     ],
+     [
+      2.1245,
+      41.4019
+     ],
+     [
+      2.1246,
+      41.4027
+     ],
+     [
+      2.1232,
+      41.4045
+     ],
+     [
+      2.1225,
+      41.4064
+     ],
+     [
+      2.1218,
+      41.4071
+     ],
+     [
+      2.1202,
+      41.4075
+     ],
+     [
+      2.1171,
+      41.4066
+     ],
+     [
+      2.1149,
+      41.4067
+     ],
+     [
+      2.1141,
+      41.4069
+     ],
+     [
+      2.1124,
+      41.4085
+     ],
+     [
+      2.1112,
+      41.4091
+     ],
+     [
+      2.1059,
+      41.4141
+     ],
+     [
+      2.1064,
+      41.4145
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "segment",
+    "days": [
+     1
+    ],
+    "estimated": true,
+    "km": 2,
+    "mode": "bus",
+    "caption": "公交、步行、铁路 · 已标路段约 25.5 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.1064,
+      41.4145
+     ],
+     [
+      2.1069,
+      41.4147
+     ],
+     [
+      2.1084,
+      41.4148
+     ],
+     [
+      2.1103,
+      41.416
+     ],
+     [
+      2.1128,
+      41.4168
+     ],
+     [
+      2.1141,
+      41.4161
+     ],
+     [
+      2.115,
+      41.4162
+     ],
+     [
+      2.1164,
+      41.4175
+     ],
+     [
+      2.1171,
+      41.4185
+     ],
+     [
+      2.1192,
+      41.4191
+     ],
+     [
+      2.1201,
+      41.4204
+     ],
+     [
+      2.1215,
+      41.4209
+     ],
+     [
+      2.1207,
+      41.4221
+     ],
+     [
+      2.1208,
+      41.4226
+     ],
+     [
+      2.1204,
+      41.4227
+     ],
+     [
+      2.1205,
+      41.4239
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "segment",
+    "days": [
+     1
+    ],
+    "estimated": true,
+    "km": 2,
+    "mode": "bus",
+    "caption": "公交、步行、铁路 · 已标路段约 25.5 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.1205,
+      41.4239
+     ],
+     [
+      2.1204,
+      41.4227
+     ],
+     [
+      2.1208,
+      41.4226
+     ],
+     [
+      2.1207,
+      41.4221
+     ],
+     [
+      2.1215,
+      41.4209
+     ],
+     [
+      2.1201,
+      41.4204
+     ],
+     [
+      2.1192,
+      41.4191
+     ],
+     [
+      2.1171,
+      41.4185
+     ],
+     [
+      2.1164,
+      41.4175
+     ],
+     [
+      2.115,
+      41.4162
+     ],
+     [
+      2.1141,
+      41.4161
+     ],
+     [
+      2.1128,
+      41.4168
+     ],
+     [
+      2.1103,
+      41.416
+     ],
+     [
+      2.1084,
+      41.4148
+     ],
+     [
+      2.1069,
+      41.4147
+     ],
+     [
+      2.1064,
+      41.4145
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "segment",
+    "days": [
+     1
+    ],
+    "estimated": true,
+    "km": 8.7,
+    "mode": "rail",
+    "caption": "公交、步行、铁路 · 已标路段约 25.5 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.1064,
+      41.4145
+     ],
+     [
+      2.1059,
+      41.4141
+     ],
+     [
+      2.1113,
+      41.4092
+     ],
+     [
+      2.1125,
+      41.4085
+     ],
+     [
+      2.1141,
+      41.407
+     ],
+     [
+      2.1171,
+      41.4066
+     ],
+     [
+      2.1204,
+      41.4075
+     ],
+     [
+      2.1222,
+      41.4069
+     ],
+     [
+      2.1226,
+      41.4062
+     ],
+     [
+      2.1232,
+      41.4045
+     ],
+     [
+      2.1247,
+      41.4027
+     ],
+     [
+      2.1246,
+      41.4019
+     ],
+     [
+      2.1238,
+      41.4007
+     ],
+     [
+      2.1238,
+      41.4
+     ],
+     [
+      2.1269,
+      41.3979
+     ],
+     [
+      2.1402,
+      41.3979
+     ],
+     [
+      2.1428,
+      41.3987
+     ],
+     [
+      2.1467,
+      41.401
+     ],
+     [
+      2.1485,
+      41.4012
+     ],
+     [
+      2.1501,
+      41.4009
+     ],
+     [
+      2.1517,
+      41.4
+     ],
+     [
+      2.1549,
+      41.3968
+     ],
+     [
+      2.1566,
+      41.394
+     ],
+     [
+      2.1669,
+      41.3861
+     ],
+     [
+      2.1677,
+      41.3859
+     ],
+     [
+      2.1687,
+      41.3858
+     ],
+     [
+      2.1687,
+      41.3873
+     ],
+     [
+      2.181,
+      41.392
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "segment",
+    "days": [
+     2
+    ],
+    "estimated": true,
+    "km": 3.6,
+    "mode": "walk",
+    "caption": "步行 · 已标路段约 3.6 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.1624,
+      41.3945
+     ],
+     [
+      2.1616,
+      41.395
+     ],
+     [
+      2.1629,
+      41.3941
+     ],
+     [
+      2.1609,
+      41.3926
+     ],
+     [
+      2.1624,
+      41.3919
+     ],
+     [
+      2.1657,
+      41.3896
+     ],
+     [
+      2.1668,
+      41.3903
+     ],
+     [
+      2.167,
+      41.3902
+     ],
+     [
+      2.1698,
+      41.388
+     ],
+     [
+      2.1701,
+      41.3877
+     ],
+     [
+      2.1699,
+      41.3859
+     ],
+     [
+      2.1718,
+      41.3831
+     ],
+     [
+      2.1749,
+      41.3843
+     ],
+     [
+      2.1752,
+      41.3842
+     ],
+     [
+      2.1758,
+      41.3846
+     ],
+     [
+      2.1763,
+      41.3844
+     ],
+     [
+      2.1768,
+      41.3847
+     ],
+     [
+      2.176,
+      41.3851
+     ],
+     [
+      2.1756,
+      41.3862
+     ],
+     [
+      2.1729,
+      41.3884
+     ],
+     [
+      2.173,
+      41.3885
+     ],
+     [
+      2.1764,
+      41.3858
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "segment",
+    "days": [
+     3
+    ],
+    "estimated": true,
+    "km": 0.8,
+    "mode": "walk",
+    "caption": "步行、地铁 · 已标路段约 2.8 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.1764,
+      41.3858
+     ],
+     [
+      2.1745,
+      41.3874
+     ],
+     [
+      2.1738,
+      41.3889
+     ],
+     [
+      2.1731,
+      41.3896
+     ],
+     [
+      2.1732,
+      41.3898
+     ],
+     [
+      2.171,
+      41.3916
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "spain",
+    "region": "spain",
+    "kind": "segment",
+    "days": [
+     3
+    ],
+    "estimated": true,
+    "km": 2,
+    "mode": "subway",
+    "caption": "步行、地铁 · 已标路段约 2.8 km"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.171,
+      41.3916
+     ],
+     [
+      2.1802,
+      41.3985
+     ],
+     [
+      2.1807,
+      41.3992
+     ],
+     [
+      2.1803,
+      41.4
+     ],
+     [
+      2.1746,
+      41.4044
+     ]
+    ]
+   }
+  }
+ ]
+}

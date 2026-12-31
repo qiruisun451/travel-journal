@@ -2,7 +2,7 @@
 // 照片由 tools/import_photos.py 导入，命名为 photos/japan/<两位天数>-<序号>.jpg；每天第 1 张用于拼贴
 window.CHAPTER = {
   id: "japan",
-  number: 1,
+  number: 25,
   en: "Japan",
   zh: "日本 · 十五日",
   dates: "2026.10.05 – 2026.10.19",
@@ -13,12 +13,12 @@ window.CHAPTER = {
   coverShot: { day: 14, shot: 1 },
   introEn: "Fifteen days from Osaka to Tokyo: Kansai's temples and back streets, a night bus east, the Shonan coast, and Fuji above the clouds.",
   introZh: "从大阪到东京的十五天：关西的寺院和小街，一趟东去的夜巴，湘南的海岸，云上的富士。",
-  stats: [["15", "days", "天"], ["1,435", "km by rail and road", "公里"], ["8", "prefectures", "个都府县"]],
+  stats: [["15", "days", "天"], ["1,484", "km travelled (est.)", "公里"], ["8", "prefectures", "个都府县"]],
 
   // 章节顶部与首页的照片拼贴：day 指向第几天，shot 是当天第几张
   highlights: [
-    { day: 5,  shot: 8, en: "Mt. Wakakusa · Nara", zh: "山坡上的鹿与落日。奈良" },
-    { day: 6,  shot: 4, en: "Kiyomizu-dera · Kyoto", zh: "清水寺的朱红宝塔。京都" },
+    { day: 5,  shot: 9, en: "Mt. Wakakusa · Nara", zh: "山坡上的鹿与落日。奈良" },
+    { day: 6,  shot: 5, en: "Kiyomizu-dera · Kyoto", zh: "清水寺的朱红宝塔。京都" },
     { day: 7,  shot: 7, en: "Arashiyama · Kyoto", zh: "山谷之上的多宝塔。京都 岚山" },
     { day: 12, shot: 2, en: "Enoshima · Shonan", zh: "午后逆光里的江之岛。湘南" },
     { day: 8,  shot: 9, en: "Eikan-do · Kyoto", zh: "初染秋色的池塘。京都 东山" },

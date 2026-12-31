@@ -1,0 +1,38 @@
+// 由 tools/import_photos.py 或“编辑网站”生成，请勿手改。格式：文件 -> [宽, 高(, 格式)]
+window.PHOTOS = Object.assign(window.PHOTOS || {}, {"museums/01-1.jpg":[1200,1800,"avif"],
+"museums/01-2.jpg":[1200,1800,"avif"],
+"museums/01-3.jpg":[1800,1200,"avif"],
+"museums/01-4.jpg":[1800,1200,"avif"],
+"museums/01-5.jpg":[1800,1200,"avif"],
+"museums/01-6.jpg":[1800,1200,"avif"],
+"museums/01-7.jpg":[1200,1800,"avif"],
+"museums/01-8.jpg":[1200,1800,"avif"],
+"museums/02-1.jpg":[1800,1200,"avif"],
+"museums/02-2.jpg":[1800,1200,"avif"],
+"museums/02-3.jpg":[1200,1800,"avif"],
+"museums/02-4.jpg":[1200,1800,"avif"],
+"museums/02-5.jpg":[1800,1200,"avif"],
+"museums/02-6.jpg":[1200,1800,"avif"],
+"museums/02-7.jpg":[1800,1200,"avif"],
+"museums/02-8.jpg":[1800,1200,"avif"],
+"museums/02-9.jpg":[1200,1800,"avif"]});
+window.PHOTO_SMALL = Object.assign(window.PHOTO_SMALL || {}, {"museums": [480, 1000]});
+window.CAPTIONS = Object.assign(window.CAPTIONS || {}, {
+ "museums/01-1.jpg": ["Nanchang", "两枚小圆饰一左一右。南昌"],
+ "museums/01-2.jpg": ["Nanchang", "细细的金线绕出两道对称的弧。南昌"],
+ "museums/01-3.jpg": ["Nanchang", "镜背的浮纹围成一圈又一圈。南昌"],
+ "museums/01-4.jpg": ["Nanchang", "四个小人站在一排，影子落在身后。南昌"],
+ "museums/01-5.jpg": ["Nanchang", "从低处看过去，层层都是不同的面孔。南昌"],
+ "museums/01-6.jpg": ["Nanchang", "浅碗的边沿开成花瓣。南昌"],
+ "museums/01-7.jpg": ["Nanchang", "小楼的栏杆边，还有更小的人。南昌"],
+ "museums/01-8.jpg": ["Nanchang", "走到街上，飞檐也亮了起来。南昌"],
+ "museums/02-1.jpg": ["Museum Galleries", "一排屋瓦刻在砖上。展厅"],
+ "museums/02-2.jpg": ["Museum Galleries", "扬起的手臂越过了头顶。展厅"],
+ "museums/02-3.jpg": ["Museum Galleries", "伏羲女娲，各自托起一轮日月。展厅"],
+ "museums/02-4.jpg": ["Museum Galleries", "细小的枝叶从底座上层层伸展。展厅"],
+ "museums/02-5.jpg": ["Museum Galleries", "一缕黑色的云卷在朱红底上。展厅"],
+ "museums/02-6.jpg": ["Museum Galleries", "镜背的花纹在暗处泛着银光。展厅"],
+ "museums/02-7.jpg": ["Museum Galleries", "两扇花窗之间，光落在坐像上。展厅"],
+ "museums/02-8.jpg": ["Museum Galleries", "一条龙占了大半根梁。展厅"],
+ "museums/02-9.jpg": ["Museum Galleries", "再走近几步，只看见龙首。展厅"]
+});

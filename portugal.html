@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<title>西葡行记 · Spain &amp; Portugal</title>
+<script>
+  // 旧葡萄牙书签沿用原来的照片序号。
+  var hash = location.hash.replace(/^#(day-|d)([1-3])(?=-|$)/, function (_, kind, day) {
+    return "#" + kind + (Number(day) + 8);
+  });
+  location.replace("spain.html" + (hash || "#day-9"));
+</script>
+<a href="spain.html#day-9">里斯本 · Lisbon</a>
+</html>

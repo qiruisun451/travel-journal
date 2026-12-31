@@ -1,0 +1,89 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "chapter": "wales",
+  "credit": "© OpenStreetMap contributors (ODbL)"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "wales",
+    "region": "wales",
+    "kind": "stop",
+    "name_zh": "卡迪夫城堡",
+    "name_en": "Cardiff Castle",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.182,
+     51.482
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "wales",
+    "region": "wales",
+    "kind": "stop",
+    "name_zh": "卡迪夫国家博物馆",
+    "name_en": "National Museum Cardiff",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.178,
+     51.486
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "wales",
+    "region": "wales",
+    "kind": "stop",
+    "name_zh": "卡迪夫中央市场",
+    "name_en": "Cardiff Market",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.18,
+     51.48
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "chapter": "wales",
+    "region": "wales",
+    "kind": "stop",
+    "name_zh": "威尔士千禧中心",
+    "name_en": "Wales Millennium Centre",
+    "days": [
+     1
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.164,
+     51.465
+    ]
+   }
+  }
+ ]
+}
