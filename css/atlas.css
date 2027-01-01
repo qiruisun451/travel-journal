@@ -241,3 +241,99 @@
   .atl-locator { width: 92px; height: 74px; }
   .atl-map .geo-label { display: none; }
 }
+
+/* 开篇仍是同一张图版。图与图的关系由章节的精选照片决定。 */
+.cv-frame { position: relative; display: block; height: 100%; min-width: 0; overflow: hidden; cursor: zoom-in; }
+.cv-frame:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+.cv-frame:focus-visible::after { content: ""; position: absolute; inset: 4px; border: 2px solid var(--seal); }
+.cv-frame img { pointer-events: none; }
+.cv-frame img:not(#cover-img):not(.ready) { opacity: 0; }
+.cv-frame img.ready { opacity: 1; }
+
+/* 地平线延伸到两端。保留地图、题记、统计在原来的阅读位置。 */
+[data-cover="plate"] .cover[data-opening="wide"] { padding-top: 0; }
+[data-opening="wide"] .cv-plate {
+  height: min(70svh, 55vw); margin-inline: calc(-1 * var(--gut)) calc(-1 * var(--edge));
+}
+[data-opening="wide"] .cv-plate::after {
+  background: linear-gradient(to top, var(--paper), transparent 27%),
+    radial-gradient(40% 34% at 0 0, #100e0b75, transparent);
+}
+[data-opening="wide"] .cv-cap { right: var(--edge); }
+
+/* 对幅和三联画。每幅独立打开，跨日期也不替照片拼接行程。 */
+.cover:is([data-opening="pair"], [data-opening="trio"]) .cv-plate {
+  display: flex; align-items: stretch; gap: clamp(6px, 1vw, 18px);
+  height: auto; min-height: 0; background: none;
+}
+.cover:is([data-opening="pair"], [data-opening="trio"]) .cv-plate::before,
+.cover:is([data-opening="pair"], [data-opening="trio"]) .cv-plate::after { display: none; }
+.cover:is([data-opening="pair"], [data-opening="trio"]) .cv-frame {
+  flex: var(--ratio) 1 0%; height: auto; padding-bottom: 30px;
+}
+.cover:is([data-opening="pair"], [data-opening="trio"]) .cv-frame::before {
+  content: ""; display: block; aspect-ratio: var(--ratio); max-height: 61svh; background: var(--ph);
+}
+.cover[data-opening="trio"] .cv-frame::before { min-height: min(32vw, 51svh); }
+.cover:is([data-opening="pair"], [data-opening="trio"]) .cv-frame img { height: calc(100% - 30px); transform: none; }
+.cv-place {
+  position: absolute; bottom: 0; left: 0; right: 0; display: flex; align-items: center;
+  gap: 10px; color: var(--soft); font-size: var(--fs-s); letter-spacing: .05em;
+}
+.cv-place::before { content: ""; width: 18px; border-top: 1px solid var(--seal); }
+.cover:is([data-opening="pair"], [data-opening="trio"]) .cover-text {
+  margin-top: clamp(28px, 5svh, 64px); padding: 0; border-top: 1px solid var(--rule);
+}
+.cover:is([data-opening="pair"], [data-opening="trio"]) .cover-text > div:first-child {
+  margin-top: clamp(20px, 3vh, 30px);
+}
+
+/* 单幅配扉页。竖片不必放大成横幅，留住上、下两端的环境。 */
+@media (min-width: 901px) {
+  .cover[data-opening="folio"] {
+    display: grid; grid-template-columns: minmax(0, 1.44fr) minmax(320px, 1fr);
+    gap: clamp(36px, 5vw, 90px); align-items: center; min-height: 92svh; padding-bottom: 6svh;
+  }
+  .cover[data-opening="folio"] .cv-plate { height: auto; min-height: 0; aspect-ratio: var(--image-ratio); width: 100%; }
+  .cover[data-opening="folio"].portrait { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cover[data-opening="folio"].portrait .cv-plate { justify-self: end; width: min(100%, 56svh); }
+  [data-cover="plate"] .cover[data-opening="folio"] .cover-text {
+    --t: min(8vw, 132px, min(31vw, 500px) / var(--title-length, 2));
+    display: block; padding: 0; max-width: 31em;
+  }
+  .cover[data-opening="folio"] .cover-text > div:first-child { margin: 0; }
+  .cover[data-opening="folio"] .cv-eyebrow { order: -1; margin: 0 0 24px; }
+  .cover[data-opening="folio"] .cv-dates { margin-top: 18px; color: var(--soft); }
+  .cover[data-opening="folio"] .cv-side { display: block; }
+  .cover[data-opening="folio"] .stats {
+    flex-direction: row; flex-wrap: wrap; gap: 6px 28px; border-top: 1px solid var(--rule);
+    margin-top: 24px; padding-top: 12px;
+  }
+  .cover[data-opening="folio"] .stats b { min-width: auto; }
+  .cover[data-opening="folio"] .cv-mini { width: min(100%, 300px); }
+  .cover[data-opening="folio"] .cv-mini svg { max-height: 16svh; }
+}
+@media (max-width: 900px) {
+  .cover[data-opening="wide"] .cv-plate { height: min(62svh, 100vw); min-height: 300px; }
+  .cover:is([data-opening="pair"], [data-opening="trio"]) .cv-plate { margin: 0; }
+  .cover:is([data-opening="pair"], [data-opening="trio"]) .cover-text { margin-top: 22px; }
+  .cover[data-opening="folio"] { display: flex; flex-direction: column; gap: 22px; }
+  .cover[data-opening="folio"] .cover-text { display: contents; }
+  .cover[data-opening="folio"] .cover-text > div:first-child { order: -1; margin: 0; }
+  .cover[data-opening="folio"] .cv-plate { height: auto; min-height: 0; aspect-ratio: var(--image-ratio); margin: 0; }
+  .cover[data-opening="folio"].portrait .cv-plate { width: min(100%, 42svh); align-self: center; }
+  .cover[data-opening="folio"] .cv-side { padding-top: 0; }
+  .cover[data-opening="folio"] .cv-cap { bottom: 12px; }
+}
+@media (max-width: 600px) {
+  .cover:is([data-opening="pair"], [data-opening="trio"]) .cv-plate { display: grid; grid-template-columns: 1fr 1fr; }
+  .cover[data-opening="pair"]:not(.mixed) .cv-frame, .cover[data-opening="trio"] .cv-frame:first-child { grid-column: 1/-1; }
+  .cover:is([data-opening="pair"], [data-opening="trio"]) .cv-frame { padding: 0; }
+  .cover:is([data-opening="pair"], [data-opening="trio"]) .cv-frame::before { aspect-ratio: 1.57; max-height: 35svh; }
+  .cover[data-opening="pair"].mixed .cv-plate { display: flex; }
+  .cover[data-opening="pair"].mixed .cv-frame::before { aspect-ratio: var(--ratio); min-height: 50vw; }
+  .cover:is([data-opening="pair"], [data-opening="trio"]) .cv-frame img { height: 100%; }
+  .cover:is([data-opening="pair"], [data-opening="trio"]) .cv-frame .cv-place { display: none; }
+  .cover:is([data-opening="pair"], [data-opening="trio"]) .cover-text { border: 0; }
+  .cover:is([data-opening="pair"], [data-opening="trio"]) .cover-text > div:first-child { margin: 0; }
+}

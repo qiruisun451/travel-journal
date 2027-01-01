@@ -41,6 +41,7 @@ window.CHAPTER = {
       zh: "沿彩窗延伸的回廊。韦尔斯主教座堂"
     },
     {
+      panel: 1,
       day: 2,
       shot: 8,
       en: "Bath",

@@ -1,6 +1,7 @@
 // 青岛 · 依据所选照片编排，导语和小记为草稿。
 window.CHAPTER = {
   id: "qingdao",
+  opening: "wide",
   number: 16,
   mapMode: "route",
   en: "Qingdao",

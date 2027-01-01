@@ -9,8 +9,8 @@ window.CHAPTER = {
   routeEn: "Orsay — Les Invalides — Eiffel Tower — Notre-Dame — Montmartre — Louvre — Arc de Triomphe — Bir-Hakeim",
   routeZh: "奥赛 — 荣军院 — 埃菲尔铁塔 — 巴黎圣母院 — 蒙马特 — 卢浮宫 — 凯旋门 — 比尔哈凯姆桥",
   coverShot: {
-    day: 2,
-    shot: 9
+    day: 1,
+    shot: 1
   },
   introEn: "A figure stood beneath the hands of the Orsay clock, with Sacré-Cœur framed between the spokes. That night on the Seine the lights of the Eiffel Tower broke into ripples beside the boat.",
   introZh: "奥赛大钟的指针下站着一个人，远处的圣心堂刚好落在两道钟架之间。夜里换到塞纳河上看巴黎，铁塔的灯光一路碎到船边。",
@@ -40,6 +40,7 @@ window.CHAPTER = {
       zh: "钟针下的剪影。奥赛博物馆"
     },
     {
+      panel: 1,
       day: 1,
       shot: 11,
       en: "Seine cruise",

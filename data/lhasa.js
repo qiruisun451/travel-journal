@@ -1,5 +1,6 @@
 window.CHAPTER = {
   id: "lhasa",
+  opening: "folio",
   number: 22,
   mapMode: "none",
   grouped: true,

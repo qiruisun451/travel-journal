@@ -1,6 +1,7 @@
 // 意大利北部 · 依据所选照片编排，导语和小记为草稿。
 window.CHAPTER = {
   id: "italy",
+  opening: "folio",
   number: 12,
   mapMode: "places",
   en: "Northern Italy",

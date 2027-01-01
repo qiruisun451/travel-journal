@@ -1,6 +1,7 @@
 // 广州 · 依据所选照片编排，导语和小记为草稿。
 window.CHAPTER = {
   id: "guangzhou",
+  opening: "folio",
   number: 17,
   mapMode: "route",
   en: "Guangzhou",

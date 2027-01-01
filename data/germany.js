@@ -41,6 +41,7 @@ window.CHAPTER = {
       zh: "暖光下的红色橱窗。不来梅街头"
     },
     {
+      panel: 1,
       day: 4,
       shot: 2,
       en: "Museum Island to Brandenburg Gate",

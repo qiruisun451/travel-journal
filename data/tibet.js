@@ -2,6 +2,7 @@
 // 照片由 tools/import_photos.py 导入，命名为 photos/tibet/<两位天数>-<序号>.avif；每天第 1 张是当天首图
 window.CHAPTER = {
   id: "tibet",
+  opening: "wide",
   number: 23,
   en: "Tibet",
   zh: "西藏 · 阿里大环线",

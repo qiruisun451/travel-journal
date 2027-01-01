@@ -34,6 +34,7 @@ window.CHAPTER = {
       zh: "灰云下横跨泰晤士河的双塔。伦敦塔桥"
     },
     {
+      panel: -2,
       day: 1,
       shot: 11,
       en: "Tower Bridge",
@@ -46,6 +47,7 @@ window.CHAPTER = {
       zh: "红巴士驶过议会大厦。伦敦 · 市区与 S14"
     },
     {
+      panel: -1,
       day: 2,
       shot: 14,
       en: "Worlds 2024",

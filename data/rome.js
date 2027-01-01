@@ -19,7 +19,7 @@ window.CHAPTER = {
     { day: 1, shot: 1, en: "Piazza di Spagna", zh: "粉紫色的云下面，柱脚刚亮起灯。西班牙广场" },
     { day: 2, shot: 1, en: "Colosseum", zh: "看台绕出一道弧，场内的人各自留下一小截影子。罗马斗兽场" },
     { day: 2, shot: 7, en: "Capitoline Museums", zh: "拱门里，一个人靠着栏杆看广场。卡比托利欧博物馆" },
-    { day: 3, shot: 3, en: "Vatican Museums", zh: "暗红色的帘子后面，窗外就是圣彼得大教堂。梵蒂冈博物馆" },
+    { panel: -1, day: 3, shot: 3, en: "Vatican Museums", zh: "暗红色的帘子后面，窗外就是圣彼得大教堂。梵蒂冈博物馆" },
     { day: 3, shot: 5, en: "Vatican Museums", zh: "从楼上看，走在下层的人一圈比一圈小。梵蒂冈博物馆" },
     { day: 3, shot: 9, en: "Pincio Terrace", zh: "屋顶暗下去，街上的车灯排成一条直线。平乔山观景台" },
     { day: 4, shot: 4, en: "St Peter’s Basilica", zh: "人群之上，白烟斜过祭坛。圣彼得大教堂" },

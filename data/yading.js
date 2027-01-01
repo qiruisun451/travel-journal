@@ -1,5 +1,6 @@
 window.CHAPTER = {
   id: "yading",
+  opening: "folio",
   number: 21,
   mapMode: "none",
   grouped: true,

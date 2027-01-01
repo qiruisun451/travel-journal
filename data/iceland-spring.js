@@ -9,8 +9,8 @@ window.CHAPTER = {
   routeEn: "Reykjavík — Snæfellsnes — Jökulsárlón — Golden Circle — South Coast — Keflavík",
   routeZh: "雷克雅未克 — 斯奈山半岛 — 杰古沙龙冰河湖 — 黄金圈 — 南岸 — 凯夫拉维克",
   coverShot: {
-    day: 6,
-    shot: 4
+    day: 5,
+    shot: 3
   },
   introEn: "From the church tower the roofs were patches of red and blue. A few days later on the glacier, a line of hikers nearly disappeared into white mist.",
   introZh: "从教堂塔顶看下去，屋顶一块红、一块蓝。几天后走上冰川，四周只剩下白色，前面的人在雾里排成了一行。",
@@ -34,6 +34,7 @@ window.CHAPTER = {
       zh: "雾里的坡顶，只剩一件黄外套。雷克雅内斯半岛"
     },
     {
+      panel: -1,
       day: 1,
       shot: 4,
       en: "Hallgrímskirkja",

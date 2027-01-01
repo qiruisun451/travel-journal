@@ -40,6 +40,7 @@ window.CHAPTER = {
       zh: "树桩上的知更鸟。布里斯托林地"
     },
     {
+      panel: -1,
       day: 2,
       shot: 4,
       en: "Brandon Hill · Bristol",

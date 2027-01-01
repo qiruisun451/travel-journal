@@ -4,11 +4,6 @@
   document.documentElement.classList.add("js");
 
   /* ---------- 小工具 ---------- */
-  function roman(n) {
-    var map = [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]], s = "";
-    map.forEach(function (m) { while (n >= m[0]) { s += m[1]; n -= m[0]; } });
-    return s;
-  }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function h(tag, attrs) {
     var el = document.createElement(tag);
@@ -33,165 +28,265 @@
     return (window.PHOTO_SMALL || {})[id] ? src.replace(/\.jpg$/, "-480.avif") : "";
   }
 
-  /* ---------- 章节卷：每章一卷，后面跟一卷"未冲洗"的下一站 ---------- */
+  /* ---------- 一份目录：封面合并同一合集，年表保留每次行程 ---------- */
   function rolls() {
-    var list = document.getElementById("chapter-list");
+    var section = document.getElementById("chapters");
+    var list = document.getElementById("chapter-list"), timeline = document.getElementById("year-list");
     if (!list || !window.CHAPTERS) return;
-    // 卷数多时先列一份可直接进章的短目录，顺序与下方封面相同。
-    var index = window.CHAPTERS.length > 4 ? h("nav", { class: "roll-index", "aria-label": "Chapter index 章节目录" }) : null;
-    if (index) list.parentNode.insertBefore(index, list);
-    var byId = {};
-    (window.ALL_CHAPTERS || []).forEach(function (c) { if (c) byId[c.id] = c; });
+    var nav = section.querySelector(".catalog-nav"), title = document.getElementById("catalog-title");
     var labels = { china: ["China", "国内篇"], england: ["England", "英格兰"] };
-    var entries = window.CHAPTERS.filter(function (c, i, all) {
-      return !c.collection || all.findIndex(function (d) { return d.collection === c.collection; }) === i;
+    var years = Object.create(null), groups = Object.create(null), dates = {}, counts = {};
+    (window.ALL_CHAPTERS || []).forEach(function (c) { if (c) dates[c.id] = c.dates; });
+    Object.keys(window.PHOTOS || {}).forEach(function (file) {
+      var id = file.split("/")[0];
+      counts[id] = (counts[id] || 0) + 1;
     });
-    entries.forEach(function (chapter, i) {
-      var grouped = chapter.collection;
-      var children = grouped && window.CHAPTERS.filter(function (d) { return d.collection === grouped; });
-      var c = grouped ? { en: labels[grouped][0], zh: labels[grouped][1], href: "#" + grouped,
-        cover: "assets/chapters/" + grouped + "-art.jpg", metaEn: children.length + " chapters", id: grouped } : chapter;
-      var data = byId[c.id] || {}, media = null;
-      if (grouped) data = {
-        routeEn: children.map(function (d) { return d.en; }).join(" · "),
-        routeZh: children.map(function (d) { return d.zh; }).join(" · ")
-      };
-      if (index) index.appendChild(h("a", { href: c.href },
-        h("span", { class: "roll-no", text: roman(i + 1) }),
-        h("span", { text: c.en }), h("span", { lang: "zh-Hans", text: c.zh })));
-      if (c.cover) {
-        media = h("span", { class: "roll-media" + (c.paper ? " whole" : "") },
-          h("img", { class: "roll-cover", src: c.cover, alt: "", loading: "lazy", fetchpriority: "low", width: 1536, height: 1024 }));
-        if (c.paper) media.style.background = c.paper;
+    function count(items) {
+      return items.reduce(function (n, c) { return n + (counts[c.id] || 0); }, 0);
+    }
+    function date(c) { return dates[c.id] || (c.metaEn || "").split(" · ").pop(); }
+    function cover(c) {
+      var media = h("span", { class: "roll-media" },
+        h("img", { class: "roll-cover", src: c.cover, alt: "", loading: "lazy", fetchpriority: "low", width: 1536, height: 1024 }));
+      if (c.paper) {
+        media.classList.add("whole");
+        media.style.background = c.paper;
       }
-      var item = h("li", { class: "reveal" });
-      list.appendChild(item);
-      var card = h(grouped ? "summary" : "a", grouped ? { class: "roll" } : { class: "roll", href: c.href }, media,
-          h("span", { class: "roll-body" },
-            h("span", { class: "roll-kicker", text: "Roll " + roman(i + 1) + (c.metaEn ? " · " + c.metaEn : "") }),
-            h("span", { class: "roll-name" },
-              h("span", { class: "roll-en", text: c.en }),
-              h("span", { class: "roll-zh", lang: "zh-Hans", text: c.zh + (c.metaZh ? " · " + c.metaZh : "") })),
-            h("span", { class: "roll-route" },
-              data.routeEn || "", data.routeZh ? h("span", { class: "zh", lang: "zh-Hans", text: data.routeZh }) : null,
-              h("span", { class: "roll-open" }, grouped ? "Browse " : "Open the roll ",
-                h("span", { lang: "zh-Hans", text: grouped ? "选择章节" : "阅读" }), " ",
-                h("span", { class: "roll-arrow", text: grouped ? "↓" : "→" })))));
-      if (!grouped) { item.appendChild(card); return; }
-
-      var links = h("nav", { class: "domestic-grid", "aria-label": c.en + " " + c.zh });
-      children.forEach(function (d) {
-        links.appendChild(h("a", { href: d.href },
-          h("img", { src: d.cover, loading: "lazy", alt: "", width: 360, height: 240 }),
-          h("span", { text: d.en }), h("span", { lang: "zh-Hans", text: d.zh })));
-      });
-      var details = h("details", { id: grouped, class: "collection" }, card, links);
-      item.appendChild(details);
-      if (location.hash === c.href) details.open = true;
-      if (index) index.lastChild.addEventListener("click", function () { details.open = true; });
+      return media;
+    }
+    function card(c, children) {
+      var info = children ? children.length + " chapters · " + children.length + " 章" : date(c).slice(0, 7);
+      var line = children ? children.map(function (d) { return d.zh; }).join(" · ") : c.metaZh;
+      return h("li", { class: "reveal" }, h("a", { class: "roll", href: c.href },
+        c.cover ? cover(c) : null,
+        h("span", { class: "roll-kicker" }, info, h("span", { class: "roll-arrow", "aria-hidden": "true", text: children ? "+" : "↗" })),
+        h("span", { class: "roll-name" }, c.en, h("span", { lang: "zh-Hans", text: c.zh })),
+        h("span", { class: "roll-note", lang: "zh-Hans", text: line || "" })));
+    }
+    window.CHAPTERS.forEach(function (c) {
+      var year = date(c).slice(0, 4);
+      if (!years[year]) {
+        years[year] = h("ol");
+        timeline.appendChild(h("section", { class: "year" }, h("h3", { text: year }), years[year]));
+      }
+      years[year].appendChild(h("li", null, h("a", { href: c.href },
+        h("span", { class: "when", text: date(c) }),
+        h("span", { class: "where" }, c.en, h("span", { lang: "zh-Hans", text: c.zh })),
+        h("span", { class: "frames", lang: "zh-Hans", text: (counts[c.id] || 0) + " 张" }),
+        h("span", { class: "roll-arrow", "aria-hidden": "true", text: "↗" }))));
+      var id = c.collection;
+      if (!id) { list.appendChild(card(c)); return; }
+      if (groups[id]) return;
+      var children = window.CHAPTERS.filter(function (d) { return d.collection === id; });
+      // 锚点紧贴目录标题。浏览器首次加载时自动定位也能保留视图切换栏。
+      section.prepend(h("span", { class: "catalog-anchor", id: id }));
+      var grid = h("ol", { class: "rolls", id: id + "-list", hidden: "" });
+      children.forEach(function (d) { grid.appendChild(card(d)); });
+      section.appendChild(grid);
+      list.appendChild(card({ en: labels[id][0], zh: labels[id][1], href: "#" + id,
+        cover: "assets/chapters/" + id + "-art.jpg" }, children));
+      groups[id] = { grid: grid, chapters: children, entry: list.lastChild.firstChild };
     });
-    list.appendChild(h("li", { class: "reveal" },
-      h("div", { class: "roll-next" },
-        h("span", { class: "roll-kicker", text: "Roll " + roman(entries.length + 1) + " · Undeveloped 未冲洗" }),
-        h("span", { class: "roll-next-name" }, "Next ", h("span", { lang: "zh-Hans", text: "下一站" })))));
+
+    // 视图写入地址，章节页返回和浏览器前进/后退都能还原。只在切换时定位一次。
+    var active = "";
+    function select(initial) {
+      var key = location.hash.slice(1) || "chapters";
+      if (!groups[key] && key !== "timeline" && key !== "chapters") {
+        if (!initial) return;
+        key = "chapters";
+      }
+      if (key === active) return;
+      var previous = groups[active];
+      active = key;
+      var group = groups[key], names = group ? labels[key] : ["Chapters", "章节"];
+      var items = group ? group.chapters : window.CHAPTERS;
+      title.replaceChildren(names[0], " ", h("span", { lang: "zh-Hans", text: names[1] }));
+      document.getElementById("catalog-count").textContent = items.length + " 章  ·  " + count(items) + " 张照片";
+      nav.firstElementChild.innerHTML = group ? '← <span lang="zh-Hans">全部章节</span>' : 'Covers <span lang="zh-Hans">封面</span>';
+      Array.from(nav.children).forEach(function (a) {
+        if (a.hash === "#" + key) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+      list.hidden = key !== "chapters";
+      timeline.hidden = key !== "timeline";
+      Object.keys(groups).forEach(function (id) { groups[id].grid.hidden = id !== key; });
+      if (previous && key === "chapters") {
+        section.scrollIntoView({ behavior: "instant" });
+        if (previous.entry.getBoundingClientRect().top > innerHeight * 0.75) {
+          previous.entry.scrollIntoView({ behavior: "instant", block: "center" });
+        }
+        previous.entry.focus({ preventScroll: true });
+      } else if (location.hash === "#" + key) {
+        section.scrollIntoView({ behavior: "instant" });
+        if (!initial && group) title.focus({ preventScroll: true });
+      }
+    }
+    nav.addEventListener("click", function (e) {
+      var link = e.target.closest("a");
+      if (link && link.hash === location.hash && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+        e.preventDefault();
+        section.scrollIntoView();
+      }
+    });
+    select(true);
+    window.addEventListener("hashchange", function () { select(false); });
   }
 
-  /* ---------- 首屏：各章精选（highlights）随机轮换 ---------- */
+  /* ---------- 精选：同一章的照片分轮出现，先按当前屏幕方向选片 ---------- */
   function hero() {
-    var stage = document.getElementById("hero-slides"),
-        cap = document.getElementById("hero-cap"),
-        dots = document.getElementById("hero-dots");
-    if (!stage || !cap || !dots) return;
-    var box = stage.closest(".hero") || stage.parentNode;
-
-    var meta = {}, pool = [];
+    var stage = document.getElementById("hero-slides"), cap = document.getElementById("hero-cap");
+    var dots = document.getElementById("hero-dots"), play = document.getElementById("hero-play");
+    var chapter = document.getElementById("hero-chapter"), read = document.getElementById("hero-read");
+    var box = stage.closest(".hero"), meta = {}, photos = [];
     (window.CHAPTERS || []).forEach(function (c) { meta[c.id] = c; });
     (window.ALL_CHAPTERS || []).forEach(function (c) {
       if (!c || !c.highlights || !meta[c.id]) return;
-      c.highlights.forEach(function (item) {
+      c.highlights.forEach(function (item, round) {
         var d = (c.days || [])[item.day - 1] || {};
-        pool.push({
+        photos.push({
           src: "photos/" + c.id + "/" + pad(item.day) + "-" + item.shot + ".jpg",
+          chapter: meta[c.id], round: round,
           href: meta[c.id].href + (c.mapMode === "places" && (c.days.length === 1 || c.cityAlbum) ? "#atl" : "#day-" + item.day),
-          kicker: meta[c.id].en + " " + meta[c.id].zh + (d.date ? " · " + d.date : ""),
-          en: roman(item.day) + ". " + item.en,
-          zh: item.zh,
+          date: /^\d{4}\.\d{2}$/.test(c.dates) ? c.dates : d.date,
+          en: item.en, zh: item.zh
         });
       });
     });
-    if (!pool.length) return;
+    if (!photos.length) return;
+    photos.sort(function (a, b) { return a.round - b.round; });
 
-    // 全屏背景会裁切：宽屏只轮换横图，竖屏（手机）只轮换竖图；同方向的不足两张时才混用
-    var wide = window.innerWidth >= window.innerHeight;
-    var fit = pool.filter(function (p) { var s = sizeOf(p.src); return !s || (s[0] >= s[1]) === wide; });
-    if (fit.length >= 2) pool = fit;
+    var still = matchMedia("(prefers-reduced-motion: reduce)"), landscape = matchMedia("(orientation: landscape)");
+    var pool, n, cur = -1, want = -1, serial = 0, timer;
+    var paused = still.matches, visible = true, duration = 6500;
+    dots.style.setProperty("--duration", duration + "ms");
 
-    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var SECONDS = 6, n = pool.length, cur = -1, want = -1, timer = null;
-
-    // 从随机的一张开始，之后按顺序往后放；点首屏左右两侧、方向键、左右滑动都能手动切换
-    var imgs = pool.map(function (p, i) {
+    // 预读和手动点选共用同一次请求。两种格式都失败时解除缓存，下次可重试。
+    function load(p, first) {
+      if (p.loading) return p.loading;
       var img = h("img", { class: "hero-slide", alt: "", decoding: "async" });
-      stage.appendChild(img);
-      var b = h("button", { class: "hero-dot", type: "button", "aria-label": (i + 1) + " / " + n + " · " + p.zh, "aria-pressed": "false" }, h("span"));
-      b.addEventListener("click", function () { go(i); });
-      dots.appendChild(b);
-      return img;
-    });
-
-    function load(i, then) {
-      var img = imgs[i];
-      if (img.dataset.ready) { if (then) then(); return; }
-      img.onload = function () { img.dataset.ready = "1"; if (then) then(); };
-      img.onerror = function () {
-        if (/\.avif$/.test(img.src)) { img.src = pool[i].src; return; }   // 旧浏览器不认 AVIF：退回 JPEG
-        if (then) then();
-      };
-      if (!img.getAttribute("src")) img.src = big(pool[i].src);
+      if (first) {
+        img.classList.add("first");
+        img.setAttribute("fetchpriority", "high");
+        stage.appendChild(img);
+      }
+      p.loading = new Promise(function (resolve) {
+        img.onload = function () { resolve(img); };
+        img.onerror = function () {
+          if (/\.avif$/.test(img.src)) { img.src = p.src; return; }
+          img.remove();
+          p.loading = null;
+          resolve(null);
+        };
+        img.src = big(p.src);
+      });
+      return p.loading;
     }
-    // 指示条只露出相邻的一组，保持每个按钮可点。只滚动条本身，避免带动整页。
-    function alignDots(i) {
-      var b = dots.children[i];
-      var count = Math.max(1, Math.round(dots.clientWidth / b.getBoundingClientRect().width));
-      dots.scrollLeft = dots.children[i - i % count].offsetLeft;
+    function restart() {
+      clearTimeout(timer);
+      var run = !paused && visible && !document.hidden && n > 1 && cur === want && cur >= 0;
+      play.setAttribute("aria-label", paused ? "Play 播放精选" : "Pause 暂停精选");
+      play.classList.toggle("paused", paused);
+      dots.classList.toggle("playing", run);
+      if (run) timer = setTimeout(function () { step(1); }, duration);
     }
-    window.addEventListener("resize", function () { alignDots(cur < 0 ? first : cur); });
     function caption(i) {
       var p = pool[i];
+      chapter.href = read.href = p.chapter.href;
+      chapter.replaceChildren(h("span", { class: "hero-en", text: p.chapter.en }),
+        h("span", { lang: "zh-Hans", text: p.chapter.zh }));
       cap.href = p.href;
-      cap.textContent = "";
-      cap.appendChild(h("span", { class: "hero-kicker", text: p.kicker }));
-      cap.appendChild(h("span", { class: "hero-zh", lang: "zh-Hans", text: p.zh }));
-      cap.appendChild(h("span", { class: "hero-en", text: p.en }));
-      Array.prototype.forEach.call(dots.children, function (b, j) {
-        b.classList.toggle("on", j === i);
-        b.tabIndex = j === i ? 0 : -1;
-        b.setAttribute("aria-pressed", j === i ? "true" : "false");
+      cap.replaceChildren(h("span", { class: "hero-zh", lang: "zh-Hans", text: p.zh }),
+        h("span", { class: "hero-kicker", text: [p.date, p.en].filter(Boolean).join("   ·   ") }));
+      var start = Math.min(i - i % 5, Math.max(0, n - 5));
+      Array.from(dots.children).forEach(function (b, j) {
+        var index = start + j, photo = pool[index];
+        b.dataset.index = index;
+        b.setAttribute("aria-label", photo.chapter.zh + " · " + photo.zh);
+        b.setAttribute("aria-pressed", index === i ? "true" : "false");
+        var src = small(photo.src) || photo.src;
+        if (b.firstChild.getAttribute("src") !== src) b.firstChild.src = src;
+        b.classList.toggle("on", index === i);
       });
-      alignDots(i);
-      if (dots.contains(document.activeElement)) dots.children[i].focus({ preventScroll: true });
     }
-    function show(i) {
-      want = i;                                    // 连点时只显示最后点到的那张
-      load(i, function () {
-        if (want !== i) return;
-        if (cur >= 0) imgs[cur].classList.remove("on");
-        imgs[i].classList.add("on");
-        caption(i);
+    function go(i, attempts) {
+      if (i === cur && i === want) return;
+      clearTimeout(timer);
+      dots.classList.remove("playing");
+      want = i;
+      var id = ++serial, p = pool[i];
+      load(p, cur < 0 && id === 1).then(function (img) {
+        if (id !== serial) return;
+        if (!img) {
+          if ((attempts || 0) + 1 < n) go((i + 1) % n, (attempts || 0) + 1);
+          return;
+        }
+        // 仅保留交叠的两张。上一帧托底，新照片淡入时不露出黑底。
+        var old = stage.querySelector(".on");
+        if (old !== img) {
+          Array.from(stage.children).forEach(function (el) {
+            if (el !== old && el !== img) el.remove();
+          });
+          if (old) old.classList.remove("on");
+          stage.appendChild(img);
+          img.classList.add("on");
+          if (id > 1) caption(i);
+        }
         cur = i;
-        restart();  // 照片实际显示后再计时，慢网下不跳过尚未载入的照片
-        load((i + 1) % n);                         // 预先载入前后两张，手动切换时不闪
-        load((i - 1 + n) % n);
+        restart();
+        if (n > 1) {
+          // 释放已离开的照片，避免长时间播放把整册大图都留在内存。
+          photos.forEach(function (photo) {
+            if (photo !== p && photo !== pool[(i + 1) % n] && photo !== pool[(i + n - 1) % n]) photo.loading = null;
+          });
+          load(pool[(i + 1) % n]);
+          load(pool[(i + n - 1) % n]);
+        }
       });
     }
-    function go(i) { clearInterval(timer); show(i); }
-    function step(d) { go((((want < 0 ? cur : want) + d) % n + n) % n); }
-    function restart() {
-      clearInterval(timer);
-      if (!still && n > 1) timer = setInterval(function () {
-        if (!document.hidden && !box.matches(":focus-within") && box.getBoundingClientRect().bottom > 0) step(1);
-      }, SECONDS * 1000);
+    function step(delta) {
+      if (n > 1) go((want + delta + n) % n);
     }
+    function orient() {
+      var current = pool && pool[cur];
+      var fit = photos.filter(function (p) {
+        var s = sizeOf(p.src);
+        return !s || (s[0] >= s[1]) === landscape.matches;
+      });
+      pool = fit.length >= 2 ? fit : photos;
+      n = pool.length;
+      var start = pool.indexOf(current);
+      if (start < 0) start = Math.floor(Math.random() * n);
+      pool = pool.slice(start).concat(pool.slice(0, start));
+      dots.replaceChildren();
+      dots.parentNode.hidden = n < 2;
+      pool.slice(0, 5).forEach(function () {
+        var thumb = h("img", { alt: "", fetchpriority: "low" });
+        var b = h("button", { class: "hero-dot", type: "button" }, thumb);
+        thumb.onerror = function () {
+          if (/\.avif$/.test(thumb.src)) thumb.src = pool[b.dataset.index].src;
+        };
+        b.addEventListener("click", function () { go(Number(b.dataset.index)); });
+        dots.appendChild(b);
+      });
+      var sm = small(pool[0].src);
+      if (sm && !current) stage.style.backgroundImage = "url(" + sm + ")";
+      cur = -1;
+      if (!current || current === pool[0]) caption(0);
+      go(0);
+    }
+    orient();
+    landscape.addEventListener("change", orient);
+    still.addEventListener("change", function () { paused = still.matches; restart(); });
+    play.addEventListener("click", function () { paused = !paused; restart(); });
+    box.addEventListener("focusin", function (e) {
+      if (e.target !== play && e.target.matches(":focus-visible")) { paused = true; restart(); }
+    });
+    document.addEventListener("visibilitychange", restart);
+    new IntersectionObserver(function (entries) {
+      var next = entries[entries.length - 1].isIntersecting;
+      if (visible !== next) { visible = next; restart(); }
+    }).observe(box);
 
     if (n > 1) {
       // 左右两侧各有一块看不见的点击区：点左边上一张、点右边下一张（不画箭头，2026.12.05 用户定）
@@ -230,46 +325,16 @@
       }, { passive: true });
     }
 
-    // 第一张：先铺 480 的小图（几十 KB）和文字，大图到了再盖上去，不留黑屏
-    var first = Math.floor(Math.random() * n), sm = small(pool[first].src);
-    if (sm) stage.style.backgroundImage = "url(" + sm + ")";
-    caption(first);
-    imgs[first].classList.add("first");
-    imgs[first].setAttribute("fetchpriority", "high");
-    show(first);
-  }
-
-  /* ---------- 卡片滚进屏幕时轻轻上移 ---------- */
-  function reveal() {
-    var pending = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-    function check() {
-      var limit = window.innerHeight * 0.94;
-      pending = pending.filter(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.top < limit && r.bottom > 0) { el.classList.add("in"); return false; }
-        return true;
-      });
-      if (!pending.length) {
-        window.removeEventListener("scroll", check);
-        window.removeEventListener("resize", check);
-      }
-    }
-    window.addEventListener("scroll", check, { passive: true });
-    window.addEventListener("resize", check);
-    window.addEventListener("load", check);
-    check();
   }
 
   hero();
   rolls();
-  reveal();
-
-  // 从章节页点"全部章节"回来时（index.html#chapters）：卷是脚本生成的，生成完再对一次位置
-  var target = location.hash && document.getElementById(location.hash.slice(1));
-  if (target && target.id !== "top") {
-    var align = function () { target.scrollIntoView({ behavior: "instant", block: "start" }); };
-    align();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
-    window.addEventListener("load", align);
-  }
+  var reveal = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("in");
+      reveal.unobserve(entry.target);
+    });
+  });
+  document.querySelectorAll(".reveal").forEach(function (el) { reveal.observe(el); });
 })();

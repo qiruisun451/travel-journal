@@ -35,12 +35,14 @@ window.CHAPTER = {
       zh: "天空里的红绿光带。挪威极光"
     },
     {
+      panel: 1,
       day: 3,
       shot: 3,
       en: "Tromsø from above",
       zh: "雪城两岸的一座长桥。特罗姆瑟大桥"
     },
     {
+      panel: 2,
       day: 4,
       shot: 3,
       en: "On the fjord",

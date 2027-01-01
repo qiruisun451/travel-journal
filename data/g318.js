@@ -74,6 +74,7 @@ window.CHAPTER = {
       zh: "经幡一层层缠到塔顶。川藏线 G318"
     },
     {
+      panel: -1,
       day: 4,
       shot: 3,
       en: "Sichuan–Tibet Highway",

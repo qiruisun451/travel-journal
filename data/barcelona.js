@@ -1,5 +1,6 @@
 window.CHAPTER = {
   id: "barcelona",
+  opening: "folio",
   number: 3,
   mapMode: "places",
   grouped: true,

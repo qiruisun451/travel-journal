@@ -1,5 +1,6 @@
 window.CHAPTER = {
   id: "scotland",
+  opening: "wide",
   number: 13,
   mapMode: "route",
   grouped: true,

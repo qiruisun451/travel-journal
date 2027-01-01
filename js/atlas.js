@@ -207,7 +207,7 @@
         n.className = "n zh"; n.textContent = overview;
         t.innerHTML = '<p class="m" lang="zh-Hans">' + N + (C.grouped ? " 组" : " 天") + distance() + "</p>" +
           '<p class="line" lang="zh-Hans">' + chain(C.routeZh) + "</p>" +
-          '<p class="hint" lang="zh-Hans"><i></i>' + (TOUCH ? "点红点看照片" : "指向红点看照片") + (routes ? "，选日期看当天行程" : "，选编号看拍摄地点") + "</p>";
+          '<p class="hint" lang="zh-Hans"><i></i>' + (TOUCH ? "点红点看照片" : "指向红点看照片") + (!routes ? "，选编号看拍摄地点" : C.grouped ? "，选编号看分段行程" : "，选日期看当天行程") + "</p>";
       } else {
         var x = DAYS[d - 1].d, km = String((R.captions || {})[d] || "").match(/约\s*([\d,]+(?:\.\d+)?)\s*km/);
         var detail = km ? " · 已标约 " + km[1] + " 公里" : R.estimated ? " · 仅标地点" : "";

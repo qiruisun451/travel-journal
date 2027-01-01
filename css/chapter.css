@@ -251,16 +251,56 @@ body.lock { overflow: hidden; }
 .sheet-grid.mosaic > a { position: absolute; }
 .sheet-grid .dayno { position: absolute; left: 6px; bottom: 4px; z-index: 1; pointer-events: none; font-size: var(--fs-s); line-height: 1; color: rgba(255, 255, 255, 0.9); font-variant-numeric: lining-nums tabular-nums; text-shadow: 0 0 6px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.5); }
 
+/* 短篇按组翻阅，日期和题目放在对应照片旁边。 */
+@media (min-width: 901px) {
+  .sheet > .day {
+    display: grid; grid-template-columns: minmax(205px, 22%) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr; column-gap: 4vw;
+  }
+  .sheet > .day .day-head { border: 0; padding-top: 6px; flex-wrap: wrap; }
+  .sheet > .day .day-tiles { grid-area: 1 / 2 / 4 / 3; margin: 0; }
+  .sheet > .day:first-of-type { padding-top: 32px; }
+  .sheet > .day .note { color: var(--soft); font-size: var(--fs-m); }
+  .sheet > .solo .trow { align-self: center; }
+  .sheet > .day + .day { border-top: 1px solid var(--rule); margin-top: clamp(40px, 7vh, 72px); }
+}
+@media (max-width: 900px) {
+  .sheet > .day h2 { margin-top: 12px; }
+  .sheet > .day .day-tiles { margin-top: 16px; }
+}
+
 /* ===== 下一章 ===== */
 .next-ch { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; padding: clamp(64px, 12vh, 120px) var(--edge) clamp(40px, 7vh, 64px) var(--gut); border-top: 1px solid var(--rule); }
 .next-ch .k { font-size: var(--fs-m); color: var(--mute); }
 .next-ch a.go { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 10px 0.6em; max-width: 100%; margin-top: 12px; }
-.next-ch a.go .zh { font-family: var(--zh); font-size: clamp(48px, 7vw, 108px); line-height: 1; letter-spacing: 0.08em; transition: color 400ms; }
+.next-ch a.go .zh { font-family: var(--zh); font-size: clamp(36px, 5vw, 86px); line-height: 1; letter-spacing: 0.08em; transition: color 400ms; }
 .next-ch a.go .en { font-size: clamp(22px, 2.2vw, 32px); color: var(--soft); }
 .next-ch a.go:hover .zh { color: var(--seal); }
 .next-ch .m { margin-top: 10px; font-size: var(--fs-m); color: var(--mute); }
-.next-ch .home { font-size: var(--fs-m); color: var(--soft); }
+.next-ch .end-nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.next-ch .home { font-size: var(--fs-m); color: var(--soft); padding: 8px 0; }
 .next-ch .home:hover { color: var(--ink); }
+.next-ch > div:has(.next-art) {
+  --thumb: clamp(150px, 17vw, 300px);
+  position: relative; padding-left: calc(var(--thumb) + 3vw);
+  min-height: calc(var(--thumb) * 2 / 3); align-content: center;
+}
+.next-art {
+  position: absolute; inset: 50% auto auto 0; transform: translateY(-50%);
+  width: var(--thumb); aspect-ratio: 3 / 2; object-fit: cover;
+}
+@media (max-width: 1100px) {
+  .next-ch { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .next-ch > div:has(.next-art) { --thumb: 27vw; padding: 0; }
+  .next-art { inset: 0 0 auto auto; transform: none; }
+  .next-ch .k { max-width: 61vw; }
+  .next-ch a.go { display: flex; flex-direction: column; max-width: 61vw; gap: 4px; }
+  .next-ch a.go .zh { font-size: min(10vw, 56vw / var(--next-length, 2)); }
+  .next-ch a.go .en { font-size: 20px; }
+  .next-ch .m { font-size: var(--fs-s); }
+}
 
 /* ===== 印样的悬停浮层（液态玻璃），从浅色小样原样搬来，压暗层改深 ===== */
 .dim { position: fixed; inset: 0; z-index: 11; pointer-events: none; background: rgba(6, 5, 4, 0.66); opacity: 0; transition: opacity 800ms ease; }
@@ -407,7 +447,6 @@ body.lock { overflow: hidden; }
   .itin { columns: 1; }
   .sheet-grid { gap: 3px; --rh: 48px; }   /* 手机上印样压到一屏多一点，路线和每一天不被推太远 */
   .sheet-grid .dayno { font-size: var(--fs-xs); left: 4px; bottom: 3px; }
-  .next-ch { grid-template-columns: minmax(0, 1fr); }
   .itin a { grid-template-columns: 2em minmax(0, 1fr); }
   .sec-head .en { display: none; }   /* 窄屏只留中文标题，右边的数字不被挤断 */
 }
